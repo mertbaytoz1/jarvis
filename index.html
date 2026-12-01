@@ -95,6 +95,8 @@ footer{padding-top:10px}
 .inputbar{display:flex;gap:10px;align-items:center}
 #txt{flex:1;background:rgba(62,240,255,.05);border:1px solid var(--line);color:var(--txt);font:inherit;font-size:16px;padding:12px 14px;outline:none;border-radius:2px}
 #txt:focus{box-shadow:var(--glow)}
+#cam{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);color:var(--c2);display:grid;place-items:center;flex:none}
+#cam:hover{box-shadow:var(--glow)}
 #mic{width:58px;height:58px;border-radius:50%;border:2px solid var(--c);color:var(--c);display:grid;place-items:center;position:relative;box-shadow:var(--glow),inset 0 0 14px rgba(62,240,255,.3)}
 #mic.rec{border-color:var(--a);color:var(--a);box-shadow:0 0 22px rgba(255,179,71,.7)}
 #mic.rec::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:1px solid var(--a);animation:ping 1.2s infinite}
@@ -141,7 +143,7 @@ footer{padding-top:10px}
 .sheet textarea{min-height:70px;resize:vertical}
 .sheet .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .sheet .hint{font-size:12.5px;color:var(--dim);margin-top:4px;line-height:1.4}
-.sheet .act{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;position:sticky;bottom:-18px;background:#041019;padding:12px 0}
+.sheet .act{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;padding:12px 0}
 .btn{font-family:Orbitron;font-size:11px;letter-spacing:.2em;padding:11px 16px;border:1px solid var(--c);color:var(--c)}
 .btn.p{background:var(--c);color:var(--bg)}
 .fact{display:flex;gap:8px;align-items:center;font-size:14px;padding:4px 0;border-bottom:1px solid rgba(62,240,255,.08)}
@@ -194,6 +196,10 @@ footer{padding-top:10px}
 #yt.app .ytOpen{display:block}
 #yt.app [data-yt=prev],#yt.app [data-yt=toggle],#yt.app [data-yt=next]{display:none}
 #yt.playing .ytNow::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#ff4d4d;margin-right:6px;animation:breath 1s infinite;box-shadow:0 0 6px #ff4d4d}
+#mempage{position:fixed;inset:0;z-index:54;background:rgba(1,5,9,.88);display:none;align-items:center;justify-content:center;padding:calc(var(--st) + 12px) 12px calc(var(--sb) + 12px)}
+#mempage.open{display:flex}
+#memBody .fact{align-items:flex-start;gap:8px}
+#memBody .fact small{margin-left:4px}
 #docv{position:fixed;inset:0;z-index:55;background:rgba(1,5,9,.88);display:none;align-items:center;justify-content:center;padding:calc(var(--st) + 12px) 12px calc(var(--sb) + 12px)}
 #docv.open{display:flex}
 .docsheet{width:min(820px,100%)}
@@ -234,6 +240,7 @@ footer{padding-top:10px}
       <span class="chip" id="cDev"><i></i>CİHAZLAR: 1</span>
       <span class="chip" id="cWake"><i></i>"HEY JARVIS"</span>
       <span class="chip" id="cAgent"><i></i>PC AJANI</span>
+      <span class="chip" id="cCloud"><i></i>BULUT BEYİN</span>
     </div>
     <main>
       <section class="panel" id="pMail">
@@ -277,7 +284,10 @@ footer{padding-top:10px}
       <button class="q" data-cmd="Bugün dolar ve euro kaç TL, internette bak">▸ DÖVİZ</button>
       <button class="q" data-cmd="Son konuştuğumuz konuyu PDF yap">▸ PDF YAP</button>
       <button class="q" id="qFiles">▸ DOSYA BUL</button>
+      <button class="q" id="qMem">▸ HAFIZAM</button>
       <button class="q" data-cmd="Okumadığım ve unuttuğum şeyleri hatırlat">▸ UNUTTUKLARIM</button>
+      <button class="q" data-cmd="Odak protokolü">▸ ODAK</button>
+      <button class="q" data-cmd="Haftalık raporumu ver">▸ HAFTALIK</button>
       <button class="q m" data-cmd="Bana biraz müzik çal">▸ MÜZİK</button>
       <button class="q m" data-music="onceki">⏮</button>
       <button class="q m" data-music="oynat">⏯</button>
@@ -285,6 +295,10 @@ footer{padding-top:10px}
     </div>
     <div class="inputbar">
       <input id="txt" placeholder="Jarvis'e yazın ya da mikrofona dokunun…" autocomplete="off" enterkeyhint="send">
+      <button id="cam" aria-label="Fotoğraf göster" title="Fotoğraf çek / göster (soruyu önce yazabilirsin)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+      </button>
+      <input type="file" id="camIn" accept="image/*" capture="environment" hidden>
       <button id="mic" aria-label="Konuş">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/></svg>
       </button>
@@ -297,7 +311,7 @@ footer{padding-top:10px}
 
 <div id="settings">
   <div class="sheet">
-    <h2>◆ SİSTEM AYARLARI <span style="font-size:10px;color:var(--dim)">· SÜRÜM 13</span></h2>
+    <h2>◆ SİSTEM AYARLARI <span style="font-size:10px;color:var(--dim)">· SÜRÜM 17</span></h2>
     <div class="hint">Anahtarlar yalnızca bu cihazda saklanır. Profil ve hafıza Google Drive'ınızdaki gizli uygulama klasörü üzerinden diğer cihazlarla paylaşılır.</div>
 
     <h4>SİZİ TANIYAYIM</h4>
@@ -314,10 +328,11 @@ footer{padding-top:10px}
 
     <h4>BEYİN — API ANAHTARLARI (sırayla denenir)</h4>
     <label>1 · Google Gemini anahtarı</label><input id="kGem" type="password" placeholder="AIza…">
+    <label style="color:var(--a)">2 · Groq anahtarı — önerilir (günde ~1.000 ücretsiz soru · console.groq.com/keys)</label><input id="kGroq" type="password" placeholder="gsk_… buraya yapıştırın" style="border-color:var(--a)">
+    <label>3 · OpenRouter anahtarı (isteğe bağlı)</label><input id="kOr" type="password" placeholder="sk-or-…">
+    <details style="margin-top:10px"><summary style="cursor:pointer;color:var(--dim);font-size:13px">Model adları (değiştirmeniz gerekmez)</summary>
     <div class="row"><div><label>Gemini modeli</label><input id="mGem"></div><div><label>Groq modeli</label><input id="mGroq"></div></div>
-    <label>2 · Groq anahtarı</label><input id="kGroq" type="password" placeholder="gsk_…">
-    <label>3 · OpenRouter anahtarı</label><input id="kOr" type="password" placeholder="sk-or-…">
-    <label>OpenRouter modeli</label><input id="mOr">
+    <label>OpenRouter modeli</label><input id="mOr"></details>
     <div class="hint">Bir servis limite takılırsa Jarvis otomatik olarak sıradakine geçer. Gemini'nin ücretsiz kotası model başına günde birkaç düzine istekle sınırlı olabilir; <b>ücretsiz bir Groq anahtarı eklemeniz şiddetle önerilir</b> (günde ~1.000 istek, console.groq.com/keys).</div>
 
     <h4>GOOGLE (GMAIL · TASKS · SENKRON)</h4>
@@ -333,6 +348,14 @@ footer{padding-top:10px}
     <label>Müzik nerede çalsın?</label>
     <select id="sYtMode"><option value="auto">Otomatik (iPhone/iPad: YouTube uygulaması · bilgisayar: Jarvis içinde)</option><option value="app">Her zaman YouTube uygulaması / sekmesi</option><option value="embed">Her zaman Jarvis'in içinde</option></select>
     <div class="hint">Anahtar olmadan da çalışır ama Jarvis sadece YouTube aramasını açar, şarkıyı siz seçersiniz.</div>
+
+    <h4>PROAKTİF JARVIS</h4>
+    <div class="row">
+      <div><label>Sabah brifingi saati</label><input id="sBrief" type="time" value="08:30"></div>
+      <div><label>Ne sıklıkla kendiliğinden konuşsun?</label><select id="sPro"><option value="az">Az (brifing, toplantı, acil)</option><option value="dengeli">Dengeli</option><option value="sik">Sık</option></select></div>
+    </div>
+    <button class="btn p" id="pushBtn" style="margin-top:10px;width:100%">🔔 BU CİHAZDA BİLDİRİMLERİ AÇ</button>
+    <div class="hint">Gece 23:00 – 08:00 arası sessizdir. Bilgisayar kapalıyken bildirim için "bulut beyin" kurulmalı (rehber: Aşama 11).</div>
 
     <h4>SES</h4>
     <label>Jarvis'in sesi</label><select id="sVoice"></select>
@@ -366,6 +389,24 @@ footer{padding-top:10px}
     <div class="act"><button class="btn" id="fClose">KAPAT</button></div>
   </div>
 </div>
+<div id="mempage">
+  <div class="sheet">
+    <h2>◆ JARVIS SENİ NASIL TANIYOR?</h2>
+    <div class="hint">Bildiğim her şey burada. Yanlış olanı sil, eksik olanı ekle. "Bunu unut" dediğinde de gerçekten unuturum.</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0">
+      <button class="btn p" id="memIv">TANIŞMA RÖPORTAJI</button>
+      <button class="btn" id="memLearn">GEÇMİŞİMDEN ÖĞREN</button>
+      <button class="btn" id="memDigest">SOHBETLERİ ŞİMDİ İŞLE</button>
+    </div>
+    <div class="inputbar"><input id="memNew" placeholder="Elle ekle: örn. Kahveyi sütsüz içerim" style="flex:1;background:rgba(62,240,255,.05);border:1px solid var(--line);color:var(--txt);font:inherit;font-size:15px;padding:9px 10px;outline:none"><button class="btn" id="memAdd">EKLE</button></div>
+    <div class="hint" style="margin-top:10px">Geçmişten öğrenirken kullanılacak kaynaklar:
+      <label style="display:inline;margin-left:8px"><input type="checkbox" id="learnGmail" style="width:auto"> Gmail</label>
+      <label style="display:inline;margin-left:8px"><input type="checkbox" id="learnCal" style="width:auto"> Takvim</label>
+      <label style="display:inline;margin-left:8px"><input type="checkbox" id="learnWa" style="width:auto"> WhatsApp</label></div>
+    <div id="memBody"></div>
+    <div class="act"><button class="btn" id="memClose">KAPAT</button></div>
+  </div>
+</div>
 <div id="docv">
   <div class="sheet docsheet">
     <h2>◆ BELGE <span id="docState" style="font-size:10px;color:var(--g);letter-spacing:.15em"></span></h2>
@@ -382,6 +423,6 @@ footer{padding-top:10px}
 <div id="toast"></div>
 
 <script src="https://accounts.google.com/gsi/client" async defer></script>
-<script src="app.js?v=13"></script>
+<script src="app.js?v=17"></script>
 </body>
 </html>

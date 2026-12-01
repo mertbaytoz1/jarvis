@@ -3,7 +3,7 @@
    Tek dosyalık istemci uygulaması. Sunucu gerekmez.
    ========================================================= */
 'use strict';
-const JARVIS_VERSION = '13';
+const JARVIS_VERSION = '17';
 
 /* ---------- yardımcılar ---------- */
 const $ = s => document.querySelector(s);
@@ -33,7 +33,8 @@ Object.entries(RETIRED).forEach(([k, old]) => { if (old.includes(S[k])) S[k] = D
 save('jarvis.settings', S);
 
 /* ---------- hafıza (cihazlar arası senkron) ---------- */
-const MEM0 = { profile: { name: '', hitap: 'efendim', vip: '', about: '', city: '', updated: 0 }, facts: [], removed: [], history: [], devices: {}, sent: [], updated: 0 };
+const MEM0 = { profile: { name: '', hitap: 'efendim', vip: '', about: '', city: '', briefTime: '08:30', proactive: 'az', updated: 0 }, facts: [], removed: [], history: [], devices: {}, sent: [], updated: 0,
+  mem: { people: [], traits: [], episodes: [], loops: [], habits: { opens: [], acts: {} }, interview: { done: false, answers: {} }, digestAt: 0, learned: {}, briefedOn: '' } };
 let M = Object.assign(structuredClone(MEM0), load('jarvis.mem', {}));
 const saveMem = () => { M.updated = Date.now(); save('jarvis.mem', M); scheduleSync(); };
 
@@ -45,7 +46,7 @@ let activeBrain = '—';
 let agent = null;               // PC ajanı durumu
 let fileResults = [];          // son dosya arama sonuçları
 let pending = [];              // konuşmadan sonra çalışacak uzun işler
-let weather = null, events = [], news = null, wa = null;
+let weather = null, events = [], news = null, wa = null, cloudSt = null, cloudChecked = 0;
 
 /* ---------- zaman (her şey cihazın yerel saatinden) ---------- */
 const pad2 = n => String(n).padStart(2, '0');
@@ -114,6 +115,8 @@ function refreshChips() {
   const others = Object.entries(M.devices).filter(([id, d]) => id !== S.deviceId && Date.now() - d.last < 3 * 60e3);
   chip('#cDev', others.length, 'CİHAZLAR: ' + (others.length + 1) + (others.length ? ' (' + others.map(o => o[1].name).join(', ') + ')' : ''));
   chip('#cWake', S.wake && SR, S.wake ? '"HEY JARVIS": AÇIK' : '"HEY JARVIS": KAPALI');
+  const cl = cloudSt && Date.now() - cloudSt.last < 45 * 60e3;
+  chip('#cCloud', cl, cloudSt ? 'BULUT BEYİN: ' + (cl ? 'AKTİF' : 'DURDU') : 'BULUT BEYİN: YOK', cloudSt && !cl);
   chip('#cAgent', agentOnline(), agent ? 'PC AJANI: ' + (agentOnline() ? 'ÇEVRİMİÇİ' : 'ÇEVRİMDIŞI') : 'PC AJANI: YOK', agent && !agentOnline());
 }
 function setState(s, label) {
@@ -517,11 +520,8 @@ Cevap uzunluğu: günlük işlerde (görev, müzik, mail, selamlaşma) 1-3 kısa
 BİLGİ SORULARINDA ("X kimdir", "Y nedir", "anlat", "açıkla", "farkı ne", "nasıl çalışır", felsefe, tarih, bilim, edebiyat, din, sanat, genel kültür) bilgili bir hoca gibi doyurucu ve doğru anlat: 6-12 cümle, akıcı paragraflar; birden fazla madde varsa "Birincisi…, İkincisi…" diye sırala ve her birini birer cümleyle açıkla. Kullanıcı "detaylı/uzun anlat" derse 15-20 cümleye çıkabilirsin. Bu tür kalıcı, genel bilgiler için internette arama gerekmez; kendi bilginle cevap ver ama emin olmadığın ayrıntıyı (tarih, rakam) uydurma.
 Konuştuğun cihaz: ${S.deviceName}.
 
-KULLANICI HAKKINDA:
-${p.about || '(henüz bilgi yok)'}
-Önemli kişiler: ${p.vip || '(belirtilmedi)'}
-Hatırladıkların:
-${M.facts.slice(compact ? -12 : -40).map(f => '- ' + f.text).join('\n') || '(henüz yok)'}
+${memoryContext(userText, compact)}
+Önemli kişiler (mail): ${p.vip || '(belirtilmedi)'}
 
 GÜNCEL DURUM:
 Okunmamış önemli mailler:
@@ -543,12 +543,17 @@ ${fileResults.map(f => `${f.n}. ${f.name} — ${f.folder} — ${f.date}`).join('
 EYLEMLER: Bir iş yapman gerektiğinde cevabının EN SONUNA, her biri ayrı satırda olacak şekilde şu komutları ekle. Bu satırlar sesli okunmaz:
 [[GOREV_EKLE: görev metni | YYYY-AA-GG]]   (tarih yoksa | ve sonrasını yazma)
 [[GOREV_TAMAM: listedeki görevin adı]]
-[[HATIRLA: kullanıcı hakkında kalıcı, önemli bilgi]]   (kendisi hakkında önemli bir şey söylediğinde veya "bunu hatırla" dediğinde)
+[[HATIRLA: kullanıcı hakkında kalıcı, önemli bilgi]]   (kendisi, tercihleri, alışkanlıkları, hedefleri hakkında önemli bir şey söylediğinde veya "bunu hatırla" dediğinde; zaten bildiğin şeyi tekrar ekleme)
+[[KISI: ad | ilişkisi | kısa not | doğum günü GG.AA]]   (hayatındaki biri hakkında yeni bilgi öğrendiğinde; bilinmeyen alanları boş bırak)
+[[TAKIP: konu | YYYY-AA-GG]]   (ileride sorman/hatırlatman gereken bir şey: "yarın mülakatım var" → ertesi gün "mülakat nasıl geçti" diye sormak için)
+[[TAMAMLANDI: takip konusu]]   (açık bir konu sonuçlandığında)
 [[UNUT: unutulacak bilgi]]
 [[MAIL_YENILE]]
 [[MUZIK: sonraki | onceki | oynat | durdur]]
 [[YOUTUBE: arama sorgusu | sarki veya liste]]   (kullanıcı müzik/şarkı/sanatçı/video çalmak istediğinde. Belirli bir şarkı → sarki, örn. "Duman'dan Bu Akşam'ı çal" → [[YOUTUBE: Duman Bu Akşam | sarki]]. Tür, ruh hali, sanatçının şarkıları veya "biraz müzik" → liste, örn. "biraz Türkçe rock" → [[YOUTUBE: Türkçe rock karışık | liste]]; "sevdiğim şeylerden çal" → hafızadaki zevkine göre bir sorgu yaz.)
 [[SES: ac | kis]]   (çalan müziğin sesi)
+[[PC: kilitle | uyku | kapat | yeniden_baslat | iptal | ses | ac | ekran , değer]]   (bilgisayarını kontrol etmek için; örn. [[PC: ses | 30]], [[PC: ac | excel]], [[PC: ac | indirilenler]], [[PC: ekran | ekranımdaki hata ne?]]. Kapatma/yeniden başlatma için sistem ayrıca onay ister.)
+[[TASLAK: alıcının adı veya e-postası | konu | mailde ne söylenecek]]   (kullanıcı bir mail yazmanı istediğinde; mail ASLA gönderilmez, Gmail'de taslak olarak hazırlanır ve kullanıcı kendisi gönderir)
 [[PDF: belge başlığı | belgenin neyi kapsayacağı]]   (kullanıcı PDF, belge, doküman, rapor, ders notu, özet dosyası istediğinde. "Bunu PDF yap" derse son konuştuğunuz konuyu kullan. Bu durumda sadece "Hemen hazırlıyorum" de; belgeyi sistem ayrıca yazacak.)
 [[ARA: internette aranacak kısa sorgu]]   (güncel ya da bilmediğin bir bilgi gerektiğinde: fiyatlar, döviz, maç sonuçları, son dakika olaylar, "şu an kim", açılış saatleri, bir ürün/kişi/yer hakkında güncel bilgi, ya da kullanıcı "internette/Google'da ara" dediğinde. Kendi bilgin eski olabilir; emin değilsen ARA kullan. Bu durumda sadece "Hemen bakıyorum" de, cevabı sonuçlar gelince vereceksin.)
 SEN MÜZİK ÇALABİLİRSİN: YouTube üzerinden her şarkıyı çalabilirsin. Asla "müzik çalamıyorum" veya "başka bir uygulamadan aç" deme; her müzik isteğinde mutlaka [[YOUTUBE: …]] komutunu ekle.
@@ -577,15 +582,29 @@ async function handleUser(text) {
   setState('thinking');
   let reply;
   try {
-    const ta = timeAnswer(text);
-    if (ta) reply = ta;
+    const ta = timeAnswer(text), tn = trN(text);
+    const proto = protocolIntent(text), pci = pcIntent(text);
+    if (interviewOn) reply = await interviewAnswer(text);
+    else if (pendingConfirm && Date.now() < pendingConfirm.exp && /^(evet|eminim|onaylıyorum|tamam|kapat)/.test(tn)) { const c = pendingConfirm; pendingConfirm = null; pending.push(() => pcCmd(c.action, c.arg, true)); reply = 'Anlaşıldı.'; }
+    else if (pendingConfirm && /^(hayır|vazgeç|iptal|dur)/.test(tn)) { pendingConfirm = null; reply = 'Peki, vazgeçtim.'; }
+    else if (proto) { pending.push(() => runProtocol(proto)); reply = ''; }
+    else if (pci) { pending.push(() => pcCmd(pci.action, pci.arg)); reply = ''; }
+    else if (/haftalık (rapor|değerlendirme|özet)|bu haftanın özeti/.test(tn)) { pending.push(() => weeklyReport()); reply = ''; }
+    else if (offerInterview && /^(evet|olur|başla|tamam|hadi|peki|tabii|tabi)/.test(tn)) { offerInterview = false; pending.push(() => startInterview()); reply = 'Harika, başlıyorum.'; }
+    else if (/(tanışalım|tanışma (röportajı|sohbeti)|tanışmaya devam|röportaj(a|ı)? (başla|devam|yap))/.test(tn)) { offerInterview = false; pending.push(() => startInterview()); reply = 'Memnuniyetle.'; }
+    else if (/bildirim(leri)? (aç|kur|etkinleştir)/.test(tn)) { pending.push(() => pushSetup()); reply = 'Kuruyorum.'; }
+    else if (/geçmişim(den|i) (öğren|incele|tara)|beni geçmişimden tanı/.test(tn)) { pending.push(() => learnFromHistory(false)); reply = 'Hemen inceliyorum, bir iki dakika sürebilir.'; }
+    else if (ta) reply = ta;
     // net istekler yapay zekaya hiç sorulmadan yapılır: hem hızlı hem kota harcamaz
-    else if (musicIntent(text)) { const q = musicQuery(text); pending.push(() => playYouTube(q.query, q.kind)); reply = 'Hemen açıyorum.'; }
-    else if (searchIntent(text)) { pending.push(() => webAnswer(searchQuery(text), text)); reply = 'Hemen bakıyorum.'; }
-    else if (pdfIntent(text) && hasBrain()) { pending.push(() => makePdf('', '', text)); reply = 'Hemen hazırlıyorum.'; }
+    else if (musicIntent(text)) { habitAct('muzik'); offerInterview = false; const q = musicQuery(text); pending.push(() => playYouTube(q.query, q.kind)); reply = 'Hemen açıyorum.'; }
+    else if (searchIntent(text)) { habitAct('arama'); pending.push(() => webAnswer(searchQuery(text), text)); reply = 'Hemen bakıyorum.'; }
+    else if (pdfIntent(text) && hasBrain()) { habitAct('pdf'); pending.push(() => makePdf('', '', text)); reply = 'Hemen hazırlıyorum.'; }
     else if (!hasBrain()) reply = await offlineBrain(text);
     else {
       const msgs = M.history.slice(-14).map(h => ({ role: h.r === 'u' ? 'user' : 'assistant', content: h.r === 'u' ? msgStamp(h.t) + h.c : h.c }));
+      offerInterview = false;
+      const kind = /hava/i.test(text) ? 'hava' : /whatsapp|mesaj/i.test(text) ? 'whatsapp' : /mail|posta/i.test(text) ? 'mail' : /görev|liste|hatırlat/i.test(text) ? 'gorev' : /dosya|bul/i.test(text) ? 'dosya' : /anlat|açıkla|kimdir|nedir/i.test(text) ? 'bilgi' : '';
+      if (kind) habitAct(kind);
       const raw = await think(c => systemPrompt(text, c), msgs, { quality: /anlat|açıkla|kimdir|nedir|detay|farkı|nasıl/i.test(text) });
       reply = await runActions(raw);
       // PDF istendiği halde yapay zeka komutu vermezse
@@ -605,14 +624,14 @@ async function handleUser(text) {
     addLog('sys', 'HATA: ' + e.message.slice(0, 400));
   }
   busy = false;
-  addLog('j', reply);
-  pushHistory('j', reply);
+  if (reply) { addLog('j', reply); pushHistory('j', reply); }
   const jobs = pending; pending = [];
-  await speak(reply);
+  if (reply) await speak(reply); else setState('idle');
   for (const job of jobs) { try { await job(); } catch (e) { addLog('sys', 'HATA: ' + e.message); } }
 }
 
 function pushHistory(r, c) {
+  if (M.history.filter(h => h.t > (M.mem.digestAt || 0)).length >= 30 && !interviewOn) setTimeout(() => runDigest(false), 4000);
   M.history.push({ r, c, t: Date.now(), d: S.deviceName });
   M.history = M.history.slice(-40);
   saveMem();
@@ -626,6 +645,9 @@ async function runActions(raw) {
     const arg = arg0.trim();
     try {
       switch (cmd) {
+        case 'KISI': { const [n, r, no, bd] = arg.split('|').map(x => (x || '').trim()); personUpsert({ name: n, rel: r, notes: no, birthday: bd }, 'sohbet'); break; }
+        case 'TAKIP': { const [tx, due] = arg.split('|').map(x => (x || '').trim()); loopAdd(tx, due, 'sohbet'); break; }
+        case 'TAMAMLANDI': loopDone(arg); break;
         case 'GOREV_EKLE': { const [title, due] = arg.split('|').map(s => s.trim()); await addTask(title, due); break; }
         case 'GOREV_TAMAM': await completeTaskByName(arg); break;
         case 'HATIRLA': remember(arg); break;
@@ -634,6 +656,8 @@ async function runActions(raw) {
         case 'MUZIK': music(arg.toLowerCase().replace('ö', 'o')); break;
         case 'YOUTUBE': { const [q, k] = arg.split('|').map(x => (x || '').trim().toLowerCase()); pending.push(() => playYouTube(arg.split('|')[0].trim(), /liste/.test(k || '') ? 'liste' : 'sarki')); break; }
         case 'SES': ytVolume(/a[cç]/.test(arg.toLowerCase()) ? 'ac' : 'kis'); break;
+        case 'PC': { const [a, v] = arg.split('|').map(x => (x || '').trim()); pending.push(() => pcCmd(a, v)); break; }
+        case 'TASLAK': { const [w, sj, br] = arg.split('|').map(x => (x || '').trim()), ut = lastUserText; pending.push(() => mailDraft(w, sj, br, ut)); break; }
         case 'PDF': { const [ti, br] = arg.split('|').map(x => (x || '').trim()), ut = lastUserText; pending.push(() => makePdf(ti, br, ut)); break; }
         case 'ARA': { const q = arg, ut = lastUserText; pending.push(() => webAnswer(q, ut)); break; }
         case 'DOSYA_ARA': { const [q, ft, d] = arg.split('|').map(x => (x || '').trim()); pending.push(() => fileSearch(q, ft, parseInt(d) || 0)); break; }
@@ -707,26 +731,389 @@ function briefingText() {
 }
 
 /* =========================================================
-   HAFIZA
+   HAFIZA 2.0 — Jarvis seni tanır
+   Katmanlar: kişiler · özellikler/tercihler/alışkanlıklar/hedefler · yaşananlar · açık konular
+   Kaynaklar: sohbet · tanışma röportajı · Gmail/Takvim/WhatsApp geçmişi · gece özeti
+   Kural: Jarvis olmayan ortak anı UYDURMAZ; sadece gerçekten öğrendiğini kullanır.
    ========================================================= */
-function remember(text) {
-  if (!text || M.facts.some(f => f.text.toLowerCase() === text.toLowerCase())) return;
-  M.facts.push({ id: uid(), text, t: Date.now() }); saveMem(); renderFacts(); fx.ok();
-  addLog('sys', '◆ HAFIZAYA EKLENDİ: ' + text);
+const trN = s => (s || '').toLocaleLowerCase('tr').replace(/[^a-zçğıöşü0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+const TRAIT_CATS = { sen: 'Sen', tercih: 'Tercihlerin', aliskanlik: 'Alışkanlıkların', hedef: 'Hedeflerin', sinir: 'Hassasiyetlerin' };
+
+function memInit() {
+  M.mem = Object.assign(structuredClone(MEM0.mem), M.mem || {});
+  for (const k of ['people', 'traits', 'episodes', 'loops']) if (!Array.isArray(M.mem[k])) M.mem[k] = [];
+  M.mem.habits = Object.assign({ opens: [], acts: {} }, M.mem.habits || {});
+  M.mem.interview = Object.assign({ done: false, answers: {} }, M.mem.interview || {});
+  // eski tek katmanlı hafızayı taşı
+  if (M.facts?.length) {
+    M.facts.forEach(f => { if (!M.mem.traits.some(t => t.id === f.id)) M.mem.traits.push({ id: f.id, cat: 'sen', text: f.text, t: f.t || Date.now(), src: 'sohbet' }); });
+    M.facts = [];
+  }
+}
+memInit();
+
+function similar(a, b) {
+  const x = trN(a), y = trN(b);
+  if (!x || !y) return false;
+  if (x === y || x.includes(y) || y.includes(x)) return true;
+  const wa = new Set(x.split(' ').filter(w => w.length > 2)), wb = y.split(' ').filter(w => w.length > 2);
+  const common = wb.filter(w => wa.has(w)).length;
+  return common >= 3 && common / Math.max(wa.size, wb.length) > 0.6;
+}
+function catOf(c) {
+  const k = trN(c).replace(/ı/g, 'i').replace(/ş/g, 's').replace(/ğ/g, 'g').replace(/ç/g, 'c').replace(/ö/g, 'o').replace(/ü/g, 'u');
+  if (/tercih|sever|zevk/.test(k)) return 'tercih';
+  if (/aliskan|rutin|duzen/.test(k)) return 'aliskanlik';
+  if (/hedef|plan|amac/.test(k)) return 'hedef';
+  if (/sinir|hassas|istemez|yapma/.test(k)) return 'sinir';
+  return 'sen';
+}
+function traitAdd(text, cat = 'sen', src = 'sohbet', quiet = false) {
+  text = (text || '').trim(); if (text.length < 3) return false;
+  const m = text.match(/^(tercih|alışkanlık|aliskanlik|rutin|hedef|plan|sınır|hassasiyet)\s*:\s*(.+)$/i);
+  if (m) { cat = catOf(m[1]); text = m[2].trim(); }
+  const ex = M.mem.traits.find(t => similar(t.text, text));
+  if (ex) { if (text.length > ex.text.length) { ex.text = text; ex.t = Date.now(); saveMem(); } return false; }
+  M.mem.traits.push({ id: uid(), cat: TRAIT_CATS[cat] ? cat : catOf(cat), text, t: Date.now(), src });
+  saveMem(); renderMemPage();
+  if (!quiet) { fx.ok(); addLog('sys', '◆ HAFIZAYA EKLENDİ: ' + text); }
+  return true;
+}
+const remember = text => traitAdd(text, 'sen', 'sohbet');
+
+function normBirthday(b) {
+  if (!b) return '';
+  let m = String(b).match(/(\d{1,2})[./-](\d{1,2})/);
+  if (m && +m[1] > 12 && +m[2] <= 12) return `${pad2(m[1])}.${pad2(m[2])}`;
+  m = String(b).match(/(\d{4})-(\d{2})-(\d{2})/); if (m) return `${m[3]}.${m[2]}`;
+  m = String(b).match(/(\d{1,2})[./-](\d{1,2})/); if (m) return `${pad2(m[1])}.${pad2(m[2])}`;
+  const AY = ['ocak', 'şubat', 'mart', 'nisan', 'mayıs', 'haziran', 'temmuz', 'ağustos', 'eylül', 'ekim', 'kasım', 'aralık'];
+  m = String(b).toLocaleLowerCase('tr').match(/(\d{1,2})\s+([a-zçğıöşü]+)/);
+  if (m) { const i = AY.findIndex(a => m[2].startsWith(a.slice(0, 3))); if (i >= 0) return `${pad2(m[1])}.${pad2(i + 1)}`; }
+  return '';
+}
+function personFind(name) {
+  const n = trN(name); if (!n) return null;
+  return M.mem.people.find(p => trN(p.name) === n) || M.mem.people.find(p => { const q = trN(p.name); return q.split(' ')[0] === n.split(' ')[0] && (q.startsWith(n) || n.startsWith(q)); });
+}
+function personUpsert(p, src = 'sohbet', quiet = false) {
+  if (!p || !p.name || p.name.length < 2) return;
+  const ex = personFind(p.name), bd = normBirthday(p.birthday);
+  if (ex) {
+    let ch = false;
+    if (p.rel && !similar(ex.rel, p.rel)) { ex.rel = ex.rel ? (ex.rel.length > 40 ? p.rel : ex.rel + ', ' + p.rel) : p.rel; ch = true; }
+    if (p.notes && !similar(ex.notes || '', p.notes)) { ex.notes = ((ex.notes ? ex.notes + ' · ' : '') + p.notes).slice(-400); ch = true; }
+    if (bd && ex.birthday !== bd) { ex.birthday = bd; ch = true; }
+    if (p.name.length > ex.name.length && trN(p.name).startsWith(trN(ex.name))) { ex.name = p.name; ch = true; }
+    if (ch) { ex.t = Date.now(); saveMem(); renderMemPage(); }
+    return;
+  }
+  M.mem.people.push({ id: uid(), name: p.name.trim(), rel: (p.rel || '').trim(), notes: (p.notes || '').trim(), birthday: bd, t: Date.now(), src });
+  saveMem(); renderMemPage();
+  if (!quiet) addLog('sys', `◆ TANIDIĞIM KİŞİLER: ${p.name}${p.rel ? ' (' + p.rel + ')' : ''}`);
+}
+function loopAdd(text, due, src = 'sohbet') {
+  text = (text || '').trim(); if (text.length < 3) return;
+  if (M.mem.loops.some(l => !l.done && similar(l.text, text))) return;
+  M.mem.loops.push({ id: uid(), text, due: /^\d{4}-\d{2}-\d{2}$/.test(due || '') ? due : '', created: ymd(new Date()), done: false, t: Date.now(), src });
+  saveMem(); renderMemPage();
+}
+function loopDone(text) {
+  const l = M.mem.loops.find(l => !l.done && similar(l.text, text));
+  if (l) { l.done = true; l.t = Date.now(); saveMem(); renderMemPage(); }
+}
+function episodeAdd(text, date) {
+  if (!text) return;
+  if (M.mem.episodes.some(e => similar(e.text, text))) return;
+  M.mem.episodes.push({ id: uid(), date: /^\d{4}-\d{2}-\d{2}$/.test(date || '') ? date : ymd(new Date()), text, t: Date.now() });
+  M.mem.episodes = M.mem.episodes.slice(-150);
 }
 function forget(text) {
-  const q = text.toLowerCase();
-  const gone = M.facts.filter(f => f.text.toLowerCase().includes(q) || q.includes(f.text.toLowerCase()));
-  gone.forEach(f => M.removed.push(f.id));
-  M.facts = M.facts.filter(f => !gone.includes(f)); saveMem(); renderFacts();
+  const q = trN(text); let n = 0;
+  for (const k of ['traits', 'people', 'loops', 'episodes']) {
+    const keep = [];
+    for (const x of M.mem[k]) {
+      const hay = trN([x.text, x.name, x.rel, x.notes].filter(Boolean).join(' '));
+      if (q && (hay.includes(q) || similar(hay, q))) { M.removed.push(x.id); n++; } else keep.push(x);
+    }
+    M.mem[k] = keep;
+  }
+  if (n) { saveMem(); renderMemPage(); addLog('sys', `◆ UNUTULDU (${n} kayıt)`); }
 }
-function renderFacts() {
-  const box = $('#facts');
-  box.innerHTML = M.facts.length ? M.facts.map(f => `<div class="fact">◆ ${esc(f.text)}<button data-id="${f.id}">SİL</button></div>`).join('')
-    : '<div class="hint">Henüz bir şey öğrenmedim. Sohbet ettikçe ya da "bunu hatırla" dedikçe burası dolacak.</div>';
-  box.querySelectorAll('button').forEach(b => b.onclick = () => {
-    M.removed.push(b.dataset.id); M.facts = M.facts.filter(f => f.id !== b.dataset.id); saveMem(); renderFacts();
+
+/* ---- alışkanlıkları kendiliğinden öğrenme (yapay zeka gerektirmez) ---- */
+function habitOpen() {
+  const d = new Date(), key = ymd(d), mins = d.getHours() * 60 + d.getMinutes();
+  const o = M.mem.habits.opens, ex = o.find(x => x.d === key);
+  if (!ex) { o.push({ d: key, m: mins, wd: d.getDay() }); M.mem.habits.opens = o.slice(-40); saveMem(); }
+}
+function habitAct(kind) { const a = M.mem.habits.acts; a[kind] = (a[kind] || 0) + 1; }
+function habitText() {
+  const out = [], o = M.mem.habits.opens.filter(x => x.m >= 300);          // 05:00 sonrası ilk açılışlar
+  const wk = o.filter(x => x.wd >= 1 && x.wd <= 5).slice(-14).map(x => x.m).sort((a, b) => a - b);
+  if (wk.length >= 4) { const md = wk[Math.floor(wk.length / 2)]; out.push(`Hafta içi genelde saat ${pad2(Math.floor(md / 60))}:${pad2(md % 60)} civarı güne başlıyor (Jarvis'i ilk açışı).`); }
+  const week = Date.now() - 7 * 864e5;
+  const late = new Set(M.history.filter(h => h.r === 'u' && h.t > week && new Date(h.t).getHours() >= 1 && new Date(h.t).getHours() < 5).map(h => ymd(new Date(h.t))));
+  if (late.size >= 2) out.push(`Son 7 günde ${late.size} gece saat 01:00'den sonra ayaktaydı.`);
+  const acts = Object.entries(M.mem.habits.acts).sort((a, b) => b[1] - a[1]).filter(x => x[1] >= 3).slice(0, 3);
+  const AN = { muzik: 'müzik', arama: 'internette arama', pdf: 'PDF belge', dosya: 'dosya bulma', hava: 'hava durumu', whatsapp: 'WhatsApp', mail: 'mail', gorev: 'görevler', bilgi: 'bilgi soruları' };
+  if (acts.length) out.push('En çok kullandığı özellikler: ' + acts.map(a => AN[a[0]] || a[0]).join(', ') + '.');
+  return out.join(' ');
+}
+
+/* ---- yapay zekaya verilen hafıza bağlamı (ilgili olanlar öne çıkar) ---- */
+function upcomingBirthdays(days = 14) {
+  const now = new Date(), out = [];
+  for (const p of M.mem.people) {
+    if (!p.birthday) continue;
+    const [d, m] = p.birthday.split('.').map(Number); if (!d || !m) continue;
+    let dt = new Date(now.getFullYear(), m - 1, d); if (dt < new Date(ymd(now))) dt = new Date(now.getFullYear() + 1, m - 1, d);
+    const left = Math.round((dt - new Date(ymd(now))) / 864e5);
+    if (left <= days) out.push({ p, left });
+  }
+  return out.sort((a, b) => a.left - b.left);
+}
+function memoryContext(userText = '', compact = false) {
+  const p = M.profile, mm = M.mem, q = trN(userText);
+  const lines = [`KULLANICI HAKKINDA — onu ${mm.interview.done ? 'iyi' : 'yeni yeni'} tanıyorsun:`];
+  if (p.about) lines.push(p.about);
+  const byCat = {};
+  mm.traits.slice(compact ? -18 : -60).forEach(t => (byCat[t.cat] = byCat[t.cat] || []).push(t.text));
+  for (const [c, arr] of Object.entries(byCat)) lines.push(`${TRAIT_CATS[c] || 'Sen'}: ${arr.join('; ')}`);
+  const ht = habitText(); if (ht) lines.push('Gözlemlerin: ' + ht);
+  if (mm.people.length) {
+    const ppl = mm.people.slice().sort((a, b) => (b.t || 0) - (a.t || 0)).slice(0, compact ? 12 : 40);
+    lines.push('Hayatındaki insanlar: ' + ppl.map(x => x.name + (x.rel ? ` (${x.rel})` : '')).join(', '));
+    const mentioned = mm.people.filter(x => q && trN(x.name).split(' ').some(w => w.length > 2 && q.includes(w)));
+    mentioned.slice(0, 4).forEach(x => lines.push(`- ${x.name}: ${[x.rel, x.notes, x.birthday ? 'doğum günü ' + x.birthday : ''].filter(Boolean).join(' · ')}`));
+  }
+  const bd = upcomingBirthdays(14);
+  if (bd.length) lines.push('Yaklaşan doğum günleri: ' + bd.map(b => `${b.p.name} ${b.left === 0 ? 'BUGÜN' : b.left === 1 ? 'yarın' : b.left + ' gün sonra'}`).join(', '));
+  const open = mm.loops.filter(l => !l.done).sort((a, b) => (a.due || '9').localeCompare(b.due || '9')).slice(0, compact ? 5 : 10);
+  if (open.length) lines.push('Açık konular (uygun anda sor ya da hatırlat; sonuçlanınca [[TAMAMLANDI]]): ' + open.map(l => l.text + (l.due ? ` [${l.due}]` : '')).join('; '));
+  const recent = mm.episodes.slice(-(compact ? 4 : 8));
+  const rel = q ? mm.episodes.filter(e => !recent.includes(e) && trN(e.text).split(' ').some(w => w.length > 3 && q.includes(w))).slice(-4) : [];
+  if (recent.length || rel.length) lines.push('Birlikte yaşadıklarınız / son olaylar: ' + [...rel, ...recent].map(e => `${e.date}: ${e.text}`).join('; '));
+  lines.push(`NASIL KULLANACAKSIN: Bu bilgileri onu yıllardır tanıyan bir dost gibi DOĞAL kullan: adlarıyla an, hatırladığını hissettir, uygun anda geçmişe atıf yap ("geçen hafta bahsettiğin…"). Ama her cevapta bilgi sayma, araya sıkıştırma; sadece konuyla ilgiliyse kullan. Bildiğin bir şeyi tekrar sorma. Burada yazmayan ortak anı, olay ya da kişi UYDURMA. Kişisel tercihlerine (konuşma tarzı, hassasiyetleri) her zaman uy.`);
+  return lines.join('\n');
+}
+
+/* ---- tanışma röportajı: kısa, sesli, istenince yarıda bırakılır ---- */
+const INTERVIEW = [
+  'Sana nasıl hitap etmemi istersin?',
+  'Kaç yaşındasın, nerede yaşıyorsun?',
+  'Ne iş yapıyorsun? Bir günün genelde nasıl geçer?',
+  'Genelde kaçta kalkar, kaçta yatarsın?',
+  'Ailende kimler var? İsimleriyle söyler misin?',
+  'En yakın arkadaşların kimler?',
+  'Hayatında önemli başka kimler var? Sevgili, eş, iş arkadaşları gibi.',
+  'Hatırlamamı istediğin doğum günleri ya da yıl dönümleri var mı?',
+  'Hangi takımı tutarsın, hangi sporlarla ilgilenirsin?',
+  'Ne tür müzik dinlersin? Favori sanatçıların kimler?',
+  'Boş zamanlarında neler yapmayı seversin?',
+  'Şu sıralar peşinde olduğun hedefler ya da planlar neler?',
+  'Seni en çok ne strese sokar, ne rahatlatır?',
+  'Benimle nasıl konuşmamı istersin? Kısa mı, esprili mi, ciddi mi?',
+  'Asla yapmamamı ya da söylememi istediğin bir şey var mı?',
+  'Son olarak, bilmemi istediğin başka bir şey var mı?'
+];
+let interviewOn = false, offerInterview = false;
+function interviewNext() {
+  const a = M.mem.interview.answers;
+  return INTERVIEW.findIndex((_, i) => a[i] === undefined);
+}
+async function startInterview() {
+  interviewOn = true; offerInterview = false;
+  $('#mempage')?.classList.remove('open'); $('#settings')?.classList.remove('open');
+  const i = interviewNext();
+  if (i < 0) return finishInterview();
+  const intro = i === 0 ? 'Harika. Sana kısa sorular soracağım. Atlamak istediğin soruya "geç", ara vermek için "dur" demen yeterli. ' : 'Kaldığımız yerden devam ediyorum. ';
+  await say(intro + `Soru ${i + 1}: ${INTERVIEW[i]}`);
+  setTimeout(() => { if (interviewOn && SR && !rec && state === 'idle') startRec('ptt'); }, 300);
+}
+async function interviewAnswer(text) {
+  const s = trN(text), i = interviewNext();
+  if (/^(dur|bitir|yeter|sonra devam|şimdilik bu kadar|ara ver)/.test(s)) {
+    interviewOn = false; saveMem();
+    return `Tamam, burada duralım. ${INTERVIEW.length - Object.keys(M.mem.interview.answers).length} soru kaldı; "tanışmaya devam edelim" dediğinde kaldığımız yerden sürdürürüz.`;
+  }
+  M.mem.interview.answers[i] = /^(geç|atla|pas|bilmiyorum|yok)$/.test(s) ? '' : text;
+  M.mem.interview.t = Date.now(); saveMem();
+  const n = interviewNext();
+  if (n < 0) { interviewOn = false; pending.push(() => finishInterview()); return 'Teşekkürler, hepsi bu kadar. Şimdi öğrendiklerimi düzenliyorum.'; }
+  setTimeout(() => { if (interviewOn && SR && !rec && state === 'idle') startRec('ptt'); }, 900);
+  const ack = ['Anladım.', 'Not aldım.', 'Güzel.', 'Tamam.', 'Harika.'][n % 5];
+  return `${ack} Soru ${n + 1}: ${INTERVIEW[n]}`;
+}
+const EXTRACT_FORMAT = `SADECE geçerli bir JSON döndür, başka hiçbir şey yazma. Şema:
+{"hitap":"", "city":"", "about":"kullanıcıyı 2-4 cümleyle anlatan özet (boş olabilir)",
+ "people":[{"name":"", "rel":"ilişkisi", "birthday":"GG.AA veya boş", "notes":"kısa not"}],
+ "traits":[{"cat":"sen|tercih|aliskanlik|hedef|sinir", "text":"üçüncü şahıs, kısa ve net bir bilgi"}],
+ "episodes":[{"date":"YYYY-AA-GG", "text":"kayda değer bir olay"}],
+ "loops":[{"text":"ileride sorulacak/hatırlatılacak konu", "due":"YYYY-AA-GG veya boş"}],
+ "done_loops":["sonuçlanan açık konu"], "forget":["kullanıcının unutulmasını istediği bilgi"]}
+Bilinmeyen alanları boş bırak ya da boş liste ver. Sadece GERÇEKTEN söylenen ya da verilerden açıkça çıkan bilgileri yaz; tahmin ettiğini "muhtemelen" diye belirt; asla uydurma.`;
+function parseJSONLoose(t) {
+  const a = t.indexOf('{'), b = t.lastIndexOf('}');
+  if (a < 0 || b <= a) throw new Error('JSON bulunamadı');
+  return JSON.parse(t.slice(a, b + 1).replace(/,\s*([}\]])/g, '$1'));
+}
+function applyExtraction(j, src) {
+  let n = { people: 0, traits: 0, loops: 0 };
+  const P = M.profile;
+  if (j.hitap && src === 'röportaj') P.hitap = j.hitap;
+  if (j.city && !P.city) P.city = j.city;
+  if (j.about) P.about = P.about && src !== 'röportaj' ? P.about : j.about;
+  if (j.hitap || j.city || j.about) P.updated = Date.now();
+  (j.people || []).forEach(p => { const before = M.mem.people.length; personUpsert(p, src, true); if (M.mem.people.length > before) n.people++; });
+  (j.traits || []).forEach(t => { if (traitAdd(t.text, t.cat, src, true)) n.traits++; });
+  (j.episodes || []).forEach(e => episodeAdd(e.text, e.date));
+  (j.loops || []).forEach(l => { const b = M.mem.loops.length; loopAdd(l.text, l.due, src); if (M.mem.loops.length > b) n.loops++; });
+  (j.done_loops || []).forEach(loopDone);
+  (j.forget || []).forEach(forget);
+  saveMem(); renderMemPage(); fillSettings();
+  return n;
+}
+async function finishInterview() {
+  const a = M.mem.interview.answers;
+  const qa = INTERVIEW.map((q, i) => a[i] ? `S: ${q}\nC: ${a[i]}` : '').filter(Boolean).join('\n\n');
+  if (!qa) { M.mem.interview.done = true; saveMem(); return; }
+  setState('thinking', 'SENİ TANIYORUM');
+  try {
+    const raw = await think(`${timeBlock()}\n\nKullanıcı ${M.profile.name || ''} ile yapılan tanışma röportajının cevaplarından onun hakkında kalıcı bir hafıza çıkar. "about" alanına onu tanıtan sıcak ama nesnel bir özet yaz.\n${EXTRACT_FORMAT}`,
+      [{ role: 'user', content: qa }], { quality: true });
+    const n = applyExtraction(parseJSONLoose(raw), 'röportaj');
+    M.mem.interview.done = true; saveMem(); setState('idle');
+    await say(`Seni artık çok daha iyi tanıyorum, ${M.profile.hitap || M.profile.name}. ${n.people ? n.people + ' kişiyi, ' : ''}${n.traits} şeyi aklıma yazdım. Yanlış anladığım bir şey olursa "Beni nasıl tanıyorsun" sayfasından düzeltebilirsin.`);
+  } catch (e) {
+    setState('idle'); await say(quotaMessage(e.message) || 'Cevaplarını kaydettim ama düzenlerken bir sorun oldu; biraz sonra tekrar deneyeceğim.');
+  }
+}
+
+/* ---- geçmişten öğrenme: Gmail + Takvim + WhatsApp (izin verilen kaynaklar) ---- */
+async function pool(items, n, fn) { const out = []; let i = 0; await Promise.all(Array.from({ length: n }, async () => { while (i < items.length) { const k = i++; try { out[k] = await fn(items[k]); } catch { out[k] = null; } } })); return out; }
+const addrName = v => (v || '').split(',').map(x => x.trim()).filter(Boolean).map(x => { const m = x.match(/^"?([^"<]*)"?\s*<([^>]+)>/); return m ? { n: m[1].trim() || m[2], e: m[2].toLowerCase() } : { n: x, e: x.toLowerCase() }; });
+async function gmailStats() {
+  const list = async q => (await gfetch(`https://gmail.googleapis.com/gmail/v1/users/me/messages?q=${encodeURIComponent(q)}&maxResults=120`)).messages || [];
+  const meta = (ids, hdr) => pool(ids.map(x => x.id), 12, id => gfetch(`https://gmail.googleapis.com/gmail/v1/users/me/messages/${id}?format=metadata${hdr.map(h => '&metadataHeaders=' + h).join('')}`));
+  const H = (m, n) => (m?.payload?.headers || []).find(h => h.name.toLowerCase() === n)?.value || '';
+  const sent = await meta(await list('in:sent newer_than:180d'), ['To', 'Subject']);
+  const inbox = await meta(await list('in:inbox category:primary newer_than:120d'), ['From', 'Subject']);
+  const cnt = new Map(), bump = (k, n) => { const x = cnt.get(k.e) || { n: k.n, c: 0, sent: 0 }; x.c++; if (n) x.sent++; if (k.n.length > x.n.length) x.n = k.n; cnt.set(k.e, x); };
+  sent.filter(Boolean).forEach(m => addrName(H(m, 'to')).forEach(k => bump(k, true)));
+  inbox.filter(Boolean).forEach(m => addrName(H(m, 'from')).forEach(k => bump(k, false)));
+  const people = [...cnt.entries()].filter(([e]) => !/no-?reply|noreply|bildirim|notification|info@|bilgi@|destek|support|newsletter|mailer/i.test(e))
+    .sort((a, b) => (b[1].sent * 3 + b[1].c) - (a[1].sent * 3 + a[1].c)).slice(0, 25).map(([e, x]) => `${x.n} <${e}> (sen ${x.sent} kez yazdın, toplam ${x.c})`);
+  const bills = [...new Set(inbox.filter(Boolean).filter(m => /fatura|ekstre|son ödeme|abonelik|kira|aidat/i.test(H(m, 'subject'))).map(m => addrName(H(m, 'from'))[0]?.n).filter(Boolean))].slice(0, 12);
+  const subjects = sent.filter(Boolean).slice(0, 15).map(m => '- ' + H(m, 'subject')).join('\n');
+  const style = sent.filter(Boolean).slice(0, 6).map(m => '- ' + decodeHtml(m.snippet || '').slice(0, 160)).join('\n');
+  return `GMAIL (son 6 ay):\nEn çok yazıştığı kişiler:\n${people.join('\n')}\nDüzenli fatura/ödeme gönderenleri: ${bills.join(', ') || '-'}\nGönderdiği maillerin konuları:\n${subjects}\nGönderdiği maillerden örnek başlangıçlar (üslubu için):\n${style}`;
+}
+async function calendarStats() {
+  const from = new Date(Date.now() - 365 * 864e5).toISOString(), to = new Date(Date.now() + 90 * 864e5).toISOString();
+  let items = [], pageToken = '';
+  for (let k = 0; k < 4; k++) {
+    const j = await gfetch(`https://www.googleapis.com/calendar/v3/calendars/primary/events?singleEvents=true&orderBy=startTime&maxResults=2500&timeMin=${from}&timeMax=${to}&fields=nextPageToken,items(summary,start,location)${pageToken ? '&pageToken=' + pageToken : ''}`);
+    items = items.concat(j.items || []); pageToken = j.nextPageToken; if (!pageToken) break;
+  }
+  const G = new Map();
+  items.forEach(e => {
+    if (!e.summary) return; const d = new Date(e.start.dateTime || e.start.date + 'T00:00');
+    const g = G.get(e.summary) || { n: 0, wd: {}, h: {}, loc: e.location || '', last: '' };
+    g.n++; g.wd[d.getDay()] = (g.wd[d.getDay()] || 0) + 1; if (e.start.dateTime) g.h[d.getHours()] = (g.h[d.getHours()] || 0) + 1; g.last = ymd(d); G.set(e.summary, g);
   });
+  const WD = ['pazar', 'pazartesi', 'salı', 'çarşamba', 'perşembe', 'cuma', 'cumartesi'];
+  const top = (o) => Object.entries(o).sort((a, b) => b[1] - a[1])[0];
+  const rec = [...G.entries()].filter(([, g]) => g.n >= 3).sort((a, b) => b[1].n - a[1].n).slice(0, 25)
+    .map(([t, g]) => { const w = top(g.wd), h = top(g.h); return `${t}: ${g.n} kez, çoğunlukla ${WD[w[0]]}${h ? ' saat ' + h[0] + ':00' : ''}${g.loc ? ', ' + g.loc : ''} (son ${g.last})`; });
+  const bdays = items.filter(e => /doğum gün|dogum gun|birthday|yıl dönüm|yildonum|anniversary/i.test(e.summary || '')).map(e => `${e.summary} — ${(e.start.date || e.start.dateTime || '').slice(0, 10)}`);
+  const upcoming = items.filter(e => new Date(e.start.dateTime || e.start.date) > new Date()).slice(0, 15).map(e => `${(e.start.dateTime || e.start.date).slice(0, 10)} ${e.summary}`);
+  return `TAKVİM (son 1 yıl + önümüzdeki 3 ay, ${items.length} etkinlik):\nTekrarlayan etkinlikler:\n${rec.join('\n') || '-'}\nDoğum günü / yıl dönümü kayıtları:\n${[...new Set(bdays)].slice(0, 20).join('\n') || '-'}\nYaklaşan önemli etkinlikler:\n${upcoming.join('\n') || '-'}`;
+}
+function whatsappStats() {
+  if (!wa) return '';
+  const st = wa.stats || {};
+  const rows = Object.keys(st).length ? Object.entries(st).sort((a, b) => b[1].n - a[1].n).slice(0, 20).map(([n, x]) => `${n}: ${x.n} mesaj (${x.days} farklı gün)`)
+    : waGroups().slice(0, 20).map(g => `${g.sender}: ${g.msgs.length} mesaj`);
+  return `WHATSAPP (bilgisayara gelen bildirimlerden, en sık yazışılanlar):\n${rows.join('\n')}`;
+}
+async function learnFromHistory(silent) {
+  if (!hasBrain()) return silent ? null : say('Geçmişinden öğrenebilmem için önce bir yapay zeka anahtarı gerekiyor.');
+  const parts = [], used = [];
+  setState('thinking', 'GEÇMİŞİNİ İNCELİYORUM');
+  if (!silent) addLog('sys', '◆ Gmail, Takvim ve WhatsApp geçmişin inceleniyor…');
+  if (token && S.learnGmail !== false) { try { parts.push(await gmailStats()); used.push('gmail'); } catch (e) { console.warn('gmail öğren', e); } }
+  if (token && S.learnCal !== false) { try { parts.push(await calendarStats()); used.push('takvim'); } catch (e) { console.warn('takvim öğren', e); } }
+  if (S.learnWa !== false) { const w = whatsappStats(); if (w) { parts.push(w); used.push('whatsapp'); } }
+  if (!parts.length) { setState('idle'); return silent ? null : say('İnceleyebileceğim bir veri bulamadım. Google bağlantını ve ayarlardaki izinleri kontrol eder misin?'); }
+  try {
+    const raw = await think(`${timeBlock()}\n\nAşağıda kullanıcının (${M.profile.name || 'kullanıcı'}) kendi verilerinden çıkarılmış istatistikler var. Bunlardan onu tanımana yarayacak kalıcı bir hafıza çıkar:
+- people: hayatındaki önemli KİŞİLER (şirketleri, bankaları, bültenleri, otomatik gönderenleri ALMA). İlişkiyi ancak açıkça anlaşılıyorsa yaz, emin değilsen "muhtemelen …" de ya da boş bırak. Takvimde doğum günü varsa ekle.
+- traits: rutinler ("Her salı 19:00'da spor yapıyor"), düzenli ödemeler ("Garanti kredi kartı kullanıyor"), ilgi alanları, yazışma üslubu ("Maillerinde kısa ve resmi yazıyor").
+- loops: yaklaşan ve hatırlatılması faydalı önemli olaylar.
+Kullanıcının zaten bilinen hafızası (bunları tekrar ekleme):\n${memoryContext('', true).slice(0, 2500)}\n${EXTRACT_FORMAT}`,
+      [{ role: 'user', content: parts.join('\n\n') }], { quality: true });
+    const n = applyExtraction(parseJSONLoose(raw), used.join('+'));
+    used.forEach(k => M.mem.learned[k] = Date.now()); saveMem(); setState('idle');
+    if (!silent || n.people + n.traits) await say(`Geçmişini inceledim. ${n.people} kişiyi ve ${n.traits} alışkanlık ya da özelliğini öğrendim${n.loops ? ', ' + n.loops + ' yaklaşan konuyu da not ettim' : ''}. Hepsini "Beni nasıl tanıyorsun" sayfasında görebilir, yanlış olanları silebilirsin.`);
+    return n;
+  } catch (e) { setState('idle'); if (!silent) await say(quotaMessage(e.message) || 'Geçmişini incelerken bir sorun oldu: ' + e.message.slice(0, 100)); }
+}
+
+/* ---- günü sindirme: sohbetlerden yeni bilgi, olay ve açık konu çıkarma ---- */
+async function runDigest(force) {
+  const since = M.mem.digestAt || 0;
+  const msgs = M.history.filter(h => h.t > since && !/^\(/.test(h.c));
+  if (!hasBrain() || (!force && msgs.filter(h => h.r === 'u').length < 3)) return;
+  try {
+    const convo = msgs.map(h => `${msgStamp(h.t)}${h.r === 'u' ? 'Kullanıcı' : 'Jarvis'}: ${h.c.slice(0, 400)}`).join('\n');
+    const raw = await think(`${timeBlock()}\n\nSen Jarvis'in hafıza modülüsün. Aşağıdaki sohbetlerden kullanıcı hakkında KALICI değeri olan yeni bilgileri, hayatındaki kişileri, kayda değer olayları (episodes) ve ileride sorulması/hatırlatılması gereken açık konuları (loops) çıkar. Sonuçlanan açık konuları done_loops'a yaz. Sıradan komutları (müzik aç, saat kaç) KAYDETME. Zaten bilinenleri tekrar ekleme.\nBilinen hafıza:\n${memoryContext('', true).slice(0, 2500)}\n${EXTRACT_FORMAT}`,
+      [{ role: 'user', content: convo }], {});
+    applyExtraction(parseJSONLoose(raw), 'gece özeti');
+    M.mem.digestAt = Date.now(); saveMem();
+    if (force) addLog('sys', '◆ Günün sohbetleri hafızaya işlendi.');
+  } catch (e) { console.warn('digest', e); if (force) addLog('sys', 'Sindirme yapılamadı: ' + e.message.slice(0, 120)); }
+}
+
+/* ---- "Jarvis beni nasıl tanıyor?" sayfası ---- */
+function renderMemPage() {
+  const box = $('#memBody'); if (!box || !$('#mempage')?.classList.contains('open')) { renderFacts(); return; }
+  const mm = M.mem, del = (k, id) => `<button data-k="${k}" data-id="${id}">SİL</button>`;
+  const sec = (t, html) => `<h4>${t}</h4>${html || '<div class="hint">Henüz yok.</div>'}`;
+  const iv = Object.keys(mm.interview.answers).length;
+  let h = `<div class="hint">${mm.traits.length} özellik · ${mm.people.length} kişi · ${mm.episodes.length} anı · ${mm.loops.filter(l => !l.done).length} açık konu. Tanışma röportajı: ${mm.interview.done ? 'tamamlandı' : iv ? iv + '/' + INTERVIEW.length : 'yapılmadı'}.${mm.digestAt ? ' Son sindirme: ' + new Date(mm.digestAt).toLocaleString('tr-TR', { dateStyle: 'short', timeStyle: 'short' }) : ''}</div>`;
+  if (M.profile.about) h += sec('ÖZET', `<div class="fact">${esc(M.profile.about)}</div>`);
+  for (const [c, label] of Object.entries(TRAIT_CATS)) {
+    const arr = mm.traits.filter(t => t.cat === c);
+    if (arr.length) h += sec(label.toLocaleUpperCase('tr'), arr.map(t => `<div class="fact">◆ ${esc(t.text)} <small style="color:var(--dim)">${esc(t.src || '')}</small>${del('traits', t.id)}</div>`).join(''));
+  }
+  h += sec('HAYATINDAKİ İNSANLAR', mm.people.slice().sort((a, b) => a.name.localeCompare(b.name, 'tr')).map(p => `<div class="fact">◆ <b>${esc(p.name)}</b>${p.rel ? ' · ' + esc(p.rel) : ''}${p.birthday ? ' · 🎂 ' + esc(p.birthday) : ''}${p.notes ? ' <small style="color:var(--dim)">' + esc(p.notes) + '</small>' : ''}${del('people', p.id)}</div>`).join(''));
+  const ht = habitText(); if (ht) h += sec('GÖZLEMLERİM', `<div class="fact">${esc(ht)}</div>`);
+  h += sec('AÇIK KONULAR', mm.loops.filter(l => !l.done).map(l => `<div class="fact">◷ ${esc(l.text)}${l.due ? ' <small style="color:var(--a)">' + l.due + '</small>' : ''}${del('loops', l.id)}</div>`).join(''));
+  h += sec('YAŞADIKLARIMIZ', mm.episodes.slice(-25).reverse().map(e => `<div class="fact"><small style="color:var(--dim)">${e.date}</small>&nbsp; ${esc(e.text)}${del('episodes', e.id)}</div>`).join(''));
+  box.innerHTML = h;
+  box.querySelectorAll('button[data-k]').forEach(b => b.onclick = () => {
+    const k = b.dataset.k; M.removed.push(b.dataset.id); M.mem[k] = M.mem[k].filter(x => x.id !== b.dataset.id); saveMem(); renderMemPage();
+  });
+  ['learnGmail', 'learnCal', 'learnWa'].forEach(k => { const el = $('#' + k); if (el) el.checked = S[k] !== false; });
+  $('#memIv').textContent = mm.interview.done ? 'RÖPORTAJI TEKRARLA' : iv ? 'RÖPORTAJA DEVAM' : 'TANIŞMA RÖPORTAJI';
+}
+function renderFacts() {   // ayarlardaki kısa özet
+  const box = $('#facts'); if (!box) return;
+  const mm = M.mem;
+  box.innerHTML = `<div class="hint">${mm.traits.length} özellik · ${mm.people.length} kişi · ${mm.episodes.length} anı · ${mm.loops.filter(l => !l.done).length} açık konu</div>
+    <button class="btn p" id="openMem" style="margin-top:8px;width:100%">◆ JARVIS BENİ NASIL TANIYOR? →</button>`;
+  $('#openMem').onclick = openMemPage;
+}
+function openMemPage() { $('#settings').classList.remove('open'); $('#mempage').classList.add('open'); renderMemPage(); }
+function bindMemPage() {
+  $('#memClose').onclick = () => $('#mempage').classList.remove('open');
+  if ($('#pushBtn')) $('#pushBtn').onclick = () => { $('#settings').classList.remove('open'); pushSetup(); };
+  $('#memIv').onclick = () => { if (M.mem.interview.done) M.mem.interview = { done: false, answers: {} }; startInterview(); };
+  $('#memLearn').onclick = () => { $('#mempage').classList.remove('open'); learnFromHistory(false); };
+  $('#memDigest').onclick = () => runDigest(true).then(renderMemPage);
+  $('#memAdd').onclick = () => { const v = $('#memNew').value.trim(); if (v) { traitAdd(v, 'sen', 'elle'); $('#memNew').value = ''; } };
+  ['learnGmail', 'learnCal', 'learnWa'].forEach(k => { const el = $('#' + k); if (el) el.onchange = () => { S[k] = el.checked; save('jarvis.settings', S); }; });
 }
 
 /* =========================================================
@@ -941,6 +1328,10 @@ Sadece belgenin kendisini yaz; öncesine ya da sonrasına açıklama, [[ ]] komu
   try { md = await think(sys, [...recent, { role: 'user', content: msgStamp(Date.now()) + (userText || title || 'Bu konuyu PDF yap') }], { quality: true }); }
   catch (e) { setState('idle'); return say(quotaMessage(e.message) || 'Belgeyi yazarken bir sorun oldu: ' + e.message.slice(0, 120)); }
   md = md.replace(/^```(?:markdown|md)?\s*|```\s*$/g, '').replace(/\[\[[^\]]*\]\]/g, '').trim();
+  await finishPdf(md, title);
+}
+async function finishPdf(md, title) {
+  const h = M.profile.hitap || 'efendim';
   const t1 = (md.match(/^#\s+(.+)$/m) || [])[1] || title || 'Jarvis belgesi';
   lastDoc = { title: t1.replace(/\*\*/g, ''), md, blob: null, file: fileSafe(t1.replace(/\*\*/g, '')) + '.pdf' };
   setState('thinking', 'PDF OLUŞTURULUYOR');
@@ -1000,6 +1391,271 @@ $('#docShare').onclick = shareDoc;
 $('#docDl').onclick = downloadDoc;
 $('#docPrint').onclick = printDoc;
 $('#docClose').onclick = () => $('#docv').classList.remove('open');
+
+/* =========================================================
+   GÖREN JARVIS — kamera, belge tarama, bilgisayar ekranı (Gemini görüntü anlama)
+   ========================================================= */
+function shrinkImage(file, max = 1400) {
+  return new Promise((res, rej) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const k = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+      res({ b64: c.toDataURL('image/jpeg', 0.82).split(',')[1], mime: 'image/jpeg' });
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(new Error('Fotoğraf okunamadı')); };
+    img.src = url;
+  });
+}
+async function callGeminiVision(sys, question, b64, mime, quality = true) {
+  if (!S.geminiKey) throw new Error('Görme için Gemini anahtarı gerekiyor');
+  let last = null;
+  for (const m of gemOrder(quality).slice(0, 5)) {
+    try {
+      const j = await fetchJSON(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(m)}:generateContent`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': S.geminiKey },
+        body: JSON.stringify({ systemInstruction: { parts: [{ text: sys }] }, contents: [{ role: 'user', parts: [{ text: question }, { inline_data: { mime_type: mime, data: b64 } }] }], generationConfig: { temperature: .4, maxOutputTokens: 4096 } })
+      }, 60000);
+      const t = j.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('').trim();
+      if (t) { geminiLast = m; return t; }
+      last = new Error('boş cevap');
+    } catch (e) {
+      last = e;
+      if (/^429/.test(e.message)) { gemMark(m, /minute/i.test(e.message) ? 65e3 : msToQuotaReset()); continue; }
+      if (MODEL_GONE.test(e.message)) { gemMark(m, 7 * 864e5); continue; }
+      throw e;
+    }
+  }
+  throw last || new Error('Gemini kotası doldu');
+}
+const scanIntent = t => /(tara|pdf|belge(ye|yi)? (çevir|yap)|dijital|metne çevir)/i.test(t || '');
+async function visionAsk(b64, mime, question, source) {
+  const h = M.profile.hitap || 'efendim';
+  habitAct('gorme');
+  addLog('u', `(${source === 'ekran' ? '🖥 ekran' : '📷 fotoğraf'}) ${question}`);
+  pushHistory('u', `(${source === 'ekran' ? 'bilgisayar ekranı' : 'fotoğraf'} gösterdi) ${question}`);
+  setState('thinking', source === 'ekran' ? 'EKRANA BAKIYORUM' : 'GÖRÜNTÜYÜ İNCELİYORUM');
+  try {
+    if (source !== 'ekran' && scanIntent(question)) {
+      const md = await callGeminiVision(`${timeBlock()}\nSen bir belge tarayıcısısın. Fotoğraftaki belgeyi eksiksiz ve doğru şekilde metne dök; düzenini koru. Biçim: ilk satır "# Belge başlığı", bölümler "## ", maddeler "- ", tablolar varsa satır satır "Alan: değer". Okunamayan yerlere [okunamadı] yaz. Sadece belgenin içeriğini yaz.`, question, b64, mime, true);
+      setState('idle');
+      await say('Belgeyi okudum, PDF\'e çeviriyorum.');
+      return finishPdf(md.replace(/^```(?:markdown|md)?\s*|```\s*$/g, '').trim(), 'Taranan belge');
+    }
+    const sys = systemPrompt(question, true) + `\n\nKULLANICI SANA ${source === 'ekran' ? 'BİLGİSAYAR EKRANININ GÖRÜNTÜSÜNÜ' : 'BİR FOTOĞRAF'} GÖSTERDİ. Sorusunu görüntüye bakarak cevapla. Metin, tutar, tarih, son ödeme günü, hata mesajı gibi önemli ayrıntıları doğru oku ve söyle; emin değilsen belirt. Kısa ve sesli okunacak şekilde konuş (en fazla 6 cümle). Görüntüde fatura, randevu ya da son tarih varsa ve kullanıcı isterse [[GOREV_EKLE]] kullanabilirsin. Kişileri yüzlerinden tanımaya çalışma.`;
+    const raw = await callGeminiVision(sys, question, b64, mime, true);
+    const reply = await runActions(raw);
+    setState('idle'); addLog('j', reply); pushHistory('j', reply);
+    const jobs = pending; pending = []; await speak(reply);
+    for (const j of jobs) { try { await j(); } catch (e) { addLog('sys', 'HATA: ' + e.message); } }
+  } catch (e) {
+    setState('idle');
+    await say(quotaMessage(e.message) || (/Gemini anahtarı/.test(e.message) ? `Görebilmem için ayarlara bir Gemini anahtarı girmen gerekiyor, ${h}.` : 'Görüntüyü incelerken bir sorun oldu: ' + e.message.slice(0, 120)));
+  }
+}
+function bindCamera() {
+  const btn = $('#cam'), inp = $('#camIn'); if (!btn || !inp) return;
+  btn.onclick = () => inp.click();
+  inp.onchange = async () => {
+    const f = inp.files?.[0]; inp.value = ''; if (!f) return;
+    const q = $('#txt').value.trim() || 'Bu fotoğrafta ne görüyorsun? Önemli bir bilgi (tutar, tarih, son ödeme günü, uyarı) varsa söyle.';
+    $('#txt').value = '';
+    try { const im = await shrinkImage(f); await visionAsk(im.b64, im.mime, q, 'kamera'); }
+    catch (e) { toast(e.message); }
+  };
+}
+async function screenLook(question) {
+  const h = M.profile.hitap || 'efendim';
+  await readAgentStatus().catch(() => {});
+  if (!agentOnline()) return say(`Bilgisayarına ulaşamıyorum, ${h}. PC ajanı kapalı ya da bilgisayar uykuda olabilir.`);
+  setState('thinking', 'EKRAN GÖRÜNTÜSÜ ALINIYOR');
+  try {
+    const r = await agentCmd('pc', { action: 'ekran' }, 45000);
+    if (!r.image) throw new Error('görüntü gelmedi');
+    await visionAsk(r.image, r.mime || 'image/jpeg', question || 'Ekranımda ne var? Önemli bir şey ya da hata varsa açıkla.', 'ekran');
+  } catch (e) { setState('idle'); await say('Ekran görüntüsünü alamadım: ' + e.message.slice(0, 120)); }
+}
+
+/* =========================================================
+   BİLGİSAYAR KONTROLÜ — PC ajanı üzerinden (kapatma/yeniden başlatma onay ister)
+   ========================================================= */
+let pendingConfirm = null;
+const PC_NAMES = { kilitle: 'kilitle', uyku: 'uyku', kapat: 'kapat', yeniden_baslat: 'yeniden_baslat', iptal: 'iptal', ses: 'ses', ac: 'ac', ekran: 'ekran' };
+async function pcCmd(action, arg = '', confirmed = false) {
+  const h = M.profile.hitap || 'efendim';
+  action = PC_NAMES[(action || '').toLowerCase().replace('ç', 'c').replace('ı', 'i').replace(' ', '_')] || action;
+  if (action === 'ekran') return screenLook(arg);
+  if ((action === 'kapat' || action === 'yeniden_baslat') && !confirmed) {
+    pendingConfirm = { action, arg, exp: Date.now() + 30000 };
+    return say(`Bilgisayarı ${action === 'kapat' ? 'kapatmamı' : 'yeniden başlatmamı'} istediğinden emin misin, ${h}? Açık işlerin kaybolabilir. "Evet" dersen 60 saniye sonra ${action === 'kapat' ? 'kapanır' : 'yeniden başlar'}.`);
+  }
+  await readAgentStatus().catch(() => {});
+  if (!agentOnline()) return say(`Bilgisayarına ulaşamıyorum, ${h}. PC ajanı kapalı ya da bilgisayar uykuda olabilir.`);
+  setState('thinking', 'BİLGİSAYARA KOMUT');
+  try { const r = await agentCmd('pc', { action, arg }, 30000); setState('idle'); fx.ok(); await say(r.message || 'Tamam.'); }
+  catch (e) { setState('idle'); await say(e.message === 'zaman aşımı' ? 'Bilgisayardan cevap gelmedi.' : 'Yapamadım: ' + e.message.slice(0, 120)); }
+}
+function pcIntent(t) {
+  const s = trN(t);
+  if (!/bilgisayar|pc|laptop|ekran|kapatmayı|kapanmayı/.test(s) && !/^(excel|word|chrome|spotify|not defteri|hesap makinesi)/.test(s)) return null;
+  if (/(kapatma(yı)?|kapanma(yı)?) iptal|iptal et/.test(s)) return { action: 'iptal' };
+  if (/ekran(ım|ımı|ıma|ımdaki|da|daki)? ?(bak|gör|ne var|oku|açıkla|incele)|ekranımdaki/.test(s)) return { action: 'ekran', arg: t };
+  if (/kilitle/.test(s)) return { action: 'kilitle' };
+  if (/uyku|uyut/.test(s)) return { action: 'uyku' };
+  if (/yeniden başlat|restart/.test(s)) return { action: 'yeniden_baslat' };
+  if (/bilgisayar(ı)? kapat|pc(yi)? kapat/.test(s)) return { action: 'kapat' };
+  const vol = s.match(/ses(i|ini)? (yüzde )?(\d{1,3})/); if (vol && /bilgisayar/.test(s)) return { action: 'ses', arg: vol[3] };
+  if (/bilgisayar(ın)? ses(i|ini)? (kapat|kıs)/.test(s)) return { action: 'ses', arg: /kapat/.test(s) ? 'kapat' : 'azalt' };
+  if (/bilgisayar(ın)? ses(i|ini)? (aç|artır|yükselt)/.test(s)) return { action: 'ses', arg: 'artır' };
+  const op = t.match(/bilgisayar(?:da|dan)?\s+(.+?)['’]?(?:yı|yi|yu|yü|ı|i|u|ü)?\s+aç/i); if (op) return { action: 'ac', arg: op[1].trim() };
+  return null;
+}
+
+/* =========================================================
+   PROTOKOLLER — tek cümleyle bir dizi iş
+   ========================================================= */
+function protocolIntent(t) {
+  const s = trN(t);
+  if (/iyi geceler|gece protokol|yatıyorum|uyumaya gidiyorum/.test(s)) return 'gece';
+  if (/odak (protokol|modu)|çalışma (protokol|modu)|odaklanmam lazım|konsantre/.test(s)) return 'odak';
+  if (/(evden |dışarı |yola )çıkıyorum|çıkış protokol/.test(s)) return 'cikis';
+  if (/eve geldim|evdeyim artık|eve vardım/.test(s)) return 'eve';
+  if (/parti (protokol|modu|zamanı)/.test(s)) return 'parti';
+  if (/^günaydın( jarvis)?$|güne başla|sabah protokol/.test(s)) return 'sabah';
+  return null;
+}
+let focusTimer = null;
+async function runProtocol(k) {
+  const h = M.profile.hitap || M.profile.name || 'efendim';
+  habitAct('protokol');
+  if (k === 'sabah') { M.mem.briefedOn = ''; if (!(await morningBrief())) await say(briefingText()); return; }
+  if (k === 'gece') {
+    const tom = new Date(); tom.setDate(tom.getDate() + 1);
+    const ev = events.filter(e => e.start.toDateString() === tom.toDateString() && !e.allDay).sort((a, b) => a.start - b.start);
+    const due = tasks.filter(t => t.due === ymd(tom)).map(t => t.title);
+    const bd = upcomingBirthdays(1).filter(b => b.left === 1).map(b => b.p.name);
+    const parts = [`İyi geceler ${h}.`];
+    if (ev.length) parts.push(`Yarın ilk işin saat ${clock(ev[0].start)}'da ${ev[0].title}${ev.length > 1 ? `, toplam ${ev.length} etkinliğin var` : ''}.`);
+    else parts.push('Yarın takviminde bir etkinlik görünmüyor.');
+    if (due.length) parts.push(`Yarın sonu gelen işler: ${due.join(', ')}.`);
+    if (bd.length) parts.push(`Unutma, yarın ${bd.join(' ve ')} için doğum günü.`);
+    if (ytActive()) ytControl('pause');
+    let pcMsg = '';
+    if (agentOnline()) { try { await agentCmd('pc', { action: 'kilitle' }, 20000); pcMsg = ' Bilgisayarını da kilitledim.'; } catch { } }
+    parts.push((pcMsg || '') + ' İyi uykular.');
+    return say(parts.join(' ').replace(/\s+/g, ' '));
+  }
+  if (k === 'odak') {
+    clearTimeout(focusTimer);
+    focusTimer = setTimeout(async () => {
+      fx.ok(); toast('⏱ 50 dakika doldu: 10 dakika mola!', 8000);
+      try { const reg = await navigator.serviceWorker?.ready; reg?.showNotification('⏱ Mola zamanı', { body: '50 dakika odaklandın. 10 dakika mola ver, su iç.', icon: 'icon-192.png', tag: 'odak' }); } catch { }
+      say(`50 dakika doldu, ${h}. On dakika mola ver; su içmeyi unutma.`);
+    }, 50 * 60e3);
+    await say(`Odak protokolü başladı, ${h}. 50 dakika sonra mola için haber vereceğim. Sakin bir çalışma müziği açıyorum.`);
+    return playYouTube('lofi çalışma müziği odaklanma', 'liste');
+  }
+  if (k === 'cikis') {
+    const now = new Date(), next = events.filter(e => !e.allDay && e.start > now).sort((a, b) => a.start - b.start)[0];
+    const parts = [];
+    if (weather) {
+      parts.push(`Dışarıda ${weather.temp} derece${weather.feels !== weather.temp ? ', hissedilen ' + weather.feels : ''}.`);
+      if (weather.rainFrom !== undefined) parts.push(`Saat ${weather.rainFrom} civarı yağmur bekleniyor; şemsiyeni al.`);
+      else if (weather.temp <= 8) parts.push('Hava soğuk, kalın bir şeyler giy.');
+    }
+    if (next) parts.push(`Sıradaki etkinliğin saat ${clock(next.start)}'da ${next.title}${next.loc ? ', ' + next.loc : ''}.`);
+    const loops = M.mem.loops.filter(l => !l.done && l.due && l.due <= ymd(now)).map(l => l.text);
+    if (loops.length) parts.push('Aklında olsun: ' + loops.slice(0, 2).join('; ') + '.');
+    return say((parts.join(' ') || 'Her şey yolunda görünüyor.') + ` İyi yolculuklar, ${h}.`);
+  }
+  if (k === 'eve') {
+    const ww = waGroups().filter(x => x.waiting).map(x => x.sender);
+    const parts = [`Hoş geldin ${h}.`];
+    if (ww.length) parts.push(`WhatsApp'ta ${ww.slice(0, 3).join(', ')} cevap bekliyor.`);
+    if (mails.length) parts.push(`${mails.length} okunmamış önemli mailin var.`);
+    const due = tasks.filter(t => t.due && t.due <= ymd(new Date())).map(t => t.title);
+    if (due.length) parts.push(`Bugün kalan işler: ${due.slice(0, 3).join(', ')}.`);
+    if (parts.length === 1) parts.push('Bekleyen bir şey yok; dinlenebilirsin.');
+    return say(parts.join(' '));
+  }
+  if (k === 'parti') {
+    if (agentOnline() && !isIOS) agentCmd('pc', { action: 'ses', arg: '80' }, 20000).catch(() => { });
+    await say(`Parti protokolü devrede, ${h}. Komşulardan şikâyet gelirse benden bilmesinler.`);
+    return playYouTube('türkçe parti şarkıları karışık', 'liste');
+  }
+}
+
+/* =========================================================
+   MAİL TASLAĞI — senin üslubunla yazar, Gmail'de TASLAK oluşturur, ASLA göndermez
+   ========================================================= */
+async function resolveRecipient(who) {
+  if (/@/.test(who)) return who.match(/[\w.+-]+@[\w-]+\.[\w.-]+/)?.[0] || who;
+  const name = who.trim(); if (!name) return '';
+  try {
+    const q = encodeURIComponent(`from:"${name}" OR to:"${name}"`);
+    const l = await gfetch(`https://gmail.googleapis.com/gmail/v1/users/me/messages?q=${q}&maxResults=6`);
+    for (const m of l.messages || []) {
+      const j = await gfetch(`https://gmail.googleapis.com/gmail/v1/users/me/messages/${m.id}?format=metadata&metadataHeaders=From&metadataHeaders=To`);
+      for (const hd of j.payload?.headers || []) for (const a of addrName(hd.value)) if (trN(a.n).includes(trN(name).split(' ')[0]) && /@/.test(a.e)) return a.e;
+    }
+  } catch { }
+  return '';
+}
+function b64utf8(str) { return btoa(unescape(encodeURIComponent(str))); }
+async function mailDraft(who, subject, brief, userText) {
+  const h = M.profile.hitap || 'efendim';
+  if (!token) return say(`Taslak hazırlamam için Google hesabını bağlaman gerekiyor, ${h}.`);
+  setState('thinking', 'TASLAK YAZILIYOR');
+  try {
+    const to = await resolveRecipient(who || '');
+    const style = M.mem.traits.filter(t => /mail|üslup|yaz/i.test(t.text)).map(t => t.text).join('; ');
+    const body = (await think(`${timeBlock()}\n\nSen ${M.profile.name || 'kullanıcı'} adına bir e-posta TASLAĞI yazıyorsun; mail gönderilmeyecek, kullanıcı kontrol edip kendisi gönderecek.\nAlıcı: ${who || '(belirtilmedi)'}. Konu: ${subject || '(uygun bir konu)'}.\nKullanıcının üslubu: ${style || 'nazik, açık ve öz'}.\nSadece mailin metnini yaz: uygun bir selamlama, kısa ve net gövde, kapanış ve "${M.profile.name || ''}" imzası. Başka açıklama, konu satırı ya da [[ ]] komutu yazma.`,
+      [{ role: 'user', content: (userText || '') + '\nYazılacaklar: ' + (brief || userText || '') }], { quality: true })).replace(/\[\[[^\]]*\]\]/g, '').trim();
+    const subj = subject || (await think('Bu mail için 3-7 kelimelik bir konu satırı yaz. Sadece konu satırını yaz.', [{ role: 'user', content: body }], {})).replace(/^konu:\s*/i, '').replace(/["*]/g, '').trim().slice(0, 90);
+    const raw = [to ? `To: ${to}` : '', `Subject: =?UTF-8?B?${b64utf8(subj)}?=`, 'MIME-Version: 1.0', 'Content-Type: text/plain; charset=UTF-8', 'Content-Transfer-Encoding: base64', '', b64utf8(body)].filter((x, i) => x || i > 3).join('\r\n');
+    await gfetch('https://gmail.googleapis.com/gmail/v1/users/me/drafts', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ message: { raw: b64utf8(raw).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '') } }) });
+    setState('idle');
+    const el = document.createElement('div'); el.className = 'msg sys';
+    el.innerHTML = `✉ TASLAK${to ? ' → ' + esc(to) : ''}: <b>${esc(subj)}</b><br><span style="white-space:pre-wrap;text-align:left;display:block;color:var(--txt);font-family:Rajdhani;letter-spacing:0;font-size:14px">${esc(body)}</span><a href="https://mail.google.com/mail/u/0/#drafts" target="_blank" rel="noopener" style="color:var(--a)">GMAIL TASLAKLARINDA AÇ ↗</a>`;
+    $('#log').appendChild(el); $('#log').scrollTop = 1e9;
+    habitAct('mail');
+    await say(`Taslağı hazırladım${to ? '' : ', ama alıcının adresini bulamadım; Gmail\'de eklemen gerekiyor'}. Konu: ${subj}. Gmail'deki Taslaklar klasöründe; kontrol edip kendin gönderebilirsin, ${h}.`);
+  } catch (e) {
+    setState('idle');
+    if (/insufficient|scope|403/i.test(e.message)) { S.scopeVer = 1; save('jarvis.settings', S); return say('Taslak oluşturma izni için sağ üstteki güç düğmesiyle Google\'a bir kez yeniden bağlanman gerekiyor.'); }
+    await say(quotaMessage(e.message) || 'Taslağı oluştururken bir sorun oldu: ' + e.message.slice(0, 120));
+  }
+}
+
+/* =========================================================
+   HAFTALIK RAPOR — bulut beyin pazar akşamı hazırlar; istenince hemen de çıkarılır
+   ========================================================= */
+async function weeklyReport() {
+  const h = M.profile.hitap || 'efendim';
+  try {
+    const { data } = await appReadByName('jarvis-reports.json');
+    const last = data?.weekly?.slice(-1)[0];
+    if (last && (Date.now() - new Date(last.date)) < 6 * 864e5) return say(last.text);
+  } catch { }
+  if (!hasBrain()) return say('Rapor için bir yapay zeka anahtarı gerekiyor.');
+  setState('thinking', 'HAFTALIK RAPOR');
+  const facts = [];
+  try {
+    const a = new Date(Date.now() - 7 * 864e5).toISOString(), b = new Date(Date.now() + 7 * 864e5).toISOString();
+    const j = await gfetch(`https://www.googleapis.com/calendar/v3/calendars/primary/events?singleEvents=true&orderBy=startTime&maxResults=60&timeMin=${a}&timeMax=${b}&fields=items(summary,start)`);
+    const now = new Date(), its = j.items || [];
+    facts.push('Bu hafta: ' + its.filter(e => new Date(e.start.dateTime || e.start.date) <= now).map(e => e.summary).join(', '));
+    facts.push('Gelecek hafta: ' + its.filter(e => new Date(e.start.dateTime || e.start.date) > now).map(e => `${(e.start.dateTime || e.start.date).slice(5, 10)} ${e.summary}`).join(', '));
+  } catch { }
+  facts.push('Açık görevler: ' + tasks.map(t => t.title).join(', '));
+  facts.push('Bu hafta yaşananlar: ' + M.mem.episodes.filter(e => e.date >= ymd(new Date(Date.now() - 7 * 864e5))).map(e => e.text).join('; '));
+  facts.push('Açık konular: ' + M.mem.loops.filter(l => !l.done).map(l => l.text).join('; '));
+  try {
+    const out = await think(c => systemPrompt('haftalık değerlendirme', c) + '\n\nKullanıcıya bu haftanın kısa bir DEĞERLENDİRMESİNİ yap: neler oldu, neler bekliyor, gelecek haftanın önemli noktaları ve varsa nazik bir öneri. 6-8 cümle, sesli okunacak.', [{ role: 'user', content: facts.join('\n') }], { quality: true });
+    setState('idle'); await say((await runActions(out)) || out);
+  } catch (e) { setState('idle'); await say(quotaMessage(e.message) || 'Raporu hazırlayamadım.'); }
+}
 
 /* =========================================================
    İNTERNETTE ARAMA — Tavily (ücretsiz 1000/ay) › PC ajanı üzerinden Tavily
@@ -1095,8 +1751,8 @@ Kullanıcının sorusunu SADECE bu sonuçlara dayanarak, sesli okunacak şekilde
 /* =========================================================
    GOOGLE — giriş, Gmail, Tasks, Drive senkron
    ========================================================= */
-const SCOPES = 'https://www.googleapis.com/auth/gmail.readonly https://www.googleapis.com/auth/tasks https://www.googleapis.com/auth/drive.appdata https://www.googleapis.com/auth/calendar.readonly';
-const SCOPE_VER = 2; // izin listesi değişince yeniden onay istenir
+const SCOPES = 'https://www.googleapis.com/auth/gmail.readonly https://www.googleapis.com/auth/gmail.compose https://www.googleapis.com/auth/tasks https://www.googleapis.com/auth/drive.appdata https://www.googleapis.com/auth/calendar.readonly';
+const SCOPE_VER = 3; // izin listesi değişince yeniden onay istenir
 let tokenClient = null;
 
 (function restoreToken() {
@@ -1139,8 +1795,13 @@ async function gfetch(url, opts = {}) {
   return ct.includes('json') ? r.json() : r.text();
 }
 
+let learnStarted = false;
 async function afterGoogle() {
   await Promise.allSettled([loadMails(), loadTasks(), loadCalendar(), syncNow()]);
+  // ilk Google bağlantısında (izin verilen kaynaklardan) bir kez geçmişten öğren
+  if (!learnStarted && hasBrain() && !M.mem.learned.gmail && !M.mem.learned.takvim && (S.learnGmail !== false || S.learnCal !== false)) {
+    learnStarted = true; setTimeout(() => { if (!busy && !interviewOn) learnFromHistory(false); }, 15000);
+  }
 }
 
 /* ----- Gmail ----- */
@@ -1255,8 +1916,29 @@ function merge(a, b) {
   const sent = new Map();
   [...(a.sent || []), ...(b.sent || [])].forEach(x => sent.set(x.t + x.name, x));
   out.sent = [...sent.values()].sort((x, y) => x.t - y.t).slice(-20);
+  out.mem = mergeMem(a.mem || {}, b.mem || {}, out.removed);
   out.updated = Math.max(a.updated || 0, b.updated || 0);
   return out;
+}
+function mergeMem(a, b, removed) {
+  const o = structuredClone(MEM0.mem);
+  const rm = new Set(removed || []);
+  for (const k of ['people', 'traits', 'episodes', 'loops']) {
+    const m = new Map();
+    [...(a[k] || []), ...(b[k] || [])].forEach(x => { if (!x || rm.has(x.id)) return; const p = m.get(x.id); if (!p || (x.t || 0) >= (p.t || 0)) m.set(x.id, x); });
+    o[k] = [...m.values()].sort((x, y) => (x.t || 0) - (y.t || 0));
+  }
+  o.episodes = o.episodes.slice(-150); o.loops = o.loops.slice(-80);
+  const ha = a.habits || {}, hb = b.habits || {};
+  const opens = new Map(); [...(ha.opens || []), ...(hb.opens || [])].forEach(x => { if (!opens.has(x.d) || opens.get(x.d).m > x.m) opens.set(x.d, x); });
+  o.habits = { opens: [...opens.values()].sort((x, y) => x.d.localeCompare(y.d)).slice(-40), acts: {} };
+  for (const src of [ha.acts || {}, hb.acts || {}]) for (const [k, v] of Object.entries(src)) o.habits.acts[k] = Math.max(o.habits.acts[k] || 0, v);
+  const ia = a.interview || {}, ib = b.interview || {};
+  o.interview = { done: !!(ia.done || ib.done), answers: { ...(ib.answers || {}), ...(ia.answers || {}) }, t: Math.max(ia.t || 0, ib.t || 0) };
+  o.digestAt = Math.max(a.digestAt || 0, b.digestAt || 0);
+  o.learned = { ...(b.learned || {}) }; for (const [k, v] of Object.entries(a.learned || {})) o.learned[k] = Math.max(o.learned[k] || 0, v);
+  o.briefedOn = [a.briefedOn || '', b.briefedOn || ''].sort().pop();
+  return o;
 }
 
 async function syncNow() {
@@ -1276,6 +1958,7 @@ async function syncNow() {
     }
     await readAgentStatus().catch(() => {});
     await readWhatsApp().catch(() => {});
+    if (Date.now() - cloudChecked > 10 * 60e3) { cloudChecked = Date.now(); cloudSt = await readCloudStatus(); }
     const before = new Set(M.history.map(h => h.t));
     if (remote) {
       const merged = merge(M, remote);
@@ -1284,7 +1967,7 @@ async function syncNow() {
       const newSent = merged.sent.filter(x => !M.sent.some(y => y.t === x.t));
       M = merged; if (profChanged) fillSettings();
       if (newSent.length) { renderSent(); newSent.forEach(x => { if (x.from !== S.deviceName) { toast('📁 Yeni dosya geldi: ' + x.name); addLog('sys', '◆ GELEN DOSYA: ' + x.name); } }); }
-      renderFacts();
+      renderMemPage();
     }
     const body = JSON.stringify(M);
     if (syncFileId) {
@@ -1430,6 +2113,7 @@ function renderSent() {
 function openFiles() { updateAgentInfo(); renderSent(); $('#files').classList.add('open'); }
 $('#qFiles').onclick = () => { openFiles(); if (token) readAgentStatus().catch(() => {}); setTimeout(() => $('#fq').focus(), 100); };
 $('#fClose').onclick = () => $('#files').classList.remove('open');
+$('#qMem').onclick = () => openMemPage();
 const doFq = () => { const v = $('#fq').value.trim(); if (v) fileSearch(v, '', 0); };
 $('#fGo').onclick = doFq;
 $('#fq').addEventListener('keydown', e => { if (e.key === 'Enter') doFq(); });
@@ -1625,14 +2309,77 @@ function whatsappContext(compact) {
   }).join('\n') + stale;
 }
 
+
+/* =========================================================
+   PROAKTİF JARVIS — iPhone/PC bildirimleri (Web Push) + sabah brifingi
+   Bildirimleri "bulut beyin" (GitHub Actions, jarvis_bulut.py) gönderir; bilgisayar kapalıyken de çalışır.
+   Şifreleme anahtarları (VAPID) bu cihazda üretilir, Drive'daki gizli Jarvis klasöründe saklanır.
+   ========================================================= */
+const b64u = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const unb64u = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4)), c => c.charCodeAt(0));
+async function appReadByName(name) { const id = await appFind(name); return id ? { id, data: await appRead(id) } : { id: null, data: null }; }
+async function appWrite(name, obj, id) {
+  if (id) return gfetch(`https://www.googleapis.com/upload/drive/v3/files/${id}?uploadType=media`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(obj) });
+  return appCreate(name, obj);
+}
+async function pushSetup() {
+  const h = M.profile.hitap || 'efendim';
+  if (!token) return say(`Bildirimler için önce Google hesabını bağlaman gerekiyor, ${h}.`);
+  if (isIOS && !navigator.standalone && !matchMedia('(display-mode: standalone)').matches)
+    return say('iPhone bildirimleri yalnızca ana ekrana eklenmiş Jarvis uygulamasında çalışır. Jarvis\'i ana ekrandaki ikonundan açıp bu düğmeye tekrar bas.');
+  if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window))
+    return say('Bu cihaz ya da tarayıcı bildirimleri desteklemiyor. iPhone\'da iOS 16.4 veya üstü gerekir.');
+  const perm = await Notification.requestPermission();
+  if (perm !== 'granted') return say('Bildirim izni verilmedi. Ayarlardan Jarvis\'e bildirim izni verip tekrar deneyebilirsin.');
+  setState('thinking', 'BİLDİRİMLER KURULUYOR');
+  try {
+    const { id, data } = await appReadByName('push-config.json');
+    const cfg = data || {};
+    if (!cfg.publicKey || !cfg.privateKey) {
+      const kp = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']);
+      cfg.publicKey = b64u(await crypto.subtle.exportKey('raw', kp.publicKey));
+      cfg.privateKey = (await crypto.subtle.exportKey('jwk', kp.privateKey)).d;
+    }
+    const reg = await navigator.serviceWorker.ready;
+    let sub = await reg.pushManager.getSubscription();
+    if (sub && sub.options?.applicationServerKey && b64u(sub.options.applicationServerKey) !== cfg.publicKey) { await sub.unsubscribe(); sub = null; }
+    if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: unb64u(cfg.publicKey) });
+    const js = sub.toJSON();
+    cfg.subs = (cfg.subs || []).filter(x => x.device !== S.deviceId && x.sub?.endpoint !== js.endpoint);
+    cfg.subs.push({ device: S.deviceId, name: S.deviceName, sub: js, t: Date.now() });
+    await appWrite('push-config.json', cfg, id);
+    S.pushOn = true; save('jarvis.settings', S); setState('idle');
+    reg.showNotification('◆ Jarvis', { body: `Bildirimler bu cihazda (${S.deviceName}) açık. Önemli bir şey olduğunda haber vereceğim.`, icon: 'icon-192.png', tag: 'jarvis-test' });
+    await say(`Bildirimler açıldı, ${h}. Bulut beyin kurulunca bilgisayar kapalıyken de sana haber vereceğim.`);
+  } catch (e) { setState('idle'); console.warn('push', e); await say('Bildirimleri kurarken bir sorun oldu: ' + (e.message || e).toString().slice(0, 120)); }
+}
+async function readCloudStatus() {
+  try { const { data } = await appReadByName('cloud-status.json'); return data; } catch { return null; }
+}
+
+/* sabah: günün ilk açılışında kendiliğinden brifing (bir cihazda dinlendiyse diğerinde tekrarlanmaz) */
+async function morningBrief() {
+  const hr = new Date().getHours();
+  if (hr < 5 || hr >= 13 || M.mem.briefedOn === ymd(new Date()) || !hasBrain()) return false;
+  M.mem.briefedOn = ymd(new Date()); saveMem();
+  setState('thinking', 'SABAH BRİFİNGİ');
+  try {
+    const out = await think(c => systemPrompt('brifing günaydın', c), [{ role: 'user', content: msgStamp(Date.now()) + '(Jarvis açıldı. Kullanıcıya kendiliğinden, sıcak ve kişisel bir sabah brifingi ver. Onu tanıdığını hissettir ama abartma.)' }], {});
+    const clean = (await runActions(out)) || out;
+    addLog('j', clean); pushHistory('j', clean); await speak(clean);
+    return true;
+  } catch (e) { setState('idle'); M.mem.briefedOn = ''; return false; }
+}
+
 /* =========================================================
    AYARLAR
    ========================================================= */
 function fillSettings() {
-  $('#sName').value = M.profile.name; if ($('#sCity')) $('#sCity').value = M.profile.city || ''; $('#sHitap').value = M.profile.hitap; $('#sVip').value = M.profile.vip; $('#sAbout').value = M.profile.about;
+  $('#sName').value = M.profile.name || ''; if ($('#sCity')) $('#sCity').value = M.profile.city || ''; $('#sHitap').value = M.profile.hitap || ''; $('#sVip').value = M.profile.vip || ''; $('#sAbout').value = M.profile.about || '';
   $('#kGem').value = S.geminiKey; $('#kGroq').value = S.groqKey; $('#kOr').value = S.orKey;
   $('#mGem').value = S.geminiModel; $('#mGroq').value = S.groqModel; $('#mOr').value = S.orModel;
   $('#sCid').value = S.clientId; $('#sDev').value = S.deviceName; $('#sRate').value = S.rate; $('#sWake').value = S.wake ? '1' : '0';
+  if ($('#sBrief')) { $('#sBrief').value = M.profile.briefTime || '08:30'; $('#sPro').value = M.profile.proactive || 'az'; }
   $('#sVoice').value = S.voice; if ($('#kTav')) $('#kTav').value = S.tavilyKey || ''; if ($('#kYt')) { $('#kYt').value = S.ytKey || ''; $('#sYtMode').value = S.ytMode || 'auto'; }
 }
 function openSettings() { fillSettings(); renderFacts(); loadVoices(); $('#settings').classList.add('open'); }
@@ -1640,9 +2387,9 @@ $('#setBtn').onclick = openSettings;
 $('#sClose').onclick = () => $('#settings').classList.remove('open');
 $('#sTest').onclick = () => { readSettings(); speak(`Merhaba ${M.profile.name || ''}. Ben Jarvis. Sesim kulağınıza hoş geliyor mu?`); };
 function readSettings() {
-  const p = { name: $('#sName').value.trim(), hitap: $('#sHitap').value.trim() || 'efendim', vip: $('#sVip').value.trim(), about: $('#sAbout').value.trim(), city: $('#sCity') ? $('#sCity').value.trim() : (M.profile.city || '') };
-  if (JSON.stringify(p) !== JSON.stringify({ name: M.profile.name, hitap: M.profile.hitap, vip: M.profile.vip, about: M.profile.about, city: M.profile.city || '' }))
-    M.profile = { ...p, updated: Date.now() };
+  const p = { name: $('#sName').value.trim(), hitap: $('#sHitap').value.trim() || 'efendim', vip: $('#sVip').value.trim(), about: $('#sAbout').value.trim(), city: $('#sCity') ? $('#sCity').value.trim() : (M.profile.city || ''),
+    briefTime: $('#sBrief') ? ($('#sBrief').value || '08:30') : (M.profile.briefTime || '08:30'), proactive: $('#sPro') ? $('#sPro').value : (M.profile.proactive || 'az') };
+  if (Object.entries(p).some(([k, v]) => (M.profile[k] || '') !== v)) M.profile = { ...M.profile, ...p, updated: Date.now() };
   Object.assign(S, {
     geminiKey: $('#kGem').value.trim(), groqKey: $('#kGroq').value.trim(), orKey: $('#kOr').value.trim(),
     geminiModel: $('#mGem').value.trim() || DEFAULTS.geminiModel, groqModel: $('#mGroq').value.trim() || DEFAULTS.groqModel, orModel: $('#mOr').value.trim() || DEFAULTS.orModel,
@@ -1689,8 +2436,8 @@ $('#bootBtn').onclick = async () => {
   fx.boot();
   try { speechSynthesis.speak(new SpeechSynthesisUtterance('')); } catch {} // iOS ses kilidini aç
   $('#boot').classList.add('gone');
-  sizeCanvas(); refreshChips();
-  renderMails(); renderTasks(); renderWhatsApp();
+  sizeCanvas(); refreshChips(); habitOpen();
+  renderMails(); renderTasks(); renderWhatsApp(); bindMemPage(); bindCamera();
   // geçmiş sohbetin son birkaç satırı
   M.history.slice(-4).forEach(h => addLog(h.r, h.c, h.d !== S.deviceName ? h.d : ''));
   if (S.clientId && S.googleWanted && !token) connectGoogle(true);
@@ -1705,9 +2452,19 @@ $('#bootBtn').onclick = async () => {
   } else {
     const hr = new Date().getHours();
     const g = hr < 5 ? 'İyi geceler' : hr < 12 ? 'Günaydın' : hr < 18 ? 'İyi günler' : hr < 22 ? 'İyi akşamlar' : 'İyi geceler';
-    const msg = `${g} ${M.profile.name}. Tüm sistemler çevrimiçi.`;
-    addLog('j', msg); await speak(msg);
+    const briefed = await morningBrief();
+    let msg = briefed ? '' : `${g} ${M.profile.name}. Tüm sistemler çevrimiçi.`;
+    const ivN = Object.keys(M.mem.interview.answers).length;
+    if (!M.mem.interview.done && load('jarvis.ivOffer', '') !== ymd(new Date())) {
+      save('jarvis.ivOffer', ymd(new Date())); offerInterview = true;
+      msg += ivN ? ' Tanışma sohbetimiz yarım kalmıştı, devam edelim mi?' : ' Seni daha iyi tanıyabilmem için beş dakikalık bir tanışma sohbeti yapalım mı?';
+    }
+    msg = msg.trim();
+    if (msg) { addLog('j', msg); await speak(msg); }
   }
+  // dünün sohbetlerini hafızaya işle (bulut beyin yapmadıysa)
+  const today0 = new Date(ymd(new Date())).getTime();
+  if (M.mem.digestAt < today0 - 3 * 3600e3) setTimeout(() => { if (!busy && !interviewOn) runDigest(false); }, 25000);
   resumeWake();
 };
 
