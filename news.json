@@ -1,151 +1,78 @@
 {
- "updated": "2026-12-04T05:10:04.177955+00:00",
- "spor": [
-  {
-   "title": "Real Jaen vs Valencia, Takım Form, 03.12.2026",
-   "source": "Mackolik.com",
-   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOdk41SlRKNlpXSlhzQXJBbFRCVDVpeXF5NEVSNE1fMmdmRENrdTVNU2V2TUF0NjlhVUFBR0IxbUJQOXJfTVV0SXZCZXJRenAtNlVYVkFiRmNwWHZSNTBENjhnNGNiVGFTQ2xfSklqSnpoRUtvYWhIR1hlMEE4aDctZzZWRGVvLU5lYjQ0RlYzSk5YaWNI?oc=5",
-   "time": "2026-12-03T23:19:39+00:00"
-  },
-  {
-   "title": "Başantrenörümüz Sarunas Jasikevicius, Kızılyıldız galibiyetini değerlendirdi",
-   "source": "Fenerbahce.org",
-   "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNTzdPNXhrZDRpZVIxa3hmcWUycnJXdmNoOExwMWdoUzV5V0ZXd1hFMUpwSGVRa3dlYXdMT0dwNXpJQjBYTEg4cDlUbWVpVGJ5QmNvaXpuZGpVeXY4U0dhS2dyRDdrZ2RHMjN2WGdLdF9NRjEydExHR3UxWW5nd1BWa3JRMU02SU1QVk1BVmpkZ3g3TzhRWmJPLVNZUFAxMUJMR3MwZUVBemZSLUxZZmJxYVk2Vk9SVnMwci02VFZnUS14b1dfdDQ0YWtRRVZOd0hr?oc=5",
-   "time": "2026-12-03T20:54:56+00:00"
-  },
-  {
-   "title": "Fenerbahçe Medicana CEV Şampiyonlar Ligi’nde 2’de 2 yaptı",
-   "source": "Fenerbahce.org",
-   "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQeXhqNVl3cGdyaTNMYXpNN1JmZDJrYW1FdzJISDUzRlJZOEN2X2ltZ096QVl6YXdZY2l5RUo2NDhsN2FWS2t4YnNTa3RydGlzdVo4RWZxZk02LTAwMVBBMkZ2elJwZloxZThpLUJSczFEYzdaSnRPR2xpemxCUnNla1UtSEszQ3JxNHFWX1E4RGNiQnhaLWVjVXMwZVZoamVtbExSVXQ5S3oxYjgyNHNBeGoyaDFYZXM?oc=5",
-   "time": "2026-12-03T20:54:56+00:00"
-  },
-  {
-   "title": "Anadolu Efes son saniyeye kadar süren maçı 1 sayıyla kaybetti",
-   "source": "NTVSpor",
-   "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNTkhEcC1Ba3RwNkUyVHVvM1Q0a1prX1F2T0VhQmYtZWdaMGdmMU1DSVd6eThGYUdEUEdoQnVGd09zMkx5TEc2MDV6czhtN2dsbW1lZ0JRQ3Zmb0dlS0tLWEtEbElGRUZud0EwTnJNZzZNOUlTaTYwTnlZU1ZIcl94azNVbnV1clhFZ05XeU9wSGliNzBiRWVWQlIwN3FRenUtTVc1YUt4bzFLTVBXX2fSAbMBQVVfeXFMTUpFVHNnRmwyY0hLU1d3bGtGOUJYOHNmSmlQT2lZVU9UNVY5dDZXZGxYdm5ncTNwYzJxd3N0OXUyV0hCT241QVFncmpRT3ljZVRPVVA4dDVDMUhSZ1YwclhrbXFIM2I5TU1mY3g3M3ZGVE9TcUhHTjh3cS13S1pTSDdKd3dCdlc2UEVJbHdVWndTRHB1aE5sdllCcVVLc0pOWHRvaklrTjRlTzI0RDNEUlp5d3M?oc=5",
-   "time": "2026-12-03T19:41:24+00:00"
-  },
-  {
-   "title": "İşte Trabzonspor'un sahaya çıkış müziği!",
-   "source": "61SAAT",
-   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1XeTloMzRGZnVnYWlfTzJuZjlsTFc5Tk5CLXNZWmZoQTFDQVpCY0FHQVRCMmZLT3QxNWJlVEt4X3Y1SmJsUFhrbVhRbEJ3SmwwSWFxdnktbW9xbnpXWUE0bE1oTjdoZElRX3hPYmhR?oc=5",
-   "time": "2026-12-03T18:57:00+00:00"
-  },
-  {
-   "title": "Süper Lig devinden Mazraoui hamlesi! Görüşme gerçekleşti - Fenerbahçe - Spor Haberleri",
-   "source": "Milliyet",
-   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPdWRVUWdaSHFFekRRVjVvejFHaEE2VEVWYTRsRUtIQTc0RGhySzd4QURzZ25CNUZvMzQxQU5MLTY4cEN2Ri1WdUNISzlZeVhRcHMyaDNQOFdaeVBlS0t1WmJQSUl5dDFhN3ZWNEVKdHpIekNJZDUyVjRPT2c1c1RnQU1lTDN4d0ZGUEtCX21FV1U0RXgxNkNWVW9zUzNfd1k?oc=5",
-   "time": "2026-12-03T18:30:16+00:00"
-  },
-  {
-   "title": "Italiano'nun şampiyonluk sözü! Beşiktaş'ta beklenen toplantı yapıldı",
-   "source": "Fotospor",
-   "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPaVFIQkcybmlnX2tFcEpWc1ZmN1JqM2RLNkFNN1ZhdDJxZjdpVXYzaWg2N1JTeTJlSTYzcXN1V1FjNHBsbVMzUHUyQzV3aEtfNDhSek9pQUZQalhHamlMVmFnS0puMk02VkJfTDJxLUM4c3Z3bU1EYlVTM2RJY3oxd3otZ1pBQm9qdlJ6SEoxb0JKMktEZUFaanJ3Q19kSlpENmdsVmhjazNETVA4Vnc?oc=5",
-   "time": "2026-12-03T18:24:57+00:00"
-  },
-  {
-   "title": "Trabzonspor'da Aral gelişmesi!",
-   "source": "61SAAT",
-   "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5wMW9mcUZGUWlUMUN0UUZ2RTAxdEJfdVFkRmZxUzJjMW5GeGxuX2dQVFV0M2ZrY1Mzd0R5bE00YmppbUhMQ3hYTk5Od1pZd20xWjZqVkdYZFpzd1RYNlN0Zw?oc=5",
-   "time": "2026-12-03T17:11:00+00:00"
-  },
-  {
-   "title": "Beşiktaş penaltı beklemişti, Anthoy Taylor değerlendirdi! Derbi kararları doğru mu?",
-   "source": "Hürriyet",
-   "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOMDhzOUNseEZtVHJHUEUxYzlFMWxYSzY3Zk94Q3J4Y016MUdjeFVyZkN5OG9aV1hPamF1NThiSXNvd2ZsdE9BMEhzNHpIYlpDU1JZWEg3TzA3TktGaWRqWmdEWnEyYV9CSDBEcEFuQ3FhQlVIaUlJWWF4UEtjbkczNzh0cU1aMGVManhwZ2hObkdMRDNEQkU1NWlvZVZEblhRdXZuTlJIODVZRTJTQXRtTDhvak0wY1NvNWgzcGxBLWFUdndueHc?oc=5",
-   "time": "2026-12-03T17:02:32+00:00"
-  },
-  {
-   "title": "PFDK’dan Amedspor’a para cezası",
-   "source": "Amida Haber",
-   "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBGa19rbVF6N0lmU2V6YjA5eGEzSk0wWUl6TFFkdEF4QTM5MlBlS2IwR2s4cTNoRTdOdV9LUzJqeHc5Q0djbGVOOG5VRVQwTGdOTVJCX0E5NzRPUjdDajJ5b3lNUVBuSGsyX0FsQklUTEFOWmhHam1VdHhiWQ?oc=5",
-   "time": "2026-12-03T16:59:24+00:00"
-  },
-  {
-   "title": "Beşiktaş maçının hakemi açıklandı: Samsunspor'dan tepki dolu paylaşım geldi",
-   "source": "NTVSpor",
-   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOdVdESllhbVk0VDZ6alZuVzF5eE8yY29jS1RJa0VMYlh0cGoxS1RfdDdyS0ZDQXU1aVJCWVhJWDZfSnFzNFBQcWNhQWdUUnZ3Q1VMRjdNUXBLLUNoVU8yT05XUl80MktKSkpWWEVBQkZxbEU4UXctNjVnTkZ5VU1hby1BeC1rdmhWbnM3QTZZSXMwV0lCZ29ubGhHNVUtRW9ua1lDN2k3MEZwRG9iQjNCZjk2elVCaGNkMGfSAb8BQVVfeXFMUFpHNUZleUlyX2N1clNzMmQ3NTVmZW95ZGwzMy11NlVrblpzejZVNnVmV1FGeDRRQVI3d1laRDlNcVlONDBIb3VjUndISElyTy13dHJMbXVhUzhjNWllOUEwZFhILVJpZnFGcHZqZFlIVEFmVVdUcm1kNnpaTjFjdDhIZVNyZEUyLXROMlkxLWd4bXBQT3RhTmV3VHJPTVY2YnhpUXo0Nmd3a1NtM0ZET0VSVXpxX2RLTERYZkR2bEU?oc=5",
-   "time": "2026-12-03T16:23:34+00:00"
-  },
-  {
-   "title": "Türkiye Kupası'nda büyük sürpriz: Muş Spor Süper Lig ekibini eledi!",
-   "source": "Cumhuriyet",
-   "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOcFJYaXFZTV9tT2dPSmZIbzk4SGFwQWxrWXYwNW52SUwydlFPWkllaVQ3Z1VnT2JEc1Izb1BsbXhjcjVFN1lmTGlpcDdVMDNzaVAtZGRxeG5iWkFacFIzRGVrUlU5Zks1cWM3T19HdG9OaDA1ZEhWdnBVaW4wUFBpazFwa052cU5YQ0hhRWVtM01VTlZIU1YzaERPcEdRNVJoa25oSGFYNnNFdTd0?oc=5",
-   "time": "2026-12-03T14:46:00+00:00"
-  }
- ],
+ "updated": "2026-12-04T07:16:13.583048+00:00",
+ "spor": [],
  "siyaset": [
   {
-   "title": "İmamoğlu'nun yeni diploması için Belçika'ya 19 soru",
-   "source": "Manşet Haber",
-   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPODRCdW1DTlpHQ2pRTDZ5bXpXcGJqdDlwRmNmSERVbkpXNUNMTEMzVnpmNTNkWUFWOXVZZEhwcVpJVmZCSFdDYWplZG9YTjJwTElnd3VGWU1hQTU0ZE84UzNCbG85bF82WmpsT24yNEJUc0ktWnFxUDgyOWNYaGFLX3lCLTNxX21H?oc=5",
-   "time": "2026-12-04T05:00:00+00:00"
+   "title": "Bakan Bolat, Azerbaycan ile 15 milyar dolarlık ticaret hedefini görüştü",
+   "source": "Afyon Star Haber",
+   "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPTThaR1RENmY4X1dUMVZiQk9paXNfelJDVWJhTWVncVg1Nk50ZUd2YkxYdDYzTEJLMlprRkRDaUVYakV5YnpGSjlsMWtCb2daZUIya0tfQVk1TWdwSUJTSlY5RVhabzFGYVltb2lQWnJYVjZYV2VuVmpjMTRLejYzRTBfUEhzMFhTTW5PazlRVVhYMDhPTjItME1JZjE0RGd3Y252aFE3VDljemMwcEE?oc=5",
+   "time": "2026-12-04T07:10:02+00:00"
   },
   {
-   "title": "Devasa nadir element keşfi! Değeri açıklandı! Cumhurbaşkanı Subianto: Gelecek parlak!",
-   "source": "Haber7",
-   "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPVFlFTnVZcm1CRGZEZlVoODQ5d0t5aUxhcG12OFpGLS1TeE5NTWdmNUtZUUhKVnBDMEV0ak9MMnkxaFVkVE5nWXV4N3d4Q1JEeVgtYUtGWl82X2lic1ZqUkh6c0VYMXotT25Nd2RFNFJYYjhtQTJRU2dZQk5mbUV6dkxBUlhIWVJDR1pqblo0RUJlQnZvMmV3UWpMbjdYUlFvcGNIMlNwVl9ScFdvQjFFeGdKT0NTVHU4VG1JZHRMeHI4X0Qz0gHPAUFVX3lxTE54OVhTeUxuenBLT0x2aTYxRS1QOFdwOFVDZHR2eWRrZWE2UWNsWktrcHUtRUhkb1JJWno3b09jeXRLTmt2bkFDeXp0NUsyM3c5aGloVU5BWE9NNzl0MHZQSENncWxLREpfVXp3Q0UybmhqN18yTXVHUTVWbmZrV3RjTEJGVk94aFdRQ1hHeUF2OVBxRlRBQy1fY2JzWGtRZzB1TG95WFFJSm8td1FDMjlWb0t2Y0JlRkFfNU5tOUVtLW9tVHMzM1FobjM5S1A2UQ?oc=5",
-   "time": "2026-12-04T04:35:00+00:00"
+   "title": "Mansur Yavaş'tan 'Madenciler Günü' mesajı",
+   "source": "Cumhuriyet",
+   "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQRkthYTRJaXYxQjE5V1pHV2VIU1pZZU1FeDNHZkNrRWU0UG5zaV81dGROQkhHSTZjZGdJVGpxVmQwQUVCcVpnQkEzXzFEQTNIcEVGVTBFOTNmX3ktODVsWUFBODBxbW5UMGxrQUZOTmNrMTFsUHVkLTJqTmZiMlh5WUNjemZVM0FNRnpmY2tR?oc=5",
+   "time": "2026-12-04T07:08:00+00:00"
   },
   {
-   "title": "TBMM Dışişleri Komisyonu’nda 7 kanun teklifi kabul edildi",
-   "source": "Milliyet",
-   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQenFrVHhQR2JDdXltTVk0alZoQzItNmtTb0ZsV3RHai0tMjVCN1huY0ZwTDktSmtuQ0RfZ1FsXzRZdlFVM1dvdFg0WU56T29tZDJMX0NlTFNzX2o4UWZwX3ZTaHhvM1FIVWFlZ0VrYzItVUY5czVjcllXVzdvVXdsTjdXOHUwZURKMHB3azJBSlBCNGtfWlo3c1l4WWVvWFk?oc=5",
-   "time": "2026-12-04T04:00:37+00:00"
+   "title": "Seçim pankartları indirildi, eve ateş açıldı",
+   "source": "Haber Kıbrıs",
+   "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQeXBZOENCYW5oVElGSUVWR1ZvZEVEbE9FSDUwYzJhZ2EtVkRIdEFqMDVtRktrMEg2aWlvUF9rZWE5b2xlYzAxZVhKUzNhX2x3LWtSNG5oMUotVGVZdlNQaWtlYUpvSDZiQi1VVkVZUURvTFRqeHBFdExpcG5rNVVMMzF6MTVVcUNHVXRGWTdJWjJZZw?oc=5",
+   "time": "2026-12-04T07:05:28+00:00"
   },
   {
-   "title": "40 yıl sonra bir ilk: Kuzey Kore lideri Kim'in Çin ziyaretinden öne çıkanlar",
-   "source": "Gazete Oksijen",
-   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPYjl4TVBZSlpTM1BPcWNienlESEk3Q3M1OUVKNlhMdzlVT2o5VUdqMVJtMVZXSi1jT0RoTE45RUhVZmZSaTA3SE5HWFUtb3FYVUJVN29qbF9sZWdhT2dMMldlWVp3MWQwRzRYdWhvd3RrRXc4MUd0NFVaUGt6SmhJV3QwUElGT1pxSVgtaHJuandNZy0tdDhTWVhLcEo1MnhjSm9PNzVBbFd2YllVUVVIejU5NA?oc=5",
-   "time": "2026-12-04T04:00:27+00:00"
+   "title": "Manavgat için TBMM’de Partiler Üstü Ankara Çıkarması",
+   "source": "Akdeniz Gerçek",
+   "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNUG1QbGw3bEZBUUxwMFpKb05PY2xEam82cVRxYUhaYVhyaUNKc0JucW1XdFNIdnhCbjNmNHJJWFp0M0U3QmpuS3lGZTF1Y0FWVU1MeFFpNDN2Uk54cjQ2TjlzRGR5a0VjSENWU3dKQmMzN2FrMlRTWDlOcmZJNkFNS0RLR2VNdHpJNGR4UkNBelMwX0ZGZ1lDeXZQRU5GWDJMbmc?oc=5",
+   "time": "2026-12-04T07:02:56+00:00"
   },
   {
-   "title": "TBMM Başkanı Kurtulmuş: 119 kadın vekil yeterli değil",
-   "source": "Hürriyet",
-   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOQmt2N0lVZTB2Z1ZMc3A3Tm1GdG1qcGdnRU44eVBhVFh1d2VzVjZtLVB6YnhrTWhSZHBOaF9sbnVTUW82TXhSWjg1bEpWc1F1SGVtVjhOekJpUURtcUVLU201dzh6T2dnUmpIVmFSRUhQWWtqTHd4N2hqZF9GeU9qSzhqWVpuNUFSSGtCY3J0RUJfdmFZQ0tiTmQ2SkdhQQ?oc=5",
-   "time": "2026-12-04T04:00:22+00:00"
+   "title": "TBMM'deki kritik komisyonda Şanlıurfa detayı: Yazmacı da listede",
+   "source": "Gazete İpekyol",
+   "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOa2dwdUp0TUJBUGQzSVJMZHlGT1NuaE1KUWhmNFdOM09wX2RobXJsX2xMaEdUVVgwWWFJVXE3SGpXa1V0TTQyWU5lNVhEYk5wTXE2c2xNWWpJd2U1T0RIUXN5RkUzRzJtWkYxYjd5Zi1uanlzRHZucXZVWEZjUUxPSmdYcDhkbnhET1pQdEV4Q1JjZw?oc=5",
+   "time": "2026-12-04T07:02:13+00:00"
   },
   {
-   "title": "Kasapoğlu: En kapsamlı ‘engellilik araştırması’ yapıyoruz",
-   "source": "Hürriyet",
-   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOWk1VZGpoalYzVXZEOUhIVGVpV25tTEFXcEpFUlJZT3cxRzU4WUE4d1pkQndxQ1pXNTJwdkdNVXdxQUpNQnNHUm9vZ2gyZ1JhV2EtZFY4YXBKTWRrODZmV0QzaGFuZjBFSW1rUjFoYnQzUVVDRERBR1Y5TGlDbUFuUE16QklCRFRzSFZ4TmhhSXU1SVJxcnV1TnVNTjJFXzZI?oc=5",
-   "time": "2026-12-04T04:00:22+00:00"
+   "title": "Şevkin, TBMM'de fon krizini gündeme taşıdı: 455 bin yatırımcı etkilendi",
+   "source": "Küçük Saat | Adana Haberleri",
+   "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQbVF5c3hVOHdkOWFiMkhranNFWDNpc2ctNjBrVVJBa3doTk5SSEFHdWFvX2RLYVF4UDdWaHRVazNMbm1lRDBrUFpiZTVrQVVKNWhWdzh2UHZqTzVJZ2FXYk5oVVJxT0JzdXp6TzdWV2NtRmczV2QxaDBkazh3enZwVkJmNjlGalBVV0FFaV93UXlGdXNpUFFZQTRxNHJoWlRlZ0w4ODlDNVPSAbgBQVVfeXFMUE03YXBxNXZMNy1JZE5rbmt5SzNZTm5jVjN6dktkQkpRRU5BbGR6cF90c1Z2NFFDT29lTzY3UjJMcTNZQ0t1SGJyLXNxeUYwZkNqSXRaczFoel8yOFh5bzhpaURJWFVBLUc1WHVIYVR5c3hTZTRnUzdRQzYtd3l3WE1XY3hfaU5GeDNPTzRkLW9wbEd6UkMwWDE3ckRyb0ZZUTJyN1lTX09URUczNFNvVWR5NEhfQ0J1bw?oc=5",
+   "time": "2026-12-04T07:00:00+00:00"
   },
   {
-   "title": "Bakan Bayraktar Altın Üretiminde Yıllık 100 Ton Hedefini Duyurdu",
-   "source": "Bölge Gündemi",
-   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOVllwZm1UZVZRUVFHckNndFZaOWhpNkhYU2tNdXZLNmtZRWUtMjZCNTk0ZC1vLUNPVTdPTkE2d3YxczJrNkVGSGthMEVSc0d4VG5QeFpta2Uxd2NLWXp2eHJvVTFmMEJKeDVjdEdFZXVsMEZLZExmeEFGUm5aRXZjSS1QemZDeWE3OGo0dHZBSl9rWGp5bVIzT19sTzhpcWxpejd2a1MyUWp0TmZzV08zWDlHdw?oc=5",
-   "time": "2026-12-04T03:53:34+00:00"
+   "title": "Tunç Soyer hakim karşısında",
+   "source": "Cumhuriyet",
+   "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE8xakt1TF9hdjhrMnlhZURCZWxtZXE1alpfSHA4OHJjTmNxS25EX2J6bWlpUjBYLVRoVE9VMk15MFlFRlktdlNXNFVweGZiY3ZlcTJ1UWxraE9oSmtrZGJJWnBVdE5LRFlCbTMtcUg0NUFrSU1aN2J2R3NVNkxVQQ?oc=5",
+   "time": "2026-12-04T06:58:00+00:00"
   },
   {
-   "title": "‘İnsanın ufku, ona bakan gözün gördüğünden çok daha geniştir’",
-   "source": "Yeni Asır",
-   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPeUE4MVB3dVhzUGNmcWZ1V2JsNm5RU2RUcFpLLTYtamd4UnNfOElCZkc0bjJmdXhLQkVJNF82eVc5LWxpRV8xbXFfUFhwSEtBcU9zUHVGT3NKaWxiZGp6VmltTk5EUGJ6VTFKMm5oZVYtWm5MSnlBWk5WTTY0dUUzMXA5d0FTT0duUEZ0UGJ2V2cwY1VjTXBfamtUSUJ0SzBCOThmSFBn?oc=5",
-   "time": "2026-12-04T03:50:19+00:00"
+   "title": "TBMM İzleme Komisyonu ilk toplantısını yapacak",
+   "source": "Serbestiyet",
+   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQdHo0UVBpZEt1elJjZWxtNE1hSWc2Y1lEOFlRdm5nV25XSmJXMHVxUmszTC1iWmthR0NudmtSQ3d3bUVHUEJjWmRZaGRYeFJqUnZhUi1qdEpRdGJSTm1iMDFIaTFvQmVyT09mR2VFcHZDSTZWb0FQTC1zc05lLV96R1liMU5LWEtFcXlvZlpIckVjN0pRZUE?oc=5",
+   "time": "2026-12-04T06:55:42+00:00"
   },
   {
-   "title": "2,2 milyon kişinin GSS borcu siliniyor! TBMM’den milyonları ilgilendiren karar",
-   "source": "Yeni Asır",
-   "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOUmdIYS1CNzV3Ml85ei1Dd2QySml2VTVTQTVwR205MGNJN0RqOVF3VDNBSXFIeUhDbEJNaEN3WjlGTTBkX3FUNTlzM1NjMXA2V0JGWkZmSWt4aE5QV3I3eUxpYktQM3BGMm5nSjVqSTZ0cXJLb1VLTUlEMDNiLW11c0NfcGhmQTZKNzdSN0pfRkJKQ05XQzZrbm1zaFU2Nm8xOHdVeVZOd3h3VVB5RGVCQ0RyN1M2cmRvY0twcFlKbw?oc=5",
-   "time": "2026-12-04T03:50:18+00:00"
+   "title": "6 Aralık seçimlerinde 227 bin 642 seçmen sandığa gidiyor: İşte seçim yasakları",
+   "source": "Kibris Gerçek",
+   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPdmN4MFFJQTViR1gyZ1F1QXJzNTc2eFZFbkx3NDhTTFJSWjZwbjExS1ZDSzdrbWdva2N1VFRhSUlaYkR5cW0xeC1iNENpTWJSaFpXZ2NOS2tFQXg4Tnl5QnFqVFFMMVJneFVpa2RueHM3Y2dwVWZldWpMQndwQ3VTVE5tR2hIak9wSV9kejJFd2xkb1lTcGVxcG53MWxjUjladzlMNDhPTnAwQQ?oc=5",
+   "time": "2026-12-04T06:55:00+00:00"
   },
   {
-   "title": "Bakan Yumaklı: Mesai arkadaşlarımıza yönelik saldırıyı kınıyorum",
-   "source": "Haber7",
-   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOV0xQeTZ1UDhXZC13UmFkdmo2MnEtc1otTFNDNkttYnQ0OFRpZ01VSnVwU1U3bUV4YW1vRGZtNHlDMmhzZnJhSzI5cjlfVlJXUU05YndOeUZmcjdfbTFRcnR3M1FMR0xzcWlTdDZWa0xYdTFsOE80bXVRNUVaNWNKdGc4WTJfaWpFV1p4amhqdTkwRlA2aXVWaDRkWTlfOTk3RGlOOVZCR0EzMm_SAbMBQVVfeXFMUEpQQmg4NGp2ckg4djJ4amdGbGcxakR6Szl2Q3l6MFltakJyNTZSWU1NaWlzajhSR0I2Ui1XUUNSdU5rZW9BdlJWaE5YZktvWl91Qi1NRFBYbEhYT0gtRnYxd1Y2MjY4dnB3QnE5Rk9KNmVxamtNXzI3WFNScmFxSXpXLUs1QTB6Mk5XUWR1Sk5ramprODNTcEU2NnlTVy1ab011WEljQmdTcmE2ZFhqcU91Slk?oc=5",
-   "time": "2026-12-04T03:34:00+00:00"
+   "title": "Türkiye'den altın hamlesi! Bakan Bayraktar 100 tonluk hedefi açıkladı - Son Dakika Ekonomi Haberleri",
+   "source": "CNN Türk",
+   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxObVdtSlJfdWNMXzdKYkpGSXM3STRuRUZ4eS1uYXRUczcxNDdvc3ZEbElLU0tyMjBXZllwX3o2S01CZmItS00zTlFvRnQtSjE1ZE9rRjFtSEg0b0Ixdk1GNktkQ0pnM2hDTFd1aGdhYnRHUG84eGp0RDlMMXhPTGZ2d0JUVGZQTjFNdlUwczNWUGZxZUc2R0JSZm0zSmVwWldMUGZneTBvaFAtSzQ?oc=5",
+   "time": "2026-12-04T06:51:00+00:00"
   },
   {
-   "title": "UBP’nin seçim vaadi: Bedelliye yedi asgari ücret, ödeyemeyene kredi",
-   "source": "Bugün Kıbrıs",
-   "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNbVV3S3IzS0RxMWhEMnBpQk9GTkpYVTU5ZGE3Ukw1YjhsaUJtcWlteXZVcTJhTjdVNGV5X3VxZzUyRWRTaWp0NWdLaVBySjE0dHFZbmZRc0d2QkJCVG9BTUl5TFRrZno0WXBIOC1iSDRKMWlObllfMU1DcW5ycGtjazdOVXlINzBOYUwzcmY5bGtnLTg?oc=5",
-   "time": "2026-12-04T03:03:11+00:00"
+   "title": "Bakan Ersoy'dan MICHELIN Rehberi töreninde gastronomi turizmi mesajı: Öncelikli alanlarımızdan biri",
+   "source": "Turizm Güncel",
+   "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPcXozR2U3cDUxcjM0aWFwRHhwYW5KWWVZSlZiTjhKOGt1WktGVmFKYkNQVGdNdUxrN2JqLUlIUDBaRVJaZU8tV0lCXzNzdGlqbFduR0tfU3U5LVA2ZEJWeERtM3lsZHVDYzJUT25KNDBnWHowN3FFT0FyS2dBb0h0ZHlMVVZFM0JpMUpMdjlVSnhPcHlPZWh5M1lFNXptbERPMm1CV0stT3puRDk3RXpERHlsZE05N1dGaDFLM2pRTWhMSWZDemctRlZzRHY?oc=5",
+   "time": "2026-12-04T06:50:01+00:00"
   },
   {
-   "title": "Levent ÖZADAM Yazdı: Seçim sürecine ‘bedelli’ damgasını vurdu…",
-   "source": "Kıbrıs Postası",
-   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNVXUzQ2o2a1FEWU9lN0pQR3MxM0FVN2xFaDBCSkdfZEVILVVJZzZxNUJoOGZFekVfYnNJR1QtZnhKSzMyYTFITm5tQlh5c1dQRXFVY210U3hLQ21JMlQwd1NDQlgteGVSTk9xUVFBYXVySEZiYjNqS0ZyV3lOQXJvZ29JNHQzYWoxYkpucWMxSXJ2VlB0Q3hlRXJYOUxkMjRwVHRYOWRleU4tSlU?oc=5",
-   "time": "2026-12-04T03:00:00+00:00"
+   "title": "Trabzonlu Fatma Köşeli’ye TBMM’de anlamlı plaket!",
+   "source": "61SAAT",
+   "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1zanZydy1XYld2TjV2dV9JbndfMnVIX01lSEtQcVhTOXNLTUY2bmlQdmc0cDQ4ZFlNUDhXaTk1U3dDOTJObmlWYTljQS0yV3loNXNfQmRzUXh5MFVGa3BCRUtJNlc1TmM2dHNKazVSRDRXUEtabm5mcA?oc=5",
+   "time": "2026-12-04T06:43:00+00:00"
   }
  ]
 }
