@@ -1,80 +1,67 @@
 {
- "updated": "2026-12-05T05:58:12.501697+00:00",
- "spor": [
-  {
-   "title": "Beşiktaş-Panathinaikos maçı sonrası ortalık karıştı: 1'i polis 4 yaralı",
-   "source": "Sözcü Gazetesi",
-   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOQkpsdTJQMFZucEpVeHVCZFN1cGJsbUF6M0dLejg5cC1kYkZHWm1DOWtpbU1oTGk5M1VvSEN0Smt5OFNEREFNSjN4VHV5V2N3cC0zTUtOZGVMaU0tSlhGb2J4NXB4TVEyWVhhOFVKMXc0SEJZVkNmaG13RVlXSk9hLWx4aGtWeEdPYmQ3Zm1IR2h1NWliM0JOMXl0b3YtOEJ0TnZR?oc=5",
-   "time": "2026-12-04T23:58:55+00:00"
-  },
-  {
-   "title": "RKC Waalwijk vs AZ Alkmaar II, 04.12.2026, Eerste Divisie",
-   "source": "Mackolik.com",
-   "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNa3BWODctLUJQZzExaTRzLWM3S2pQNC1XUktESUNrQnVObTd1UlBMLXhCd2JKWGlUblUxdWNoMzBHd1pWMEl6NmhyNHc1VW1ubzB4Vk5aWUxILWdZV195amcyc2lBNGs5bU5iNldEQmJQTGhXa3ZIRjJaa2hfai1jbFdkQ3pqU0dVSU9pcA?oc=5",
-   "time": "2026-12-04T22:17:32+00:00"
-  },
-  {
-   "title": "Amedspor dan transfer yalanlaması Değerlendirmeye alınmayacak",
-   "source": "beinsports.com.tr",
-   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxObDdOWHpEN3loV0FNaS1SVXBqcEVEUC03VHVuWFE2bUZxV0UzeF9TMEdLYnppT0RpT0RhU0dJb29RSnZFSF9wMEltQkFKVG9zV280dGRwOXRZdHAtZklWa3RWSGFvWlFFSDdkM0JDS2IydjdLYW85cnpvVU10ektZWkdXU0NiN1lKV1U3YmFZQllCYzNEWURj0gGfAUFVX3lxTE8xQXBYSVVMejRackZJMC1NQVpDOENNdlFFVjdubnMtZ2hQWXZUdzlWWW1UekVUYnNnUTZiSl9hbTh3MFc3UVp1NTR6RnZUTEcwc29iWTdDMUU2WXdvVnB3Qk81UUk3eGJFMUw3d1lqYWQ1Ny1mN1AybE53UHRhZ0lzWnR4SGVETWJTZ08wVXphY0lhTm9PTlNyX21CUjdtWQ?oc=5",
-   "time": "2026-12-04T19:50:59+00:00"
-  },
-  {
-   "title": "Beşiktaş’ta Metecan Birsen’in Sakatlığı Yürekleri Ağza Getirdi",
-   "source": "Eurohoops",
-   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOYktiZ3dweldDMWp0aDhsQUdIeEExZ1pPVFVQeG1yZWJVdHN6cWJjTlRrV05TYTl1aExMMTV0ZENKS0JOalhLRVdjNGdtMm9XSWRMQVBuVG5qRUhtcEQ2T2R6WUkwQXVselprQ3FIejVkNGoxUlNobjFLeG1EcXdUelo5ZnFqbDdOU0NBQUdUZ3g0a0VqSWVXTE0yX3hUdE1lTlVncnl0WlBVdHdpMm9Zd05B?oc=5",
-   "time": "2026-12-04T19:22:00+00:00"
-  },
-  {
-   "title": "Galatasaray - Çaykur Rizespor Maç Özeti (Video)",
-   "source": "beinsports.com.tr",
-   "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPN0Y1eFFzb1dSMVJfcmdnT3JnSnYtZHNlUl9Pb0gzSGNMaU1USVZGUzVzSnYxVktleGpWUXRqa2ctdmhQWW1pdC1nNGx1UFBUbGduUVk2eHV5TUtlZHBQTE1KbVRqWVA1anlEQlExZk41X0F4VE5ialFtbjZUN3lEMW9LTHlBMlN5Wm5ubldnRUtmQkFFd3B2ME1iaEFKZGpFYU9kd2I3RVl2VWNOVVM2bzJHTmIxZkVOa19KblduOGRJckJZSVBySVVMbV9Id2VLdEJLQnhzR2dTcVE?oc=5",
-   "time": "2026-12-04T19:00:48+00:00"
-  },
-  {
-   "title": "Cezalı duruma düştü Galatasaray da Eyüpspor maçı öncesi kritik eksik",
-   "source": "beinsports.com.tr",
-   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPaTVNeDJ2bURDU2JsUEVIRUdMT1dUN2xpSlBvZUZ0c0drS2Z5RFpwckJSYW05bHhrY3JYQ0xzTktSdFJ4LWlOQ05xWEh2LWYzRnowbklJZWs4Tk94U2RFRW52Yk9zNTgtS0xsR2h6a2U4Q1J5VUhmUzQ3amtlYjlrQklHTDJzR2tRQzNZMURNQ1ZFcGc5b0pRRWdUcTgxbWZQ0gGoAUFVX3lxTE9jaXhNVG8ybldDUDBNOTV6dWZPZU5laURpZUt4V3lGMDBvN0dTeE1qdlNDNzBOSWgtVXI0eEQwajFuaU5LQXBIc2hidXZrMTd2NnZ1X2JwaWY5elZVTHo5b1Q1aVhsa3hNcGNaYkI1WFVhQnVuNURSelU5bjlQWC1WSzNtYkw4TlgtQWZRZlBtX3duZnF4QnlkYlJSVVNsdTBuWDZ6NWlYZA?oc=5",
-   "time": "2026-12-04T18:55:46+00:00"
-  },
-  {
-   "title": "Canlı anlatım: Galatasaray - Çaykur Rizespor (Süper Lig)",
-   "source": "Hürriyet",
-   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOR0U0bGJrYTJFQ2lIUExuaVhKOTBGR3B0VWhFWkNud1pEUWdSeG1faVJyMXhISndWbG1FUUtqYWxuNllvcklGRURpQTg4b1p2NF85eUJ2MWNDdldrbkthMG9NSVg1c2RnLU01bHJGMmJmeTU3dXFqSjIzYjFDa2QyaVhDYVRoX2FLNVdsWWVNQ3RVWDRzRzZiNVEzX3AxNzA?oc=5",
-   "time": "2026-12-04T18:25:52+00:00"
-  },
-  {
-   "title": "Arda Turan kırmızı kart gördü Shakhtar liderliği kaptırmak üzere",
-   "source": "beinsports.com.tr",
-   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNdWw5bGNqa0RteTdlVS1ETm1aaEZQd1ZpX3lLOVdTZDUxQmNtSWNzNUY4cW4tMzhrT2VDWFdQRWNPZk1iME1KUEpPS2U1YVhRekJicmwtOWx1WVlHd1ZWNURkcUNHaFpsSzZHeWFGbHNjTDJaSUlka2l6OFlUYjZtTkNEY1ZOb05EYU9jajBUczdoaWxNRzJBbWxOTXrSAaQBQVVfeXFMTTJPWFg3RDVQcko3M1lHT3ZsTDNiN01QSWRLUUtkaVJNOGRxNDIwWTF4TW9QVV9nZ1lGZXN0MWxJQW04dW12THNKQkpxUDF5YnFSdy1pV1JubW9HRnhydXhUYXdBTTJnOWhDcXhiWkxvd193YlBHTHJxeDYtSHdpd2JKSzFkdmhWaTIyYnpxaXVMaWpBYVc2N0t1ZHNHR2h0SF9hSVE?oc=5",
-   "time": "2026-12-04T18:23:06+00:00"
-  },
-  {
-   "title": "Trabzonspor’un istediği Richarlison kararını verdi!",
-   "source": "61SAAT",
-   "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9VdHVzbWl1ZDZvWUpWclNuLXM0RkEzUS0weGZ2TW1VOFlycG8yLTVjSEtLM2QtRG1QMzBqZUxyZExPQU1vRzZtblBRelQ4VEowd2ZBRVFTUFBJYjdyenhONDdHTzB0OGZDNFpxX05kelU5bDdPM2F3Z2JMNGI?oc=5",
-   "time": "2026-12-04T17:50:00+00:00"
-  },
-  {
-   "title": "Lucas Torreira, Hagi'yi geçti! Galatasaray tarihine adını yazdırdı",
-   "source": "Hürriyet",
-   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQcTN5aWtpRGVUSk81aXNyelBvRVVjaUk1Y29DRTg0VUxhaXRLUFVqNC1QNkhzc3pvWmJHdF8tZi01WUtTbTZhQm5YbDJYSk1JTFZKdG9hSFNfMGwxamppbE10TjZacGpUUjVIOUdjTDdObGZDMmVuNVdZaXkwM1NjcFVWbTExSkVzblNxVFR3N0RxSTlPeTNNRUlUcEQ3TTlOMWxob0N5Y0JLU096N2pZ?oc=5",
-   "time": "2026-12-04T17:27:30+00:00"
-  },
-  {
-   "title": "Eski Trabzonsporlu Pedro Malheiro hastaneye kaldırıldı!",
-   "source": "61SAAT",
-   "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPb1VtRkRtWDBjdlBXLW9Edzg4dHc4bUNfZ21iUGZWUGpMdDN3OFdwblAwdjdfbm1PUGhFNW5vMlV3aDRCUTdZSm9lN0NxTEJVd2FEdTJYVnU0OE13VEZXX25Ic0lwanpnWGEySDZHS3BNVkVvRGdqaDlsRHh4YWVPcWJPUQ?oc=5",
-   "time": "2026-12-04T17:15:00+00:00"
-  },
-  {
-   "title": "Fenerbahçe, Başakşehir maçına hazır",
-   "source": "Fanatik",
-   "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQRWI4bHFvSlA2X29NRDBZSTZ1QmJLR1RLaGJrcDhLSjROY3o1OUNBRDRLbURENktuV0gwbGF1NzV4cDJFTkZzZkVTVE1IWU53V1NrWDVrckI3UVUwTXY3ZnpPVm0ybktiaWRWNFdtTnBvQk4xblgxdzlLLWpZNWd3dWxycUdFX1k?oc=5",
-   "time": "2026-12-04T16:42:54+00:00"
-  }
- ],
+ "updated": "2026-12-05T07:07:13.238933+00:00",
+ "spor": [],
  "siyaset": [
+  {
+   "title": "Terörsüz Türkiye sürecinde yeni aşama! İzleme Komisyonu hangi kararları alacak?",
+   "source": "Haberton",
+   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNR1FNd1pSNHhOaTU1MGtVRUswR3FjSnV0QnBFckVVQjdFclNaM0F5T2xPMUU3OU5adm9JcVV5N01EQlRyWEhfWVlxclBZOWREbWJDcjRHdEhleHE2S2RsSW5UZ2JsWTZoMTJRSG1Tc1JXQnRxVnlEVmVDV3dBa2VsYnlWMW9NSXJ2emZQNlBxMUJfNFBJU281dFhES0VZdnhl?oc=5",
+   "time": "2026-12-05T07:02:06+00:00"
+  },
+  {
+   "title": "AK Parti'den seçim öncesi kritik hamle! İlk adres Konya oldu",
+   "source": "Pusula Haber",
+   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNX09GeFVtVHBMZDhaSjVXRzJoWXN0blZCdWpzYlZzUExWbDNNaVI0Z1F2ei16TzlSd2Z2dktmbzFoR2h2ZUV6TVJGdVJtbFRfTkxHN3JMTEVwbDg1dXlkT0ZjUTZfc29XN0NZX2ZmZ01aVml5Tm1BNTdIQm9HSklDXzVITGVPRVprbFcxb01DSzZkZjNHWWpiRkN6MDJmU3gzaXFpSQ?oc=5",
+   "time": "2026-12-05T07:00:21+00:00"
+  },
+  {
+   "title": "Bakan Işıkhan’dan Kosova’da bir dizi ziyaret ve temas",
+   "source": "Hürriyet",
+   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPVmFBSVJPY2owb0cxc3hMVzM3UzVUaTkxWF9wMnJDRkFpbWR2SG5GbmY4NTdCVDNSV0x0X05RVkREYnQxbHBLamxUODZGSGpwWWRmYmRZZ0thekVLREwxTS1UV01Ccmw3YnRlSzlfWl90czFYN0ZzTGF3TEtmOUlHcF9aVmg0dXZBa2g2TnRqYWZHUU1Ib3ppY0t5UQ?oc=5",
+   "time": "2026-12-05T06:48:32+00:00"
+  },
+  {
+   "title": "Ekonomi ve siyaset gündemi- 5 Aralık 2026",
+   "source": "Bloomberght",
+   "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNandwbk9qMjQ4ODV1Y1V0VkhSZjBTQUVkRmxBN2diWHh0a0pLbzRIVVJUODlLbHF0WHFQalBpbkx1THAxYUZzMFo2R2xxVkwzRU5FdkQzVnpjX3hDaGlXb0szZEtXdGVEWEh5bkpWcVF4Mm11U1R1Sk1fdzU2RjZ1OVZR?oc=5",
+   "time": "2026-12-05T06:32:25+00:00"
+  },
+  {
+   "title": "Bakan Kacır: Avrupa sanayisinin toparlanmasının yolu Türkiye'den geçiyor",
+   "source": "Afyon Star Haber",
+   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQNk9lZUdpLUk0a1hYTkVrSDlkYU45MkhKZW53bzBnR2EyV3pmMjBMRkhCWlJOYm4ybkZ0RUtFQy1fM2JFWFdIUm1CbGNBeVp3clZ4ZFlzLXRUOFVUa2luVUp5SmxMRWJoNmdlcjFVWWxabVJ2Wm9NMG84WGdfRllhMDA3UFYxQ3k4dk52b1h5b1dYSVRPNllUdGlFRkMtZFpVcHhZd0pRZEU1RmFVOUhj?oc=5",
+   "time": "2026-12-05T06:30:01+00:00"
+  },
+  {
+   "title": "ATM'ler tek tek kapatılıyor: Bankaların kararı halkı yaktı",
+   "source": "Sözcü Gazetesi",
+   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNZGhlZm56OEJUODBUWHBxenJrUnFMRlZrVHBQajVwUUZ2ZWtzbVZnTnd2emlQOFNIUUdLRm9wNVppVW5KYXdyRy1xamJ3MC1ObWhTTGFFRUJuR2w2ckJMRldzSkVKV1lRRnpQTGxONFVFUVpjWUUtS0REU3FMSHo1STV1NzdyX3Z2aFgyLXNMTmNYOGli?oc=5",
+   "time": "2026-12-05T06:22:11+00:00"
+  },
+  {
+   "title": "KKTC'de seçim heyecanı: 227 bin 642 seçmen sandık başına gidecek",
+   "source": "A Haber",
+   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQRnVuSEpVeHRsY0JkWmctVE96QXRhYklxeVdsSC1RdDE2WDhNMFRpbjJ5OGJzNDRmQXRQYUFXei1XVldER3U3UmdpX1hsbDRyTF8yc1VmdzRySG5FOTVUMC1kNlhtaWhQelBJUkRFQ3FSTkdFNm1NUXZmTzVaTGtHMGVMU05mcGJDLUQzRG9IRUFIdVVxM00wVkZtNWJUTWk5aUI5cEQ3U1oteFF0OGNn?oc=5",
+   "time": "2026-12-05T06:03:50+00:00"
+  },
+  {
+   "title": "Şanlıurfa Eski Valisi Bakan Yardımcısı Salih Ayhan'a Aziz Yıldırımdan Fenerbahçe Forması",
+   "source": "Urfadasın",
+   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQbGtFYl9GSjg2dGwzWmI4VFN0NUVxY1drM3JhczVGMmE1VWdKc2Z1bkwtdy1xT3FQRHhCRm4yMngza01HVko2TWw4b2lwUmQ2QzVoSGhEdm94QWFHaDdzbUR1QnFQcWxZSkkwdC1kQlJSc3k1b3lkVGZ5UzB0cklhRWdsVGw2cFRscGllb1JWYnU5SVBuQVVHUFhfaUJVUFZMYTJMZzBkZHJNOUE4YTdBRllUcw?oc=5",
+   "time": "2026-12-05T05:57:00+00:00"
+  },
+  {
+   "title": "60 bin askerin sokağa çıkması yasaklanacak",
+   "source": "Sözcü Gazetesi",
+   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPU1hZSTBRbXNTQnJDTTRVZmJ6MnZYcGlubHk0NWZoVHRvdDNoYmZyNmFaZkItYTB5QTBsR1ZvVmdBLTJXdVZPTzFab0cyRVI0YnYzLTJQRW1wOE5sMTVVajViMzV2bTl3WWlBZ210YktGR2JxbUF3NVpNNGo1bXk2dQ?oc=5",
+   "time": "2026-12-05T05:48:10+00:00"
+  },
+  {
+   "title": "Bakan Çiftçi'den diploma göndermesi",
+   "source": "Habertürk",
+   "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOTWw2cl9GMXdaczNvRUxTc2NieGxCWmtUcXZpcWRWWTNoLVR4YWR6SVRsVTlMRzBjd1M3NnVZaUxTdkIzNEJqQnlCbF9vcVkxejhidHJoY3MyVzRESS1OZ01XaEY1TVAzb2VtVk5VQUI1aEk3cjUyVGJmdXVwM2dHZ01zdnEtTVRaTUtVUFJLSkIxbVBWa3VnYVNfV3ZBeWFDRWkxbmNVbmVhbjlFVnZOSlFXbXZVX0dkZU5jN0xieW5tVXNFN0lwLU96cENXdHliZm5kcHBqaTJ3VUozakE?oc=5",
+   "time": "2026-12-05T05:40:40+00:00"
+  },
   {
    "title": "Brezilya Devlet Başkanı, Trump ve Netanyahu’nun seçim yenilgilerinden “memnuniyet” duyduğunu söyledi",
    "source": "Şarkul Avsat Türkçe",
@@ -82,70 +69,10 @@
    "time": "2026-12-05T05:40:39+00:00"
   },
   {
-   "title": "Savaş suçunun simgesi... Minab'da ağıtlar dinmiyor",
-   "source": "Milliyet",
-   "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNSHpQR1hCUXRuNUtBa09BQjg1elRoT0tmUU12R3NuNTdIR25RZDB0a0tnVGFzZ0lBZWZTb1NYYmFZV1VraWRXWUJCSmlndHgyajJBcldheUhXZmwxUFVmalBCRFNhc1M5X2RjNWJuRUh4eXVJY3I0RkVVVEYxWnFDTjQtYy1SRjNidnA5U0Jhb1FfZw?oc=5",
-   "time": "2026-12-05T05:27:31+00:00"
-  },
-  {
-   "title": "AK Parti Eskişehir'de Kadın Kolları Toplantısı",
-   "source": "Medya Midas",
-   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOUEdqenh1UFVMZnd0bVE2QjhIclRYUVNYbTUtRC04MjM4eTZ5b0pfRGZVUHVsYnh6a0owNDdZQk9rLXVFSEdFRFFIaWFzXzhlYWlLZjd0N2JNN21hckhZaHNpWjlYQnh3T3VEclhTVUFaSHViT01rem5qZDlJWW85OWFUdFh6b3pU?oc=5",
-   "time": "2026-12-05T05:08:12+00:00"
-  },
-  {
-   "title": "Avrupa'nın Son Kalesi de Teslim Alınırken: İspanya Seçim Sonuçları",
-   "source": "Sabah",
-   "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPbXNSZmJXZFFSeWdRQVdralZ4WEhvazZCSndJMW9KZXRhSjFYeEVNRHhUUTZGZGRuNnZrZTh2WWplNlE3Y1g5VnYwcWluam41R0h1TDhKOTBiZlJjck12aTJLdjlzeExySEp1OTBBWlVCVU1uMmdEY21TbnJ3TGYwSEVpUEZNZVhySmpXeUxZU1VSNUtWbzVkSExqdThzYmg1b0JJck9Od0hxTDZfd3EyXzA5aW9rT2kzTVJOeWhNSDFPLWRiNXViZUxSSjZrUdIB0wFBVV95cUxQX2pvY0tmVG1iWFh3MUtBNGJybDRmVDd3eXF6YlV0Rl95R0xtWk1KMWI5bzE0UFd0RzE3ZUJOSC1hbnVnR0h5OE5zNURHa3kwc0NaRW1pTWlXRlY5X2tBMzVOREYzS2JsLWJhUkFpM3Q2TlVhSGplTmZBTGdZbkNQSXRvZWdTSXFVUmF2VjQtSGxRejVFYnJHbHYyRHh2TExUellLSTdQLVoyT1lSRzZSMXVSWFIzQUpKeDhuZnZ3ZnpwVTlneGh1N3Rfb1UyS0NiVW9F?oc=5",
-   "time": "2026-12-05T04:01:52+00:00"
-  },
-  {
-   "title": "Var mıymış yok muymuş",
-   "source": "Sabah",
-   "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQZThYMzNubW9jUlRfejBVVnkzbGNwVFFPWGp6S1NXbWlOQ2otYVJkaS1lOGJTQkhQT0tzZjhkRkp3RjFQajVzZGVzbzBGRkFMVkU5dkxyU3B0NXJOekhRRHNTZFFkZFRSYzB4a3FiVVA2NXhMenZxTjVZdnIyRGhMcEZjUQ?oc=5",
-   "time": "2026-12-05T04:01:29+00:00"
-  },
-  {
-   "title": "Çözümün adresi TBMM sözünde bile ayrıldılar!",
-   "source": "Milliyet",
-   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNdjI1NWEyLThQQTVMQ1JWUl9HM3pzLUt6RlV3cFVHbm4tMGhLTnduX0tfTjIwbzN5V08wLUE5UlhzTXdoZDFRLVU4c1BUeWNaM29aV3JsNzMtOFFaRWJRNWpyLXpxME9zSEFnUEp4X2tfeThWSzE1ejdOS254T1FVVjJleVV2d19QYkNxZUIxRWQ3ZGRyTXJTeVlqVHBWbExQNUV3?oc=5",
-   "time": "2026-12-05T04:01:09+00:00"
-  },
-  {
-   "title": "TBMM'ye ABD ve İsrail seçimleri raporu",
-   "source": "Sabah",
-   "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQQWxjbzhERnhLMzI5WC1QRC1ZQXhGc3AtQ1Y1YzBNUXZyMEQtMWs0blFXTldIMGdObjRaLS1rN3JGckc4cHltMGc1U180bkhXNFBEOXRnN2FlWDdmdmNTSGdReGl4bVRNekhUVE9ZNVpOLTllZGEta2p3THVXaDFSaEZB0gGEAUFVX3lxTFAyc0ZFN3RFamxFU200VTZjWHRCN19XZzVFd0M0VGhKaVdmclhBZlYwRUxmbHRhbWFWQTlNUVRzS2VWbUFpbG1XcndtYnljeDJiZGhlQ1Q5aWlVTWU2ZzZfbk1GcFQ3c3ZhWHlLa2U3SVVSeEFQbU8xQVVGbFJtRWxWRU5SUg?oc=5",
-   "time": "2026-12-05T03:59:58+00:00"
-  },
-  {
-   "title": "Bakan Kurum ile F.Bahçe Başkanı Yıldırım görüştü",
-   "source": "Sabah",
-   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOd3YyZXZFUEwyVW5ka3dvYVZ3Yk9yWnBKUFl3ZXlwaVhjRndFVWRPT0QtdGJyZEYzTllwMktvNzVUSngxZmt0T2tzdkM4ZzVobllienlKTDRfX2VXRWV1eENHVlU1dVQ5RjkzLU5TQzMwODZtSVZuUlQyRzd3NEY0SmNnRjdzOWhsMzJVdHZ2NEdIbVhHUGpseDFYdWxmR1HSAZ8BQVVfeXFMTnd2MmV2RVBMMlVuZGt3b2FWd2JPclpwSlBZd2V5cGlYY0Z3RVVkT09ELXRicmRGM05ZcDJLbzc1VEp4MWZrdE9rc3ZDOGc1aG5ZYnp5Skw0X19lV0VldXhDR1ZVNXVUOUY5My1OU0MzMDg2bUlWblJUMkc3dzRGNEpjZ0Y3czlobDMyVXR2djRHSG1YR1BqbHgxWHVsZkdR?oc=5",
-   "time": "2026-12-05T03:59:58+00:00"
-  },
-  {
-   "title": "Bakan Tekin Muğla’da okulları ziyaret etti",
-   "source": "Yeni Asır",
-   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOVmRnSTBId3VyV3paWEpLdnFJVTlYM0M0VWY2eFVCOTB1djZoV3JKYmRNSGR0RTcyZGgwNDNqODFXcXVTX2RYdWt1MUU0ckNhd0lhNUtzWm1wN2Zzc0EzcEY1djNGdUJHakJPc3E0akllNVQxN2YwaV83REJnTnFJYnlhNkNsZ0dRQ1Z6SjhjSnF3S3FP?oc=5",
-   "time": "2026-12-05T03:50:24+00:00"
-  },
-  {
-   "title": "CHP’li Alp’ten TBMM’de Kürdistan Bölgesi çağrısı: Kazanılmış anayasal haklar korunmalı",
-   "source": "Kurdistan24",
-   "link": "https://news.google.com/rss/articles/CBMihwJBVV95cUxNM1hLMjh5UDBKcnVKbG9SamM5ZzRrOGJHMEdIMUJaXzk1RVNEdndHVWhmeDJtdVN4MklZc3lpV0tmU0F6elVqb2tTQXRLVXV6WkpYb1JLQzFJN0dYaU82VDB5YzhMX2ZvbC1xdFBqYmhoNDJPOUV1akJydzJGbXZrc21pa1lDNVlzSVAtWjBjQU1QTFNZSDFHTVdUQXU3VUluZVpFRThIMzZaZTBObk5iRmdVNl92Nnk0YmhLUmE3SVg2dXNtMWtmYkRhem1sblBMT2Zyd2ViclpzaEdlLXRWVk9ZeC1fMkJwaWVPMmVYdTY5Qi1IOU9qMEVtbFNhczZYV2pVRGlFcw?oc=5",
-   "time": "2026-12-05T03:49:04+00:00"
-  },
-  {
-   "title": "İki bakan fon krizinde adı geçen personeli olmadığını söyledi: Kabine’de fon sessizliği",
-   "source": "Cumhuriyet",
-   "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOTnJ2S1NaVXI4RjlnZVkzRjIzQXp6VW9NNXpxMzBILW0yNThpTDROSlNGZ2pLT0FQaXRzNlV4WjQ1YWNRbEpodWRaYUNsMk9XeW5LMjl5NW5iVURnOFo5a1A2V2JTVVVBTXVyTFZQZ3dBMTFIUEFLeGk5UkpKc1RONjZjWk40NUlRRC1XNktSNzl6Ni1KNk50NWhPYW00OEswbXBuU0ptQXVFQ2tadjJ3T0IydXVSc3hwTHhmUkhCc0lZQ282UDdOTE5JQlM?oc=5",
-   "time": "2026-12-05T01:00:00+00:00"
-  },
-  {
-   "title": "Miyase İlknur yazdı : Kızılbaş komünistler MAGA Amerika’ya karşı",
-   "source": "Cumhuriyet",
-   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPckNqM0N5SV9CcEZZUHZUaDNNWmVjemVOQ3o4Z2F0ekdKOEs0czhCVjFjQlRwc1lhM0RyVmdvQml4Y0c5aUY0c0pUa2tTVGdOYmp0UFBsN2ZaMU5JeE5kVVBJeXYwZVNoTnRKVlRiejJZVjQ1ZTNJVnllbFdWWjV0d3pxSHQ5dFFFT0JwV0RMMXVrTTNIdmVCeUJBa3RyZG5jZ1hxYXN3?oc=5",
-   "time": "2026-12-05T01:00:00+00:00"
+   "title": "Bakan Çiftçi’den Samandağ’daki yiğit polise teşekkür!",
+   "source": "Söz Gazetesi",
+   "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxORW5JZ1JaR3hPZWwxUHl6XzZ2Z1hMVzFTQmJpSXBka0Nua1J4UVFPdzhlTWJ4Sm5iMFhBRmJYeE9lWDBIbGZ0TEhwdmJmaG9vVmFxazBzdGZNc3pIay1Fcm9CcTRpZDBaQkFoZVJGU09VU0tYbUJsSGZ3MjB4MVd4V3R0NWs2UVFqcnFvZlVQdU9GX2s?oc=5",
+   "time": "2026-12-05T05:30:08+00:00"
   }
  ]
 }
