@@ -1,78 +1,151 @@
 {
- "updated": "2026-12-07T18:01:52.549591+00:00",
- "spor": [],
+ "updated": "2026-12-07T19:06:57.223298+00:00",
+ "spor": [
+  {
+   "title": "Canlı anlatım: Kasımpaşa - Göztepe (Süper Lig)",
+   "source": "Hürriyet",
+   "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPLUVZcWJtQmxvVUJTbUNlYVh0YXAxWEJFdlMtbnNYZXRuSUJKS3JxUTNoRE52U29yei1mYWQwQzZoeTZtVy05OGxsUlBnXzhJUktlNS1FNHBTMWhuaTdyWjMzemNwNlJlSmltWWd2UV9DNHF5SHI5bjFHWUpoNVNpS2NDdGZYNDdzbnlncTVBaU1jZw?oc=5",
+   "time": "2026-12-07T18:14:37+00:00"
+  },
+  {
+   "title": "Kötü sonuçların ardından Gençlerbirliği'nde istifa geldi",
+   "source": "NTVSpor",
+   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQVUlNTFM3Y0dveFEtRHQtcDZyZFYzUF9HemQyMlRUMWo3WWZFaXJ1eURacnNvZGZMdDN6TDdKd242MUtiOXg1QjVfYWVDUEJ2WWRMX3F3aHFWRmtGX0ZyU1VVQ3VXVXhranppNmVnTDFIc1dGWWVIR0JaMDVjcVpyQllFTFRWMGxfZHZ6bDN5cjVZMlhTTFVwNNIBngFBVV95cUxPUGNVQktEN2RWVnN2WHljaHJDSEVreXZxS3NBZU1YWUdaeEFPZEd0aFJzenp0UExvSi16ZEtaNXVrMEFpRjNMQzYxQkc0eHF0TWhFZ3lJVTR6ak1LbFVBOUw5SzlRdGJHazhXM1hTRzBiRVZ3T1NFR01Eemo4TkVGcllGRTBtU2NrOVFlT2xFcnZyWFU4eUNnV0xUYTI1Zw?oc=5",
+   "time": "2026-12-07T16:05:58+00:00"
+  },
+  {
+   "title": "Belçika'dan Lukaku açıklaması: 'Mesajlara dönüş sağlamıyor!'",
+   "source": "Hürriyet",
+   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNU1dnekFwZ2tZZm9DU1FSLWlDZkFFSUM3ajZBTmVTeDgyUlVtZlVVQUZBVDljVDJBcXB2cENsT3NLcFNzRDdjWE1mX3VwMUs5a0tESmlIMGxpXy1Ha0ItcE1tazFoMlA4Sk8wUzVtQnFjclBEcWRoamJqd1c3UzNUWVZkRHhMTjNwS2d4WERoblJXTVh0M2FCLWdLN293ZGY0cEhEVQ?oc=5",
+   "time": "2026-12-07T15:55:22+00:00"
+  },
+  {
+   "title": "AEK Atina cephesinden Galatasaray ve Batrakov itirafı: '14 yaşından beri biliyorum'",
+   "source": "Hürriyet",
+   "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQSkNxVlVuRDU1YkxUMURIai1lR2d2alRCTk9McXB5R0FmdDJaTTk3STkyQmptX2NOMUtIREkxQTNMTEo3M19Va05WYV9ETDc4RzB5Z0YwTHJINWJaVTlINFNCRWFTT09YT3JFV2x4S3hRUVFoeXFFYUFGcS16LU0weHpMbHQ2QTRVeVI3Z1EyZW4xZTIwd3RIYW1BUVNoVm9jNThneFBlY3VRVlVBM29hUkFndTJWbmg1XzM2dUdta1pqejZfdGc?oc=5",
+   "time": "2026-12-07T15:54:49+00:00"
+  },
+  {
+   "title": "Turkcell Süper Kupa maçlarının yeri ve tarihleri belli oldu",
+   "source": "Fenerbahce.org",
+   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPLTBtU3ZJUVJBX0c4STJZckxoX1owRmJlcm44Nzd1S1VCTU5fTWRwOTVJSGlOd192MTBoYW41WTNTbDNHTXN2TkswZ2VsczJleWxmRENNZlR2ODczZGJ1OWRiazdiakxBU015WFNBX1lKaEg3UERXUzJfSENTcC1PRHdiMG9tNmo4ZU5tM0g4Q1N1RUN2OFFNVEY5WEJzdm5Uc0RzblA2dGhDZ3FnLXVZ?oc=5",
+   "time": "2026-12-07T15:11:06+00:00"
+  },
+  {
+   "title": "Icardi gemileri yaktı Tüm teklifleri reddetti ve beklemeye geçti",
+   "source": "beinsports.com.tr",
+   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOQ24tdUlPRG5McUNVMGJjeHUwblRTZUF6cFJNak85ejdNdDdrVFIteWlmU0NUUnVpeE9RbmRjUUxqWUdCLUNVZEo1TVdlOWdENVRhOTRYVVpGS3FPMER2a3plekh6S3lTN0pVVE9VTnlPby1hMjc2eF80ZVFLVDREcXZzU3ViLUNxSFgtQlA0YlVyNlprN2pUQlJQU1LSAaQBQVVfeXFMT3NKMy1DUFZGM2NzcG9FOFBwX3hNU2xYWG5JQnlQT29vMmEyWGo0NHdFOTRzcklnRkhwN3lzWXZ6V3o2ZTdLNExGNHo3Y1NTRTRKZEc1Ym1icWZrS25ma1MzSW12Q2l3QlRKVTNsRTF6Wk9xbkppbXZ0QXhNTDlDci01MTBEaDdsSmtRSndtcEFIaHJTZGZ2Yms1Z0lyR1RUTkRGWWI?oc=5",
+   "time": "2026-12-07T14:56:10+00:00"
+  },
+  {
+   "title": "Futbola sis engeli! 1. Lig maçı ertelendi",
+   "source": "Sözcü Gazetesi",
+   "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1IUnhFRFVVTXJQakhQc1dYeFlDN1p0UXpiUGdJTU8yMDBDSWRGTkl3NVY0NjdJMm9aYjRVQ3RBaXhfZGxsOFFiS1h2ZXVtbEhGYUNlYVZXNjVHMnBOeEhtSGQ2a2FISEdyV0ZBSjkzRTM1UDBPQnhwdGdJSHhtUQ?oc=5",
+   "time": "2026-12-07T14:36:00+00:00"
+  },
+  {
+   "title": "İskoçya'nın en değerli futbolcuları açıklandı - Camilo Durán ve Benjamin Nygren zirveye ortak oldu",
+   "source": "Transfermarkt",
+   "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNQ2pENXI3ZUloMm00Y1ctWk9mY24yekhOUU00cmhUUVAtNnRURmNNU0R1ZFh5Slk4d21mTVVIWGZQcnRwbEhJbDZyYVFvUExpNHBna1VJVFRiYmhtWE5ZSnJOcmpxVF8tVkJYT2VOOWtBeFB3UVlhdGtTYVBFNF9NUzhBc0l3cEMwblQ2Y1JNNmhYN0w3V21LYW1NTTU4TVZaX25ybkdSWXBYV0R3YzVRRnhVblphRGgzREdFSWtxeWxOTk8teWxhbjRBRXZudWI3ZEJtcF9sZVNybHducFE?oc=5",
+   "time": "2026-12-07T14:30:52+00:00"
+  },
+  {
+   "title": "Jordan Pickford'a hem para hem puan silme cezası",
+   "source": "NTVSpor",
+   "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNTkEwNFlGMXJ0clRkY1dLQURyRzRmU3U3UEpDSklNLVg2bmNmY3lfQ05aY2xzZjVQWlprWGp1Y3NKME5xTG9CZFozNWNiSGNHeE01ZHprUG52NG9mOUdWS2VYZ0d4Qm5MRG9JZm5oWE1lbFZaT180UHZqbkRIS2hJWDg3S0hNTDhtSWlLbjFn0gGTAUFVX3lxTE5IOVhZZWFNU29LUURBZlJ5MzcyTHBqX2dZVTFHeVEzdUtOWHVCdm12bnVrMkxOVVllNFpxcUVQUC1LV3gzblN6QzhEQ2N1WVNqNGNfaW9zcTdZTjVnSURIV01JQ19YZ2x1ZFVRZWpTMEw2SzBQM3ZTQ3d0RVJwSW1NSWZXeEZ2Z2k5OG1sT3RQTE5vUQ?oc=5",
+   "time": "2026-12-07T14:23:48+00:00"
+  },
+  {
+   "title": "Dünya devinin satışı onaylandı Tarihi bedel",
+   "source": "beinsports.com.tr",
+   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNdXc1b3hITzgwbzBrX3dzZUUxOVR4WjNGaFk1U2tZbEdNWno2VDRWaUlteWVaa1VSMmVuZ1dnWF8tbGc3dUlPczdpTEI2SjdtQlliTS1ocDhiWkpWeTBJRWNsY2ZVOGxGc0d6eGdXT2RRNldUV2Q1OENQNnRrOWJQONIBiAFBVV95cUxQRlNKZmxCSFNsZnpjeGNTRlJZN19xQ1BaQzNxQUVkYlEzeW5Yc3lEZmRTQ2xNeHhXS2VQVUdUcFRZVWVPV0ZwZzlxZTlSMzdHdEl4ZnJ6TzlUZ0gyYm44TFFWTmJzZFZwV0FGT1hlSy0yUnE3TTNSLUctb05IQS1DN2lqcmNIcU5t?oc=5",
+   "time": "2026-12-07T13:49:08+00:00"
+  },
+  {
+   "title": "UEFA'dan Fatih Terim'e görev!",
+   "source": "Hürriyet",
+   "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE51a2lRclpCaUhMTzRIczR6ZTcyYzIxRk5RQWdOOVQ2VFBVLWpady0xQXExSC02akt4MGYxcmN0ZXVQc2dtOHlNZ1pEbXEyTnY5dGJ1VlhtS3VjVkgzR1RZWmVqdWF1SGc1WmVSaUxseXNZTnRlSXY5c3N5U1k4QQ?oc=5",
+   "time": "2026-12-07T13:37:25+00:00"
+  },
+  {
+   "title": "Türkiye'nin EURO 2028 elemeleri fikstürü belli oldu - İlk rakip Slovakya olacak",
+   "source": "Transfermarkt",
+   "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNX3VMcFIxMi1pUW1Ib0NTQ1VWYjNKbWFxc1JadVViOWtXU25pZ20zZkg0cVRNNXpQSFhHamRuSjFhRl91Zi1QRmtUSzZDUTZjZzZvanlDNzVkeDZ2U1FZZUc4YWRKR3Zua3NEWUttUkFVWnhHRjdYYzJReVlMMWZsTl81ajVHLVNVQVFsTHM4LWhycjdVb2FFc0ZpS1JVSmZ6Z2JlcEN2UjZEYW5TbzF2Y0txUlNaOFVZX05NcmNSMkkta2Ra?oc=5",
+   "time": "2026-12-07T13:35:52+00:00"
+  }
+ ],
  "siyaset": [
   {
-   "title": "Bakan Gürlek: \"Umut Erol’un ölümüne ilişkin 4 şüpheli tutuklandı\" İhlas Haber Ajansı",
-   "source": "İhlas Haber Ajansı",
-   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNazlnalg2ZFl1X2VFQmNvb3Jlc2Juc3FTSkVqZkZpZ1N2b0FoY3Z1V0tlcWRTdmJva19aTGpKUlFITldrUlpuYnBpWnBadGc0V0Q0YVJXZ2dJZUs4NmpEV29YMGp2TVhvVDVHb0pjdVFYSDNOTEZ1VFJDdVd6ZnFLdHZLYW1zSFJDeWZqS082empFVG5nSGRtR2hvQ25HNTFXZ1J1Y0FWa2tTaGV1RGp2cg?oc=5",
-   "time": "2026-12-07T17:55:52+00:00"
-  },
-  {
-   "title": "Bakan Kacır, Toyota Motor Avrupa Başkanı Nakata ile görüştü",
-   "source": "Haber 1",
-   "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPZlBKbU1zNWJYRmRLUWVFVVlaRkx5MFByUjZCS2ROTlgxWlg2RmxqM2NQNFowdUtScFowMHRDN3lOYUFsdk9hOFc1Z0x4eDVmbDdqbUt0VlZZcVBNbWZHRTBHZTN4V1BmQkdLREc3NE5HS2VXYlIxcUdtTEZndFVxNmRDN1VBU1ZxVDdhVWJROWR3bGc?oc=5",
-   "time": "2026-12-07T17:55:34+00:00"
-  },
-  {
-   "title": "Bakan Çiftçi'den Bartın'daki maden göçüğüne ilişkin açıklama: 14 işçi yaralı kurtarıldı",
-   "source": "Anka Haber",
-   "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPSWFIWmJpVmtOQkY0SjFjTHlRMlJpX1lMdlFkZm9PVmdhZ0FNVFlmYmlmTVowS0hHbVBKcXJUUUpyZ3FtMDhVMUpoVTlxWjBleUc1QUxTd1BJVjR3RUZQWEl6dVNyQlVhYXd5Sy13UVV0QkV5MUNTNXk4MlNuUE9zS0t0c3NkOW4xVFZDMHFrSnBmeFBvcTA0a2RQak1pZjJlRE55QTZlVkxuOGNzUjBpYU1Yd0M5MFZEQ3V6MXVzb0o?oc=5",
-   "time": "2026-12-07T17:52:01+00:00"
-  },
-  {
-   "title": "Özgür Özel TBMM'de konuşuyor: 'Sizi 25 yıl önceye götüreyim' dedi, Erdoğan hakkında yazılan haberleri hatırlattı!",
-   "source": "Cumhuriyet",
-   "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQb3U4bFExRjlvbENNUlNITjZBU2Q3TVc3YVNBSmJ0Z0VwR1dHWjI4OGI4M0tPNV9hSmJqOWZQOHV4cVpxOTdHRTR5TUtFUjlXaTdpY2pubXVrMkx1NURYZnVNM3p2Q2lrdUp5RDhsb0p5RjdNVGdObjJ1Tl9BeGVaQlNuamVGcW84bE5weXdvaVF1NWVtVk10VGNheXZLUzdIS1plTUFOUzdjODJFTFJwODY0SkFXeGRBYzdqQ1JpYlpURzI3TTJTMmZsVmUxSTNBanoxRTNZUGtkN2J3dUhfSTIyaFF6Znc4MXc?oc=5",
-   "time": "2026-12-07T17:46:00+00:00"
-  },
-  {
-   "title": "Rama’dan Bakan Murati’ye Bütçe Engelleme Suçlaması",
-   "source": "Kosovahaber.com",
-   "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOMER0VnRlME5wTjR4b0w0YVQ2S2pkQ2czZkQwRGhsSHFfRDJ2VXV3M2hzbkVjbkI3dUNsWFZnRjFyTVVkMlNlZ1lrdnlqRVN4cktPNWYzYXNLbWFlME5BWUJJZjhOcFNCWnVzWm4zbmNtWERVaWNQZHM2Y3JCQUFla1lfdmFhN3JmZ0h1MVV3?oc=5",
-   "time": "2026-12-07T17:45:10+00:00"
-  },
-  {
-   "title": "Konya’daki bakım merkezi soruşturması! Bakan Gürlek: 4 şüpheli tutuklandı",
-   "source": "Milliyet",
-   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNMUY5aG9kZ2JtSFltOHJadjVTaWZ0RmkxTDBTVm1UV0N6dHpDdXFRUDd1T2hvN3FuZmhCWnZ2aG1YRlJvN01KY25OMnlGelEzeFQtT3E3djVxN2JSb0ZkcS1TZWN1d1NLUjgtM01CUUxmVnVMTjNHUXUtUlY1NGljVUFsREVsOWNnemRNd1hkRWNmd3h6elpPZG80b3Vqb2ozOGdxOU43QUszMHJXeE5Wb2VIRQ?oc=5",
-   "time": "2026-12-07T17:44:00+00:00"
-  },
-  {
-   "title": "Bakan Çiftçi, Bartın’daki maden ocağında meydana gelen göçükte 14 madencinin kurtarıldığını bildirdi",
+   "title": "Bakan Işıkhan’dan Bartın’daki maden göçüğünde yaralananlara geçmiş olsun mesajı",
    "source": "Canlı Gaste",
-   "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNRTBwZUlsXzJmWkd2b3NFLWU1aUpRZUhHNXZhUk9OVUZUaFpLdnhnZm5MSlFOTGZreFBnMXMtVjI1OE83YkhmWkpRaFZLQ3lUQXI0dm1mYmVCSDk2d18xRzRTYVM5blZVWWh2X1dMT20ySnUzMkYydlZQVGw3UlpBYjR4Z1pnTkttWkhnVFVvR1RxbXl0VVZnZzE1WndDNUUyeFp0cWMwclVWSThXWTQ0TldubHRFamN3ZG5CQkFxdkpmN2dyQmM1V0I3eW9kQjA?oc=5",
-   "time": "2026-12-07T17:42:19+00:00"
+   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPTjlpRldUOXVVRm5haDlHMFNEaW54eWNhbmdtMzFtWnRDYzcycjJPcktuTm1mVGFPclBTenI5Z3hZbVhZN215MFRoSEZDY21RMG9CTkNOdktyMU9ZN3lsVm5LODhEUGdXbEhaUXBUTVZ1VXhfXzVxMHNySElZUkJfWmI0YTVESkVBUnAzODMtNjQxUmluVWJ3cUFSNjVsTTFjcHRiRjFWeGtHbVhXazdlVkZ4OUM?oc=5",
+   "time": "2026-12-07T19:00:29+00:00"
   },
   {
-   "title": "Bakan Gürlek'ten Konya'daki skandala ilişkin son dakika açıklaması",
-   "source": "Haber 7",
-   "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOdDVTT09MRzNBdFkyb0NudlFfNlVFNWwwVURrNUhITnpHRmNNcGlXazFqRjE5NTI2SFEybklJNENmRjZoWFRoRGc0XzdOY0hCanQ1MFRvd29pQ21NNS02ZzhaZjVFVC1SaXV2WmJVZEFBSUtxNm53czI1ejNPT2ltUXQ4eERxQmRmVzF5enZMaXNxNkMydEZoTDhaSzlrN0QwelR3LVlPSmJ6MDlZ0gG0AUFVX3lxTFBSVl9Jd2QzaTVKNTNqMGhhYUREbmNfOXdRd2EtNjJXalJDeTBoTmFPY3J6SWt5bGg4SzlpTFdhYno1N3JpZ3drd3EwTXJVbDU2OTVSS1ZxUFdjZHMyd2NqOTZNV09VNWdQM0RiYVY2UXUybWp4Nm5MYlUyV05QaDdDdVhuMXZPZXhDUm5icDQ3cWJFbGlYblBaVHhCWEdITXBncUlFc1FnR0N4anpaUXVXelhuSg?oc=5",
-   "time": "2026-12-07T17:41:00+00:00"
-  },
-  {
-   "title": "Maden ocağında patlama! Bakan Çiftçi'den yaralılar ile ilgili açıklama...",
-   "source": "Gazete İpekyol",
-   "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOZk92cXRXQ0JMTmoxdkV5UzZxdVdTUUxhYnhOTG9JeFU2OVJvT3dMc3VVa24tX1IxcWh6WG54dTNFbTVFMF9ZaGR2M05BWmQ3V1RINUpHX3NqbjlLRlNkTE01RGN5OXVXZkJ0OG5kZnpnWTZzRHo1akJCbFJmNDR6WllNdUdaaGd4eEVB?oc=5",
-   "time": "2026-12-07T17:40:27+00:00"
-  },
-  {
-   "title": "Bakan Gürlek açıkladı! Konya’da 16 yaşındaki Umut Erol’un ölümüne ilişkin 4 tutuklama",
-   "source": "Konhaber",
-   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOaVhia3NueE5NTWxuS3d0RzlPRFZXcTZXNWttc2Zxb3NSQUkxcmc5cnJKU0pmaGpISEI2azVCRnJXdTM1QVBUZjh4WUhmbERhZ3h5Zmdib3BTSFJjelExalhKalhqN3lXTFpaQzlUd3ctUjFES2FTMWZQRFpISWNqMC00UVFiemhGTUI2OVE2cDB0RndMS3hTREF2SGFiZXJ1U0UxQ0FWci1kYUNBU053RktPSUFvRU1CNUUzNTF1ZWFkTlU?oc=5",
-   "time": "2026-12-07T17:40:00+00:00"
-  },
-  {
-   "title": "Bakan Kacır, Toyota Motor Avrupa Başkanı Yoshihiro Nakata ile görüştü",
-   "source": "Hürriyet",
-   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQMkg0aTZwN0VMNnVKdWgwRzV4SVIzMG5jUjRPaXo1aEVDdFBuTVVSY0J2d2hSbk5PVGZTQTFBekdYUUUtaE9LLUNHRE1PVnR2Q2IweE5DSEViWHVYLUhZWFkwV3V1eDR4MENmMVpxRUlVb3JjQXJTR09IdTRUN212WFBUWVd3Wi1GN0ZyYnRpX3pBcDJsMXloZmdRUTd3RFowanBPbUhTZVFsdWhQZlM5UmtR?oc=5",
-   "time": "2026-12-07T17:33:37+00:00"
-  },
-  {
-   "title": "Jale Nur Süllü: Bütçe Görüşmeleri Başladı",
+   "title": "Burhan Çelikoğlu kar yağışı ve seçim hakkında konuştu",
    "source": "Medya Midas",
-   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxONnozNDlxYnFZcUNMQjhYT3VQT1lpS0NSdDdrS1dWT2FINjRtaUNZNUNWY1ZrZkU1cklOZzhGUHY0VFh2aG5MVF9aMVJkNm5keTdKbnQwSENuWTFYZ0RSdlBRTXdXQ3dYUDVkcUlPb1FxNjJkS3dqbGJqWTY0N0l0ag?oc=5",
-   "time": "2026-12-07T17:24:20+00:00"
+   "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOQ0xnOUxVV3hNTk1lejgzd29rWWdxOTA1VlQtdElOWkx0ZVFralg5LVdZNEJiZ2VKV1BZcGtoUFFaMVEtR21vU0FvNnpUVTQxUU13Y0I4R3BIRXNMai1fV3VsSGk1cEpiZnJQT0w5V2RVSjNQX2dUdFdpcEtkaWw5elZXMDVjdDVQZXplRVdaMTQ?oc=5",
+   "time": "2026-12-07T18:51:11+00:00"
+  },
+  {
+   "title": "Bartın'da maden ocağında patlama! 46 işçi tahliye edildi",
+   "source": "A Haber",
+   "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5OZjlHdWNYLWRNZTFKeUE2WHpjdTdtYTZGb1BzVG1lMXJrdXFkZ1Ffd0k2ZjZkcXlmRHJ2MVotZG5TWUlPbmMxSG1jM0M5V2ZwV256aFVJU3VVMHFuZVNzLTVWeFdvSmV3dEQ4MzhTWmhJdVJnZVdwWVNCaGZNUTQ?oc=5",
+   "time": "2026-12-07T18:48:25+00:00"
+  },
+  {
+   "title": "Bakan Fidan, Bağdat’ta Halbusi ile bir araya geldi",
+   "source": "Canlı Gaste",
+   "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxQYnY1OFp6U1BYaUxIZnFPT2lKV0xDd05RZGUybXd5NUszRjBZSG5mb1paUzk5YnlNSlJURzk3aTFxVE80S0VVVVQzTlpoY0QwWkF0OG1RclJRa2oxNEVlQU5tU1ZZN2I1QlRMdmtBNzRSX2hzZTl0dWpBYVN0R3VzWXZzcDZXSkJ5NGw5dw?oc=5",
+   "time": "2026-12-07T18:48:09+00:00"
+  },
+  {
+   "title": "Bakan Fidan, Irak Temsilciler Meclisi Başkanı Halbusi ile Bağdat’ta görüştü",
+   "source": "Canlı Gaste",
+   "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPMzV1Q2NHMXI0MDZDT1hreERSQ0dqSmpTcjFETzhFb1NVeTBndXBvX0ZTbGgxbWp2cHk4c05GRVRtY2FHZmJXVE1LaVJ6Yks0VEpMS21TOTFEcWh4MWFjQ0Z6QlBOS2YxNzNfTmx1SVhBOFM2ZnNBRHI2Y1pkMVplOVVhLTN3TzZ5TVFUV3VYcnRjcVlEajc4NTgtenZZeXlhUHNSNVA4Slg4RUhtRXc?oc=5",
+   "time": "2026-12-07T18:48:09+00:00"
+  },
+  {
+   "title": "Bakan Memişoğlu: Amasra'daki maden kazasında yaralanan 16 kişinin tedavisi sürüyor",
+   "source": "Anka Haber",
+   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPcjhQc3JybDkwYm5fOVRHT1pld2Vsb2hUaUFfQ01mTVp1bXc4UGZLOU0zTEx3TENyU1JWWS16UzY4Q29nb2ozTXlBSy1xSFVBUEJreTItMVduWnAtcDVhMjhVMVZYZ0cxTl9RVXlERUZrTWUzZnpMZ2Y0bEM1azVOWlZJYV83OEU4NktkWWtHMGxPLXhDcnVFckZNU3MxSEQzVVE3WHQzb29BTDY2ZWZCMnF3V0FBWVVyOEE?oc=5",
+   "time": "2026-12-07T18:47:44+00:00"
+  },
+  {
+   "title": "Amasra’daki maden göçüğüne ilişkin Bakan Memişoğlu’ndan açıklama",
+   "source": "Canlı Gaste",
+   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOZk92ZVN1X0s5Z09SSWZHMnhJMjh0clloVU45NzVLZjVFeDdqS0dPT21mYTE4ejZvUms3bXlMYXAyU2JlLThaUlgzNE5pb1lmRENKV3hLN0hBNHllTTBqNzdheXpodzBXOXljaG1RUUdLcU5CMGVFSndUSng4RUFZTXNRckh0bHc4UFBSdmNxR2I2c2ZEM2NtT3VGQ25BbFU4?oc=5",
+   "time": "2026-12-07T18:46:52+00:00"
+  },
+  {
+   "title": "Bakan Memişoğlu'ndan Bartın'daki maden göçüğünde yaralanan madencilerin sağlık durumuna ilişkin açıklama:",
+   "source": "Milliyet",
+   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNbGJiTldCeDRMRWdDYVVqUzFEWEphQmVEVEhPX2VVR0V6R19rd2U2T3lnX0Fidl9PVE9jRmFTVVdUdU83aDBWNnAwWkVJUWxqN2kxR3RqUk1EOWk1Vy1XN2ZOalkzdU1neVo4UmVMNXVFd2R3N2NWZmVzTmJ3VVVMRVRQVkFVejZPQ1lmU0lyOEx5V25DNF9RTF9lbnFGRGFYZTJtOEpR?oc=5",
+   "time": "2026-12-07T18:46:52+00:00"
+  },
+  {
+   "title": "2027 Bütçesi TBMM Genel Kurulu'nda... Tuncer Bakırhan'dan \"Takrir-i Sükûn Kanunu\"na atıf: Sessizlik bize huzur ve mutluluk getirmedi, şimdi bu salonda 'Takrir-i Sulh' çıksın",
+   "source": "Anka Haber",
+   "link": "https://news.google.com/rss/articles/CBMiqgJBVV95cUxONFQ2aHRCNi1XUTdIWVF1R0ZqdlVNSWduUFk1VzZHODFaZnRJekVjX09ERktDdFVmd09ZMHFEYUxKZkxHU2lQelZodDRSaEM0NC1OY1VCRnplN1ExVk9yaGgzT0c3ZXJsZXdJbU5UWkhVajVDQ2xIZVhBMG5KQUdvUkpLcy1EWlVpODladzNJaGJCLTJVMGN1S2NtdXlma3ZZWFdOandxeTU4VVdwY3lZN1hPZnAtaF9lSGwzdFIzVllxeTFPSnlEakF5WjFfWl9Qelp5Zk5zYWhsM25nbVJQTm9mdWJLMG1kUk5UVExmUzBpdjZEVExnSFZsSnAtOHJSWEhVSHpwTlJKUldoY0xscGIxWXc1YnJUR054cDNYbE1ieE5PcVJCM1V3?oc=5",
+   "time": "2026-12-07T18:46:02+00:00"
+  },
+  {
+   "title": "Bakan Gürlek duyurdu! Konya’daki Umut Erol soruşturmasında flaş gelişme",
+   "source": "Pusula Haber",
+   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPVVRuaTVEdlc4eE9kYXlCMjNEcThTaXFPTWdUSWhKdTRha2plSnNYTzBYTXNDYnJWLVRHZ1VwSUVMM3pKbnltT3RNVlNZQ05QakpjM1hYN19uMHQySUdRRGRJV1BZYUVPVjNRLW9sSGEtQjlMUHlKbmszV1R3TjhPSjZuTHV2OXpIc2stU3h1QnNONkd1SUVEOFhsa3lCcEJ4VElCNkRCVGhfSDRRdEhrXzZoUQ?oc=5",
+   "time": "2026-12-07T18:45:55+00:00"
+  },
+  {
+   "title": "Özgür Özel, TBMM'deki konuşmasında Erdoğan'ın İBB dönemindeki yolsuzluk haberlerini hatırlattı",
+   "source": "Evrensel",
+   "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQVXdxUzcwS0xlc2ZJOXNNSVkzaElTRFBwdnBlWU5zNlVZRzROTTZhNlBKb2RlNkw1cURvaWZSM0NxdFNybmtIVnNSZGFEMnBOd0ppUS1BbjNrazh2WE4xMkdaLWZjb0ExRldiYjY1aThCanRyY0RUM0NWcEp4WDFLTFBlVi1pTlNlaEFOSkY1VkhKY1o4aERoUTNQOUtaZFA0TUs1RzBDZGhRVkIxMnV1WHhvLVdkcEdyamdQWHNFUmlWc3RqV2lhOTh6UUw?oc=5",
+   "time": "2026-12-07T18:43:00+00:00"
+  },
+  {
+   "title": "Bakan Gürlek'ten 'Umut' sözleri",
+   "source": "Odatv",
+   "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBiMENWWU9DdlREWE95VWlwMHNYbFY2TGNtOHUwODgzWWl3T1BqcFB2aWJHd2lVelF6SmYzS3JIYmhpWnc4VEhGY0c2S3A2NlJzNkRrenpIZWNhbHJYS2hUQ2x1eGZubzRwaEVhSEZEUXEteWNPRUE?oc=5",
+   "time": "2026-12-07T18:40:00+00:00"
   }
  ]
 }
