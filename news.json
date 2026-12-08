@@ -1,78 +1,151 @@
 {
- "updated": "2026-12-08T10:12:04.499982+00:00",
- "spor": [],
+ "updated": "2026-12-08T12:00:25.986616+00:00",
+ "spor": [
+  {
+   "title": "TFF'den açıklama: 'Tesislerimize izinsiz şekilde giren bir grup fanatik, personelimize fiziksel saldırıda bulundu!'",
+   "source": "Hürriyet",
+   "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxOYW9KTjlId2hKSTlONnQ1X1F4VWxndDJBdzNVYjFGcVF2eU9ZSWJselB2aDdsOXppQUhRNGNvOER0REVUbHVWVWlVNmNsUl9BVE1BbDFJNE96U21JcnI5ZE93NEppWThhY0lYU1hicmZNRHluWGxRakNBR2ljVGt3TkJiLXhtTkhkZkxBTTFpY2dMQXh3RW9mc2pPX3pLZkpYMDdNRWZfSUZVUFRhWFFjN2x4Y0FnaFRuMC1LNDhRVjhQZUNNV04zV1hNVjdMdVp6Q2ZWeVRLSGI0QjBtcXNkMlJNUlBmeWV4YVB1UQ?oc=5",
+   "time": "2026-12-08T10:57:16+00:00"
+  },
+  {
+   "title": "Bayer Leverkusen - Beşiktaş maçının hakemi Urs Schnyder oldu",
+   "source": "Fanatik",
+   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOMUoxV3hrVkR3ZHh4bm5tcmpmUllLWGdpN1hNck5uYmFoLTlXNEdXRHhyMDBkREpUdWp0Z3ZsNmJMc0JJakpmNVlzQThsSlJXUkQ1eDJpWC04VjM4SG5HcGpicU5NRkZJUU95WlV1LTNHbWRfUzdJRldVN003WTlXaF9MU3NIaENpZWNBdW1fUG54U1lGRmJxY3RGaFlyWVJJS3hDNQ?oc=5",
+   "time": "2026-12-08T10:05:15+00:00"
+  },
+  {
+   "title": "Beşiktaş'ta üçüncü sakatlık haberi - Emmanuel Agbadou'nun ayak bileği kırıldı",
+   "source": "Transfermarkt",
+   "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPVU1UZkxNWGZKMHUwblA1NzhsbExYSWxURkMwNUNnUFR3T3YweEMxMU1DUVVLbWJ3S0ctbWc0bXFBbmk2Y2dyYlBpUGJ3S3JiS1hFSnRtMzBBTm9GSW5VVGhMUnhVSXp3NEU2OU5fYmVCYXpLMkNKTzVTYm1YXzVRYk9sWGZETVZ0bWVaaENmRjNlenRXVk11RUtINW51bTRLLU13WnliVDBFWVJ2VExkV29tRG5tSGh3N1N5SmI3enI?oc=5",
+   "time": "2026-12-08T09:54:16+00:00"
+  },
+  {
+   "title": "Transferde Richarlison bombası! Temsilcisi İstanbul'a geldi, görüşmeler başladı",
+   "source": "Fanatik",
+   "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPaC0wSE9oUnN6MVM5Rkw3TS1MVksxUmlqZ0ZQTDVKam4tM3pibk84WEZhVlJpdnJzTTJ4YTN0dFNaYm1Hb09VRjNLc3RGaWdkUUdCQ2phNzlCRTl4Rzk1QUh1TWIxTWE2azY4ZXN2c2FJMnIzNl80X2xZQkhmNExteHBaWkdTSFZyeXBGanFsZUtwdHhpaHJ0and4b2hUQk9YdVlhWTE0WkRmYkM5VkhVemtHNmo1VzVZeV9wTw?oc=5",
+   "time": "2026-12-08T09:21:00+00:00"
+  },
+  {
+   "title": "Beşiktaş'tan krizle ayrılmıştı, Rafa Silva için çarpıcı iddia. \"Ezeli rakibe mesaj gönderdi\"",
+   "source": "NTV Haber",
+   "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPN2piZmxfS2dNb1RFZU9VaUJ6SnNYdnlWT1BkaG1PNlphbkpPSkg1YUFBTVhEWlRUbk9hUl9wLTdGQVJKelZvdjNWZ3JBNFpPTjNQUV9jWngySDhpRU1KYjJpM0h4MHhxdTI5YXBmTVBCYTctYmptLVB4OVBCa0R4R1NtcVVwUGdIdjBIY0VVU1NsT1hnc005a3NLMDdibnVEZ1AwRzNHTnNlOUpXbVVfMnJHMnhCU21HeVJvamlaelNWakdPRkRTMHNuZWNyRGs?oc=5",
+   "time": "2026-12-08T09:15:55+00:00"
+  },
+  {
+   "title": "Galatasaray o yıldızla transfer görüşmelerine başladı! Fenerbahçe ve Trabzonspor beklemede",
+   "source": "A Spor",
+   "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPSXJ1bVU0TFlvVGNhbjhSUUYxRnRRejkwT1BhdEhtR0k5Qy1sb09nZkFEMHB0Sy13a0lCY1c0MWNhbk5ubVJCbjEzTGgxM1FhUnFKb2RiNjJVTEhRU1FaY1lZMUttYTVUUVF3OVlrbXo1T0lvYWlDanlMVndCWlFVZ2tkSUNZTkZsY1MwOFViSy1oRDhHWExLcXdpRnEwQU9UVktxTnQzMU5qNlJCOXJacklYM2hfal9BQi1lZnBZampLRHotS01aZ3k0X0x3Ym1QbW5F0gHYAUFVX3lxTE91T2lPYk5UbHpCMU1xbDZNZ093ZWJwT2hHQXhyajAzdzlRcWRIb3dUY2VXSm9xVmhyNlJOMGJJRnEwTS1pd29IamNjNDV2OGxzVjB1UEVSZWVmYnpEU01ocF9lQnBMcHJWcU9mTHdvT0ppVnZFY1RhdmVxcUV0ZjFNQUJnQzB1Q0h0NnhjMkM0Y2VKd2g0NkI3TVh0RWluZ1BnRGN2UUxQVHpCS0FkWEhfd1l2WTRlYWxSOUF1Y2ZrZWk5aGtDTEFpb1B6V1NaSWVOZmgwNGtHQQ?oc=5",
+   "time": "2026-12-08T07:23:19+00:00"
+  },
+  {
+   "title": "Süper Lig ekibinden Onuachu bombası! Başkanlar yüz yüze görüşecek",
+   "source": "Hürriyet",
+   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQdk9UZ3pHZ3poYW5DWTN1UG5jaUwwWDVxLUxQZzI3YmV0dXVEWlFKQzdvaFQwOFV3UkJYcUZUWm45T2RSSF9xcWtxcFlwTkpXak5fVFFQeUY0VDF4VTNJQkpYRzNYdzVvRFVreUVuSEUyN2E4M2VPT1hDaEYzalVBTlNfVUVIbm1CS0tjR0w3eUtxMmIxZG1qYi1HQTNrbjdwdWdKMzdRTk14Rm1zZGllNw?oc=5",
+   "time": "2026-12-08T07:08:41+00:00"
+  },
+  {
+   "title": "Eski dostlar bir arada! Mesut Özil ve Ronaldo, havalimanında karşılaştı",
+   "source": "Haber 7",
+   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQRm83N2NNWHZVbU9XcVVWNXVZS2lhUFFKTE9LZEhYU2kzN19zY3RFbUNwcGRXQ3lFVE9ucnQ5MmFpYnUwaHVFenR4MHBCcTVHank3VWJlYlZzV3NHSEtCYjFkNjlPU0FGWXhibUJRcFgtS3VqSkRFU3B0bzJIekU0anZndGZ4a2lFQmlfcGk0TzJRcnFEa1VkbnJ2VlVVUHVuU0ZNYVYxcTBrX2FRaElfa9IBuwFBVV95cUxQTjFuZlpoNkx3NS1nRzVmWTFxbG9nV29hdEZ6dzFSRUVrR28xdk93U2JjSW1tU095RFRMNEdCbXJ1a21EaVJKeDNBM09WZ1JTRG1fUU1CaHdUSGNlbWdqUzlaQzZhaldCc0k2ek1KT05WTjlmNWVPTzNjcldkMjJPUUluYVhkc1Bma3MtbGV1eEl4TllzNGNtU1lNdmdfYVRnS2pJZzJOZk05eHJGM190NHpTQndtOVAzd19J?oc=5",
+   "time": "2026-12-08T06:29:00+00:00"
+  },
+  {
+   "title": "Domenico Tedesco ve Vincenzo Montella için olay geri dönüş iddiası",
+   "source": "NTV Haber",
+   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQVnpVc1BuZ2dqdFJ2ZXBQUzhhVWNsSDl4WGhDQkMtMnhMb05kazNYWlpTb0V5NG1RQTEwUGhXSGFnVTlqcTh0VGVzS19XNVJwaXk5SWFXTUNTeloteWVBSGJNb1ZXSERhUUxOcVZqSVYxVEdqM2hROEtHUzJKOW9IQ050cE81LWoxOVJiZDdESW1jdjVCMHF1aXcxVFotTFUwWGtKakNmbzJFYnBrNllFc3E3TQ?oc=5",
+   "time": "2026-12-08T06:16:34+00:00"
+  },
+  {
+   "title": "Emre Belözoğlu ilk 11'i değiştiriyor! LASK ve Trabzonspor maçlarında bambaşka Fenerbahçe",
+   "source": "NTVSpor",
+   "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQZVE5VkY5QU0wZnpyNEVYSUl5cWpGMzB6Yzd2dlpGSVFDOW8tZ25XWG1JbmVSR1Z0Smt5YVA3TlQ3aHpZdGF4QjJZUzZIaWtCRnlpd0lobzlhR253c0JvR3M0NzdQUGpDeEVLcTdVS1pHeGVXQlR1WVR6c1QySURVb28zZjBvRXlkOENFZHJOckVScktHQU5hWm1KdW5NQmFvM0RMNmJmRDFKSkt2c2RjOGU3bm5tNDBjX0ZiMERkNDJWVFhyUU1pN0JNNNIB0AFBVV95cUxNY24yQzNnSzI5andXR3RHU0RuY0RuVFNqUWlVekdEdjNtbjZpTjRnMDVzVTBiQXhiVmlCU0lXOVFhWm9wOVktRUFMZ1Q0OUZtLV9WdkV2OTJwTS1JdEhVcjhjQXdkbkt2d3dYdmF3NmI5MFYtUjRaUnFwLVZkbm5WWExVakFmOGg0bWNIVndwbmVCNVJ1dmN3ODZNQVFacnlxbWZTUkZMbGc1bUtSbGxRdUpWSlhJZGphaHJOV1RZcTNtTS1RLUV5MlIzM2RyZ0xQ?oc=5",
+   "time": "2026-12-08T06:12:03+00:00"
+  },
+  {
+   "title": "Yeni TS Club mağazası için geri sayım",
+   "source": "61SAAT",
+   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5iNS1Eam94d2t4Mk9ZbVh1ZFZlQlhZMDB1cXZiZ29pSGI3NmZTUklON25fQWUyQmJXZnJQcnZEVnNUVmFZS1hTbXNHaEUxM3ZHbU5rXzF2ZEMzNG03TlpuQ1JHMjNMTjAwWG9xYQ?oc=5",
+   "time": "2026-12-08T05:30:00+00:00"
+  },
+  {
+   "title": "Kulüpler anlaştı: Arsenal'in yıldızı adım adım Fenerbahçe'ye!",
+   "source": "Hürriyet",
+   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPdXN0SFZGLVpaRUxPb1p6V244VDFGc193UnVRUjJsWGdBTWxwV0Ywa3Q5bVVZX2NJbzZZSmVOU1h1LWx4RVg3Q1dsWF9LSnZ0VkpZQkNENnpMTERaWnQtNWs0NXNybTFMRWF5SGhrZzJjQmVTTlU3Z3RKYl9pSVRHLW1JdEg0M2x3bG5qX0NDci0walh2U25hSFdXMnV2NjR1YWRiY3R2aw?oc=5",
+   "time": "2026-12-08T05:14:15+00:00"
+  }
+ ],
  "siyaset": [
   {
-   "title": "BAKAN FİDAN, KDP BAŞKANI BARZANİ İLE GÖRÜŞTÜ",
-   "source": "Yozgat Gazetesi",
-   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNUVRmUEdCclhXbmY5cDBPN0JmSEtzUlprZktaVkg3MUk0YVlsaUl6R3RPaHJ3VndTTjFLalVmalZ3TzN4WHFLWDJyR05qN2JabG1CTHA0X2JIWC1CUVNHZkprbnF1V3JfLU1mdGNReE9BbTNVVzJqNGo1bHQ4QXFzOHdKbGhVdWQ2NGMtb2ZnMXhEMTQ4NmRad2NEWTctODRWdExyZ3Zn?oc=5",
-   "time": "2026-12-08T10:07:46+00:00"
+   "title": "Yangın duvarı aşıldı: AfD ilk eyalet başbakanını çıkardı",
+   "source": "Odatv",
+   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQN0FXSFlfS0ZHUXh2UG5fZzBJV29jZ0V4QkFnODN5ekp6QVVESHZoNTcwSWtGUkZXcS1ad1U5eUs1LXd5ZFJVNmVfX0Nwb1E4cExFcDRLOU12M056Vi04bk9NcDNwY3BBczVQMVR0YVRQVnZSY0JTeDZNOEtyMVRoZzJYcTJXYUt5dWQ3X0N4S2pQeTVSaWhBTU5uLXVqOExGSGxj?oc=5",
+   "time": "2026-12-08T11:52:24+00:00"
   },
   {
-   "title": "Bakan Işıkhan'dan asgari ücret toplantısı öncesi açıklama",
-   "source": "Gazete Oksijen",
-   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPdnI0VXBUTC03cGVYRzJfYTRHbXd2Z3RUR3VHeE51YVc4TzdpM0F0T3NaZ2xFQTZwTW1pREEtQ1hsNmlzQkplLVVYVDRiU2dtU3gzWWZTd2hrMmphV1VrZE5IUWx6bmRBU0U0RTF3cTdFdTBaTUFhcFZkbXBTZWJxUkNTZG9PcUlBTDAyQ01oNGM3N01UNjdyb3MyVmtLUQ?oc=5",
-   "time": "2026-12-08T09:58:00+00:00"
+   "title": "Almanya'da siyaset sahnesinde Nazi döneminden beri bir ilk",
+   "source": "Bloomberght",
+   "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNMVJyM3hYcXcyaWd6eE5OQzBEQjJ2QlVxTmtyU1oyaHBFbUx0eUFMWVd2eDVHZnFQVHBvZDA5aTRYWHJadFRkM3hnVEdxR2lYekJaWnp4VkltcUtjaU9mZndENm1TcGhmdDNnUGZsdFg4empRNkZQNEg2OGlKT1ZoSXI0M3RpUkp3Tm1uYWJSOXZkcFZPOElQZkVn?oc=5",
+   "time": "2026-12-08T11:42:09+00:00"
   },
   {
-   "title": "TBMM, Enerji ve Tabii Kaynaklar ile Milli Savunma bakanlıklarının 2027 yılı bütçeleri TBMM Genel Kurulunda",
-   "source": "Canlı Gaste",
-   "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxObDVPT1VkZzA2djV0YjZURVVCVDhSeUZHQmlJZk5BT0haVFJfbVhzR1NUM24tc0oxQWJYT0JJQkNyd09ONmstQmR1S3ZHNmY0aDJUcnpOSEF4YURkckdtcGxBdEFmcnhycmZ1dmtkSFZ5LVpfdkpoSEQ2S1FNU2JhOXhTczRneE16Q2dTVm1CbWNYa3dJSENSbG5ESVVRU3c1MElfVW1jZHFzaklhUFFoUUtZalMtUUJZcm5sa2dyOUx6blJMMF84RWFUWkxaV3dETHAzclBkZw?oc=5",
-   "time": "2026-12-08T09:52:41+00:00"
+   "title": "Hasipoğlu’ndan seçim sonrası teşekkür mesajı",
+   "source": "Haber Kıbrıs",
+   "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOcnUxdy11dWdLbTJTUk5kblczMUtyOTFMbVU1aXotbXIzM0pWUnp0amt4aWl2Y0dtNHdPcVN1VDlRb2x2TmdJQnR4QkhJWUFZSFVQT2NkWUp6Q0NaMFNRTlpxZjRicHNXVktoUHh3bWQyRm1jNFZwY2d3RFp3VXBiZmJWRkFiZnJFaUpoVFMxN0VpQQ?oc=5",
+   "time": "2026-12-08T11:41:38+00:00"
   },
   {
-   "title": "Geçici Bakan Hung Cao, Amerikalı denizciler arasında intihar edenlerin sayısını açıkladı.",
-   "source": "Vietnam.vn",
-   "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQS2hmc21zSjBJVFgxaFpKYzlzWnhtZDlCZkY5STRkREl1elRmSUZLUG5mbUxLVVpzZUdFZjVFWTN3dTRwVVlNNjlRX0MzQVI4Y3J2X1hWMW0zSGc4RTVYcEdadHB2dGZyV1pQcHJQdjZPNm5qRFBQajBOdWItdFhwZkgxamZBYkZxODlR?oc=5",
-   "time": "2026-12-08T09:52:34+00:00"
+   "title": "TBMM Genel Kurulunda grup başkanvekilleri Bozdağ için başsağlığı diledi",
+   "source": "Milliyet",
+   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPYjJlNjh3TC1Ed0dlM3EwZ3FCaUhFSmZKX3V4MGRfSzg5b2pzZjNGTDdXb0FtR2tqYW16NEJKRWlrSFJuQWwwR3pEblhyUTEzemtwMzM0eHhDQVhwcHJOQVdyejEzMFUwMHhUX3JZVkZ5Qk53eUNwV2Y5NjE0MzM5bHNhSkxuODdmZ2E4TTVLMDJGN0RHRXItcnoxSmdDUXNBQlIxT3VVX1d6ejBiT096czVkaTdKSkw0RXotdS1DclRPeFU?oc=5",
+   "time": "2026-12-08T11:37:44+00:00"
   },
   {
-   "title": "Bekir Bozdağ vefat etti... Bülent Arınç'tan başsağlığı mesajı",
-   "source": "Anka Haber",
-   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNMDZ0UDZybWhZQzc3QThiTHRhcGh3dUJVYmVnQXBhMDgtYnVZLUpBNEVNZGlPTlluc1lLSktocmk2VmN3empXNHNWMEszWEZqT05BbDItcTF1T0tiMjBLSUJyRUw0YzRjZncxa1ZTbHgta0Zhd2NPcUdJTWl2R2FxWGRjNmtqNnNGQkF6RV9DenB3R09yYjJjVTllcw?oc=5",
-   "time": "2026-12-08T09:48:12+00:00"
+   "title": "Özel’den TBMM kürsüsünde CTP’ye kutlama, Erdoğan’a Kıbrıs eleştirisi",
+   "source": "Bugün Kıbrıs",
+   "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPZ2hOR01fQjMzQkZ5ak1EenBXLU5oTHlBVVNxMTZXWW9qWW51X3d0ZnpaLVpfRnA1VzVrQTdhVE40dmtwdHpZVUp4ZlZ1YkxKQXhoSW5rSFlldGI4SGpESVdSSjc4ZGVXbDdGREdycUN4alJrNndxSGFlNzh5R3NKWGwwMFR5NWtjSjRRUTZwN0M2WTQ?oc=5",
+   "time": "2026-12-08T11:37:31+00:00"
   },
   {
-   "title": "ATO heyetinden Bakan Tekin’e ziyaret İhlas Haber Ajansı",
-   "source": "İhlas Haber Ajansı",
-   "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPMHhNeXNLUTZITjR1aVJqSHJ4YWlyS2ktRUxuLVRfQnc3OFpoa1pQaTk4eDBMdlZiWG1XTU1HNjNWbGM0Si12ZkNYUi1ENVhoZUk4REtBcFlQaUh1alZ1akNaSF9vSWlBNU1mV3JXVTFvMkVDSmR1WnhMUjB1Z05VUUk5VzRRZmliYVFrY3hn?oc=5",
-   "time": "2026-12-08T09:46:32+00:00"
+   "title": "TBMM'de Bekir Bozdağ için başsağlığı sözleri: Biz ondan razıyız",
+   "source": "Gazete Vatan",
+   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQc2xBalpHeGVmOE9JRjNTaEhZdTZvWEw3ZG01NE1hZEFpYUxqNnBXcElxb011N3E1Zm43V3RiODg1NFZVOFkzaVAwSVg5UThQUlRvZDd2YmJrUkg2SGZXLUFiTkEyVTdTR1JyNHlwYXI3NGFuaExEWGlnTExRSHRJalU4bWFfQl9Gb3VYRzFkaW5NQjhLRTVxU3RYVXdtSXNvcXhOQXB0SQ?oc=5",
+   "time": "2026-12-08T11:19:31+00:00"
   },
   {
-   "title": "Hayatını kaybeden eski TBMM Başkanvekili Bozdağ için Meclis’te saygı duruşu İhlas Haber Ajansı",
-   "source": "İhlas Haber Ajansı",
-   "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPLTZCVUVacW1qdXJKRWlwMEY5LXF3dmVETTlOaEZ1Smx5RFhrdTJ0V3FyVG1WZzBaUjRfTFVJNzZaa3NqRnUweHVyZy0xTjFoLUFZWXFLTjRpTWRzN1R2MmFaZzF6dzRLU1kyVkdEWGs2alBjSTEwTld3YzB4alE2UnB6RXl6MVQ1bHZ3V0EtWFdiY2UwdDZZUXZiYXpEdW1tdTVxZHI5M2szMWxvalE1Q0h3Rkl4NGlJOEpaS0o4djFKdw?oc=5",
-   "time": "2026-12-08T09:45:21+00:00"
+   "title": "Eski Bakan ve AK Parti Şanlıurfa Milletvekili Bekir Bozdağ",
+   "source": "Anadolu Ajansı",
+   "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5qSnRfR1phaTI2eDhycm9TV192VHVsY210SlR0MHcyLW1XcmhIbFV6alJESVV3RE9iUUhjeTloS3pWQW5MMDFSSkRWallSSlh0WjFJSQ?oc=5",
+   "time": "2026-12-08T11:19:15+00:00"
   },
   {
-   "title": "Bakan Bolat, Faslı mevkidaşı ile görüştü",
-   "source": "DHA | Demirören Haber Ajansı",
-   "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNTF96N045Zi1UNzZFTk1rUHAyTlBnbHJCem1XR29ib0F4Ykd3U2s2VjB2ZnVPQktNczcyS0k5YzdGSkZKeEZqa3NUbFN6cTJwblhWVTNsYUp1TWhPZW5QaWVFVDZUNDlYZTZjS3JYeDJkYnpiVzI5V1pBZlRjUHhqaGF6WnhaUQ?oc=5",
-   "time": "2026-12-08T09:42:32+00:00"
+   "title": "Dışişleri Bakanı Fidan Erbil'de",
+   "source": "Habertürk",
+   "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTFB4VTJWUk12Y21CV0NnQlF3bnBFS3dXbzhJY0pqZWZmQllCYkZMV0lkMDhEc19IVHJ6b2RLc2t5a2FfQmJ1bE9fSUJ1UUVaU0szVmRlanlGUDdRU0w1UXdlWEw5ZVVyV3ZMLTNRV1lRRk5oYzdqY1JEQllPOA?oc=5",
+   "time": "2026-12-08T11:16:36+00:00"
   },
   {
-   "title": "Bekir Bozdağ için TBMM'de bir dakikalık saygı duruşunda bulunuldu",
+   "title": "Bekir Bozdağ için TBMM’de anma ve cenaze töreni düzenlendi",
+   "source": "www.kentgazetesi.com",
+   "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNeHZPM1NGd3hTa2dsNXFNSkFVMmJCS3ZyU0lQc3YtbVJGVWhrRndxZU0tOE10c0Z1a285SHhlRFMweGF2bDlub3JkM1VQRUEtVHJVNGtMbDdITWdBVUpSNldzd0hIeEd3TmRscUdCTllZdkpiV2VUVlFJZ0xyNEpyeXUzR3VCajdWZTFpaXBCZEU?oc=5",
+   "time": "2026-12-08T11:15:59+00:00"
+  },
+  {
+   "title": "Bekir Bozdağ vefat etti | Politika ve Siyaset Haberleri",
    "source": "Yeni Şafak",
-   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPVDlReEFiMkJCaU93WTBSVExWRUF3WTRwalVqUnFKenAzU2FEeEppV3F0X3FfVTB4OWt2RVJHV2c5eW9HSUxTcGR2LWNBNDVIUGF5WFZQeUh5UXlmemg2ODRNWXdwbGJYTmtLUmljVTRFWjItRmJ3eEMxSGF3Y1ZyMzdKLU5TYXgxWThUdVNKaTRDUDRUemo0Q0FtX2xJRlZqSGRkTm9Qc0tnaWdyRHBuRg?oc=5",
-   "time": "2026-12-08T09:41:28+00:00"
+   "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5zeWpGU21lNjM3Sjl6LV9UT0FtTmtzVVhxdXdDa1FZcERBUGl3MEtFM2VRZThrdjhVY1ZjQlhibFlRQWl0RnhBYVBpT3FjR3Bha0I3TzZ1U0lnLUpIZ1diV2V6dkVIcmRwM3NORDNkUWJnUQ?oc=5",
+   "time": "2026-12-08T11:15:28+00:00"
   },
   {
-   "title": "Eski Bakan Bekir Bozdağ’ın ailesine taziye ziyareti",
-   "source": "Canlı Gaste",
-   "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOZ1hySkhoQmw0T3Zsd2liQVd5Z2hrREV5WGY1VDJmOEdkNTZIZkFOVE5kcjhpUzBtZHV1QmtuTGNVM2tpcW42c0pMMlJJSnVOQ3ZGaU1SVTRrZW83X3dBb3NBMmYxaW5fc1d3RjFpaXp0aUoyWnhrM2FRbDk2M0RNQmdpbUhqc0JHQU5vNllZdw?oc=5",
-   "time": "2026-12-08T09:33:57+00:00"
+   "title": "Annesine yakalanınca cep telefonunu yuttu",
+   "source": "Son Dakika",
+   "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPRzJFaGVjcGw0UGNyMlRkNE1PLUU4aW0tb1BjWUdrdW05LTBKRjZyM2lyZjdUUTlFaTJ1TllRZ0dsckJOUm1wUVZjZVpSZzNHdnZjUkhZeFZCUDlGV0dYOWFkQ1VhQlBJc2I5TmNMcDBrbEFlbjhzWkZIMkROcEpHcElfMlZSTUFId0ZlbkNDOUk1V1HSAZABQVVfeXFMTjBkeXpiaUE5b3lpanJyRkhBZFNPQmxuVE5mazllb2NVSlEwZEx0MlFmSnRJRFJlbTBmek04aldfZUI4RXZkWHZhblIxOHJKM21ZcUdTZDJVYnVEYVpEdzhPdnRxQmd5ekpDODFtWEZkNHhKZ2JmZGJaTF9wUmJPVjNZdGtiV1ZrRW02Q0xjQzN5?oc=5",
+   "time": "2026-12-08T11:09:02+00:00"
   },
   {
-   "title": "TBMM Genel Kurulunda grup başkanvekilleri Bekir Bozdağ için başsağlığı diledi",
-   "source": "Sabah",
-   "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQUFg0eld4a3Y5cV85U1NwbDVqY3pGYkRBcjFsOTBWT3dnc1BBeDRGMVhkeEhJSlQwOXFSV3FjU0lYNU8zM1I0ZWx1Ui1xanVJSGZfZDlPLU5PaUpBaEtjd3lzeFNSVTBoODVMcmhiQmdRTEY4NDJJQk4tX3hQSkdNN21aUU5PVEJXQkVQb3E0b01SSUFPMHJtLWxWVHRiaU43ZmpKclhIelplRFI0bEVGUGRPYVlFT0J4alpzMdIBvwFBVV95cUxQTldXQ08zb2E5c1l3MURJdS1JWGxJUE52eFZEYXM2NFpuYVlBeE55dXlFazJfdlZITGE4UUt2MktxdFpwWU9uVU04Y0dIb3MzLVlBdmQ0YVRpQlFuOXM5T0ZmbU9oUmttZERIekd3YkRNNzduM3ZWTFpnd05tekhjeXJrV01XLXBOOHFUeS11QUtWTXFBYVlmd2c1V3VmZUNKcFM5Q2RVZXNLQ3hmMTlQS1VNSGtMZDBrSW1yQTFSQQ?oc=5",
-   "time": "2026-12-08T09:33:37+00:00"
-  },
-  {
-   "title": "Bakan Uraloğlu: Aydın Çıldır Havalimanımızın yıllık yolcu kapasitesini 2 milyona çıkaracağız",
-   "source": "DHA | Demirören Haber Ajansı",
-   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPUUJIYWk4S2pScWg0T000WEtxSGNEOFgtSnhEaWNHT1lFbUUwcUN1em5ISlpmclpSWTExTndlWWFYZE5pTWlDc1ZEdmhXSjJJcmI5dFBqaWEtamRxTG5KdU1tUkVaZVJxS2xybGlxWTdfeDhuSzVXZzBWNE9LUkJUUU0xdURWeE5XWml4NUVhWnNkY0x3VFdoQzFMcWRySEJQ?oc=5",
-   "time": "2026-12-08T09:32:17+00:00"
+   "title": "Rusya'da iPhone ve Samsung kullanıcılarına 5G engeli! Bakan nedeni açıkladı",
+   "source": "İstanbul Ticaret Gazetesi",
+   "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOdUtkM1kwbU80M05SaGhmZUJlVlhjODRSQnFpbGxsbGEzZnVxYXJwb3VBSHVXa1A4RXRCekU4U1JXSnduNFgzbGVmX0c2RGdOcVFwX2YyZ0I2d29LaFBGT2dpdXJOTEpUNmk1eVJRMGowRDg0T2lvOWN5U2tleU1zX3o1OHI2Q1FYT1FmT1BrdTR5T2MwRmQyVUQxWUVwQTdJbG1oY3ExZno1TldjLVE?oc=5",
+   "time": "2026-12-08T11:08:24+00:00"
   }
  ]
 }
