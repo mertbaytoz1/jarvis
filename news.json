@@ -1,85 +1,24 @@
 {
- "updated": "2026-12-24T02:49:20.190227+00:00",
- "spor": [
-  {
-   "title": "(ÖZET) Anadolu Efes'in işi mucizelere kaldı | Maccabi Tel Aviv - Anadolu Efes maç sonucu 103-94",
-   "source": "Fanatik",
-   "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNNnI4Y3JmaS1DOFNtMFVrOWx0WF80eGdYa0ZfWTBZMXVwTXRROXVXYlRaWW1jVHpYUGszS3Z1Qm5oZ2hBbGZhSWVPbDFrVWlva1NIc1c4Y0ZxWHI0X3FNSExhWkFfU3RyVmlGTmFmajVUVDNYYjdTc0d6VXNIWDgyUVI0UTBXR3ZuaTVQOVg0ZjI1WWRlLTVMeTZXUHVtcXFhWmVrdTBnWmNKQXkzbFVxeW1RRVVVSkVvR01fOWVMX3hHUDZsYUktMHE3c0lVQQ?oc=5",
-   "time": "2026-12-23T21:10:00+00:00"
-  },
-  {
-   "title": "RAMS Park'ta çalışmalar devam ediyor",
-   "source": "Sporx.com",
-   "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQTkNaUG5OcnNCck5MdFBMRDgxRldXeHgxZGdnUUpPV0VBYlpGNDh6alhXNFh0RzBlTVgtd2IyRndGT2VlLWtRQlQ2bGNBVlZMRnFHX2E4d3RaV0ltaUdfa2c5SlRTbDcyS3ZxRVhxbDcteExRcnJDVnNVMm9wMUwyWmZsYl9HdExienZ3OUh3?oc=5",
-   "time": "2026-12-23T21:09:23+00:00"
-  },
-  {
-   "title": "Okan Buruk’tan transfer açıklaması! O maçları işaret etti",
-   "source": "Sözcü Gazetesi",
-   "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOV2RwX29SOTlORXlIRWYxZkZ4NzZxdVoyc1hCdGtFNkp6UlJINEhKT0FER1E1c3pJamlNVmtsaXduMDlWNmo0TXhmdENQbGpoRldDbHBVb1ktLVFVbXRlNFlQazdvUHY4MjNuRmttZ0p2eHBsbEo1T3Rjc0Jxc1lGLWFLNVUxS2FVSlEwOTdMVTNKNlnSAZgBQVVfeXFMT0xpeVhBekVnc1djMHBUQTN3T0JNV25PbFZWekZ0aWVWM2ZzRVd6amQ0NXlucGtUZzVoUFNCU2dWc1pJeFJ3M21odUtiTEdOdlc1cUxkcm1mcVZFUndSZ0lqeUZ1MXByWEVVSzhTRjRYa0JVeTlaR2p0TkcwMjZrWjV5MnJMTXBVSjZKay14YmgtZTI2SHdlakc?oc=5",
-   "time": "2026-12-23T21:02:00+00:00"
-  },
-  {
-   "title": "Galatasaray'dan 14 maçlık yenilmezlik serisi!",
-   "source": "Cumhuriyet",
-   "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPOE01SlN1TGpjV3VOWkxnWHNVa3hhRGx3RDZKblMzVzI2eFRiY0dLNEIySHYzcEQwRnpkRWV4YzAtam1ZaGcydmJkeTZ2WFV1c2ZuUHF1djZqM3dZOTE1YVNTVVNDQWVDaGhDYkhkVUgzUGgxYkFDY1I3dlJhN1UwNkFOdGVXR05KeUlVS3RWLVE?oc=5",
-   "time": "2026-12-23T20:51:00+00:00"
-  },
-  {
-   "title": "Galatasaray MCT Technic FIBA Şampiyonlar Ligi'nde son 16 turuna yükseldi!",
-   "source": "Cumhuriyet",
-   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQMk92eGdLczVWQndEblhTVTVWR2luRDZOeHg5eVlYSXJZalBid1JKTnhNbWRSV1JfSnlRTklsMm5zWlV3dk1wNk03VzBSOHM1alI3QUN5alViS3pqMnpfRG5XbnEtWnBHbUJDMU5KLVNGb1hfYUtWMGphUHFyM1htSFd1c2dTMXQ4YkljVTNIc2lSc0Zsc1lFZU5hUFhXUEFKeDNMNUZEb2lfYUd4dktmbTJNXzEtZw?oc=5",
-   "time": "2026-12-23T19:32:00+00:00"
-  },
-  {
-   "title": "Ronaldo kupayı alarak rekora yaklaştı! Merih Demiral'lı Al Ahli'yi üzdü",
-   "source": "Hürriyet",
-   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNYWRtUFVFQkI0ZXBCT2h3aUJLME8wUXhJamcwYWVaakx3d1hNSFRoSEZrN3Q0V1VpMW5MLXFwVzNFaXU2dHdMMmotd2VLNEpqeFlETUFJb2hteEVWVFN3blNJSXZYaW1QWmloZFFFT1V0ZU5uX2lEYXZKeHhJWjJxelBkY2wwbGltcndReHowS0w0UFZqb3N1NExkQTI0NmVRRThpdm5rd0ZrNWdwbkZSTXBRbmJjUQ?oc=5",
-   "time": "2026-12-23T19:31:57+00:00"
-  },
-  {
-   "title": "Galatasaray 7-0 Muş Spor",
-   "source": "GALATASARAY.ORG",
-   "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQa0tsOXc3elAySjlTZi1EeGNHUVZ3RGxheXI5aVNLcGFKcFEyYV8yTzVsOHQzSkFHWVZLTUdsXzJnVm5LbmJ4REdidUVvVFBnS0ZValpHc0NXSmdNZW1vbkhzNDFodTRydHNBU19IYmhNQUxBTThhalI4X01VVHI0YV91aHlqdG5ySlF1TVhGMA?oc=5",
-   "time": "2026-12-23T19:28:00+00:00"
-  },
-  {
-   "title": "Galatasaray vs Muş Spor, 23.12.2026, Ziraat Türkiye Kupası",
-   "source": "Mackolik.com",
-   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOZk41bnE1QkZRLUFvNmhxU1QxcGZQazYwX1RsMWU1RXRSZkpiNERudkRmNjViSE0wcWZZU3VnU0MzRl9vc0RTckVFclpoZm9vODhuNW9wd0RYT3pvaEx3SnlSNWh6OEZMSENqUUFrc3dUZGo1OGpOcHhBZFN1WnpMaVM2QlM0YzdPeHI4dGNXSXUzanpsTjRoeg?oc=5",
-   "time": "2026-12-23T17:53:20+00:00"
-  },
-  {
-   "title": "Fenerbahçe'de Romelu Lukaku ile yollar ayrılıyor: Gönderilme sebebi ortaya çıktı",
-   "source": "NTVSpor",
-   "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPREZQYUhEd2xqQjVaUnNwb3R4OWVuQUtKNTJfV1lqandFVjVBR2F2VFFDYW85UzNpekw1WVA0SXVlbWVJRktCeEdTWFFGSnE3ZXFPOWN4bmNQMmJuQURxWmduallNa1lscUkyOG9oWVFZZWhiS0NSOUNHYnoyVGVFZ3gzNWRCSlIwNzJOTllGUXlfczd4MUgwYmF0b3FJUDVpcHBOYkZlNEdtWlZ1WVgtcHdYYmc4NktSVlowU2RrcFHSAcYBQVVfeXFMT2lOdGZGLUNsN2kzNTItMElrRGpHWHh5Vjk1b3ZWNkNQZXdHY2NGaGVtOS1GTVNRLTFmN0xlLUtTcXp4N1lZRjlwaUd6Tllza0Fia0t5SXktQ1dGS0tZdTY1V1MzQ2U5OUFnaXpfTThGbUtWVmVuZmxZUzQ3cUEwM014cEFFdzBzQjh5T1dMSnVwVkZVVWFtRXpTb2JXSGVRUllfTGd2U1Rtc192U2JrS1d1RUhmRGNDNGlDeVVlYUxicUNwSHFR?oc=5",
-   "time": "2026-12-23T17:03:32+00:00"
-  },
-  {
-   "title": "Amedspor Maçı Sonrası Adana 01 Spor Sitem Etti",
-   "source": "Tigris Haber",
-   "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNdWUwZUtqd2lmLWVFX0ZhN0d6QS1STFV4UVMwelVMV2JKN1pOVGJSMXZLOEhyY3hmclhGZzktZkduNkFiaDlJWDZmRUFpd3pzQkViVDZMdkcwWEhOYWlNa3pvbEU3LW9ZaER1eFd6czlmSXlTdkJCRl82c2lpcnQ4QnMwTmZYXzVpYmR2cXBZRdIBnwFBVV95cUxObWoyQ3ZzMDJrYVJTVHpxS0VDUGdSUlROc0NITnlhRUJWNjZWNlFtSWZLY2c1dEd4YjNwQVJyRXVWVmpUVDBQQ29uOFdIZ3ZHRURYQ093STQ1ZkVfeUtXTzRKaGx5aTdQSEo1VEd4RDV5U05kYVUyTkpNZWEzZXBIX1cybVE1dHNmVzQ2MG96dDBvOGczOUVYdGlLUjBCVFE?oc=5",
-   "time": "2026-12-23T16:45:12+00:00"
-  },
-  {
-   "title": "Kerem Aktürkoğlu gönülleri fethetti! Mısır'da Filistinli çocuklarla bir araya geldi",
-   "source": "Haber 7",
-   "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxObHJXM3pXVHZSSXpKd3NwU01LWENPQkNsZHJPajYzbldwQUl4NHliR25kLW9oc0FQSTliZTUzaTl5cG5hZWxTM0dxUS15YzVOX2d4OFlWd1lpX1pDN3pxY3prQzdjcXpnRkxZTEl3QTJqUmp3WWFHYXFkUENQa21PeGxsYmNGd1JydTNkYS1SdjJaVjB6OHdIeXNBRWgweVdELWhpVHFWclZSYW1vcmhOVXlNbWhveGp4WURmZW9Qc0F4OE5hb1HSAdABQVVfeXFMUEdrNkpWYnlNbEdqTEZsQ292YmxHVnZMcmtjV3RpVk55NjdnLTdELV9ZcFBpcnVqUWxNaGFlY3VQXzhNVzgzUTA2SUFUVVdhczVqV0h5QldMd1Z3SXRrUXlEUHB3cGs0eldBSnFEcWc0TWw2T3dTT2Rfd2MwNjFxWWNXZDZXczJDaHo1RzlScjJzLWhyOENZT1Z5eVFsNE5kQUpPMWxRV19uVnVvdFRPWUNNWWlRVTdqelByVmpKd0Vtd2g1ZGFzbHlsMlJRWjhNSQ?oc=5",
-   "time": "2026-12-23T16:41:00+00:00"
-  },
-  {
-   "title": "Corendon Alanyaspor-KCT 1461 Trabzon FK | CANLI (Ziraat Türkiye Kupası 5. Tur)",
-   "source": "A Spor",
-   "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNUzVJQ3d3UTVQVExmMkF5dkJYOXVENmVCb1lBNVhLaVdlY2ZKaXloaEFJTDZaaGNWdXpacV9Wd3ZCVDZ1S1hhQWJNcjl5LVBxcjVySEJaUThrLXc1WElsTE5tNjZzREt3Zk9zWGt1MElTUXFHdUVsUEhVYTVfdkdYY09YcWlucXEyZjFtYUdGQVN3TllFSGhWVFFfMTJDdU9KN3VmVmRGR0FRSkRHVUhVZGVWcC1kTFE3b3VXZkx5QTdDUQ?oc=5",
-   "time": "2026-12-23T15:56:11+00:00"
-  }
- ],
+ "updated": "2026-12-24T03:48:54.972830+00:00",
+ "spor": [],
  "siyaset": [
+  {
+   "title": "BAKAN ERSOY AÇIKLADI : YENİ İL KÜTÜPHANESİNE BOZDAĞ’IN ADI VERİLECEK",
+   "source": "Yozgat Gazetesi",
+   "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNajlRWHFhcmM4TWpwdWduTjg5alFGQnhPWmNxQm5tdWRsZUdkSzZCN2ZYeXMwcl9pa2c0SnRtV0w1bWM4MXg5eExXdXl5UFVEOVdZWXpsSU1pREJOb0lmVm11N2lwOU1yQVFqUndkR2NIeUEzY1M5WVF6YUNuUFIyeDZ6akRJZmR5ZE5JeE80UXk0UjZQbjRfVlBqX0hkSl9pLVdUc2tqQ0JHd0ZJbkFuZzZyRmtTd3lPVFBzQWMxTjI0dw?oc=5",
+   "time": "2026-12-24T03:35:21+00:00"
+  },
   {
    "title": "Otomotiv üretimi 2 milyon araca çıkacak mı? Bakan Kacır açıkladı",
    "source": "Haberci TV",
    "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNRXQ1LWxOd0hUbmdwc1ZoX3dGRUYwOGNlSlY4cklfbVFvN2ExWXdMOVgxUVJRWjhNNGk0X1A3aXEzRTBJc2M1THE1Vmw1S0tRLXFzYmtYQ0drQXkxQU1wUlU5OUtFalFCYmpROG13WDloTUdkUVd1TDBUQVVveWZoMnR3b3Rma3RncVYzckZXcFNpRXdWSExz?oc=5",
    "time": "2026-12-24T02:38:00+00:00"
+  },
+  {
+   "title": "Irak Başbakan Yardımcısı Mendelawi ile Bakan Uraloğlu görüştü",
+   "source": "Rudaw",
+   "link": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNRXo5SGd4eXVOaEpyamhTZW5ZSVZQbmVQU2RIeEFmQ29xNVVSM1BEcmd4TGJYQmFKdjFjRkp0SHgzYXM1VmplWmFWVGJNUC1QV0FfZVY4aFJjR0k5M2FobXNvVVlpQmtaX3lKTG5USFpTVlFaMWoxTUNsNkMyREFLT1EtYWlfdXJaakVUU1VqQVlITmdma21qd0tBZUltYWhCa1NVRWpZTmhqa0VlcW0xWWx1VGdSVk1iUl91enE5cThDdWRCVGltMWVpUXFTTHlsRTBDMC1IR2dsakFpVmRFV0N5YXMycFZLTHpMQ3lyTENSdw?oc=5",
+   "time": "2026-12-24T00:26:01+00:00"
   },
   {
    "title": "Bakan Kacır'dan Made in EU tepkisi. Elimiz boş değil, Türkiye kendi planını açıklayacak",
@@ -106,6 +45,12 @@
    "time": "2026-12-23T22:55:24+00:00"
   },
   {
+   "title": "İsrail'de hükümet karşıtı gösteriler: 14 gözaltı | Dış Haberler",
+   "source": "Habertürk",
+   "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQbHIxWk1waUpnRlNlOVQ3R2tsNmhzaEtpYjIybDFVM0tKeGhqWGtySFp5OF9NYWxVMEZIOG9pRTU2ZldWazVhNFRac0JmWERxWHRSUEd3Q3BheWMxMmZxTVI2bjRZazZDODBuODd2dFhvd0Z1eFN0M2lGM1RtclAtQ3diakxUN3Y1LTg0MUdLUVk?oc=5",
+   "time": "2026-12-23T22:54:42+00:00"
+  },
+  {
    "title": "Süresiz nafakaya yeni düzenleme geliyor! Bakan Gürlek 13. Yargı Paketi'ni açıkladı",
    "source": "gdh dijital",
    "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNT0dacjIyWS1RVWFiN0RLWjlPUHIwUk1IOWQ1dDdTMWgxY3NzQnhmY0RNSktRUlpYRDJXQVR2Nk1OSXAxc1BtZWNJeTdHSTNSNGtjeWpnWmUtLWZBZjhlczZfVE03UHNseHZVUmZESXVOUy1rMDRyNE45MnVzWGpGVW13NU1nd2ZnMHc5STB0Q29tVnRuODBZYnkzaG5tNlNnMk5kbjdzM29HQTFxUDBoTnh1Nm9qYURJaWhSSXh3?oc=5",
@@ -128,24 +73,6 @@
    "source": "https://beyazbelgehaber.com/",
    "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOOUdBemxKWktnT2JoYm5RTEl1TWZHTl9uNmhkcld5bW1nZDgzeTdTc0JYbHBhQnBaYzZfdGlQSk91cGx0X2E0T19sNmhGUEFfdWhaMG1IVThJVzVFVWtOUnVqLUhuZERVa1BHVU5pQXhObWViSzlGMXV2amY1d2RuWEUxRGVXWU96SkJWbTRjWERteDAzTjVudnZFNHRKV29OeVFmbw?oc=5",
    "time": "2026-12-23T22:00:51+00:00"
-  },
-  {
-   "title": "Rusya ve Ukrayna'dan tarihi karar! Putin'in talimatıyla ateşkes başladı",
-   "source": "Son Dakika",
-   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOZ1phWnVybGZSS0VfWC1HdHZJYkI0WGdCTzZLcDFZS2x4YTR6cW5wN2xIdjJFRTlaUFlDdkMxTUdjbUM2c0FNbDZ0N2NIRGxVRW1XYVhPdE9IdUtSZTVPU2dLZDVxTDYxMm56S2xGTVlEQ0ZVeFREWnRrUE9aR096Nm0xQmhUUmZPekF2LVhyV1pXSURBazhfLdIBlgFBVV95cUxNZ2pvQXVIZHpVZXJiRThtMnpOYWtGLXNzWWNkb3V2bkNjT2lBMUJMUVJleWdVZEIyZ2RvM3JBZDNCZlE2dVd4bTdNTXpJM01HUEZZX01hSXBoR0V0SW50cUtUSWI5S2tlekNnck4tdHVBTWF1WkloRG9xYlFwZ2R2QTBIMzQ1b0NkR0J4alRxMkRjR2hHVUE?oc=5",
-   "time": "2026-12-23T21:51:25+00:00"
-  },
-  {
-   "title": "TBMM | \"Asgari ücretten vergiyi istisna tutarak istihdamı teşvik etmeyi, yine sadece asgari ücretle geçinen vatandaşlarımıza da artırdığımız sosyal desteklerimizle refahlarını da korumaya çalıştığımızı hatırlatmak istiyorum\" 23-12-2026 17:17:00",
-   "source": "AK PARTİ",
-   "link": "https://news.google.com/rss/articles/CBMijANBVV95cUxORUhCMWotQndBUnFFeTB1T1hEWU8tSjE4eWZadGk4VHJWSXVQQnZnbUtxZFlPemp0b0M5YTBsNU5OT3ZoUFFMM2VXWHJsNWpLc1Z0UWg2aHc0OVdVTlBibDAtV2RIS2FrUHlUV0J3cFUyaW1LWlBkYTdCeU5GM3oxemJLQm9IaU9tdjVsN0M3UDcxY1NQOHhaZndaVEptdlg1aU9hY3lULVN6dVNfLU8zZzRzdDc5djVOZVBkRjVSMDYzOWwtLWIxUmhxWFhaSU82QjdOVkVIVlh5dy1rMVBBRVk1ZDJmbkZIUzkxVnlaRFJKbU5xTzRTcXF1NFN0bVE1UlkzVVNZbGoxU3hudXJnM0kxd0ZKbjdxTy1aRUl6NGJheklwbFdyRWprRVd3WEZKbEJXRWh5bURZYWx2UlI1RkZEZkk3cWRJOEluWEVvN3hpbi1NcGdnVjZHMTBZeDZ1R25FTkJmT1RHYjNRWmJ5YVhuUG1TLXNUa1A5dXNsMlBWVkphOG1WNFJYUTk?oc=5",
-   "time": "2026-12-23T21:50:24+00:00"
-  },
-  {
-   "title": "Bakan Ersoy bir haftada ikinci kez Moskova'da, Rusya 2027 yazı için Türk havayollarına haftalık 750 uçuş planlıyor",
-   "source": "Patronlar Dünyası",
-   "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQRDZYLURrMTdjRGNmWmhTNXlnOVJqbXVpeVFSNm03dzBKNUVtVzNRLTBGbU5UajlUam5ONWlLOVFHZkt2SGMyUHhWUlh5OTFnNFhqQm1GNi1qS2xnV1hRWVhMa3o5ZWk0SklzR25oZTNyMS1NUzU2eUdUUjZuRTM1UVA3Wl9kdkNSNnZEcTFZb1NLQWZFMUpXU1htTU9jYjhYNWxxZGpRWmtEZUkycFpoYkhrcF9JWDBKaHNuN3JpLW5mYUxSZDBLNGZaRE8xRTd2RkNEYS0wa3oyYm1sWWdGMzV2RWdWZnc?oc=5",
-   "time": "2026-12-23T21:48:03+00:00"
   }
  ]
 }
