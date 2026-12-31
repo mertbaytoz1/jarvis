@@ -3,7 +3,7 @@
    Tek dosyalık istemci uygulaması. Sunucu gerekmez.
    ========================================================= */
 'use strict';
-const JARVIS_VERSION = '17';
+const JARVIS_VERSION = '18';
 
 /* ---------- yardımcılar ---------- */
 const $ = s => document.querySelector(s);
@@ -115,6 +115,8 @@ function refreshChips() {
   const others = Object.entries(M.devices).filter(([id, d]) => id !== S.deviceId && Date.now() - d.last < 3 * 60e3);
   chip('#cDev', others.length, 'CİHAZLAR: ' + (others.length + 1) + (others.length ? ' (' + others.map(o => o[1].name).join(', ') + ')' : ''));
   chip('#cWake', S.wake && SR, S.wake ? '"HEY JARVIS": AÇIK' : '"HEY JARVIS": KAPALI');
+  if (typeof CAM !== 'undefined' && camSupported()) chip('#cCam', CAM.on && CAM.presence === 'owner', !CAM.on ? 'KAMERA: KAPALI' : !faceData() ? 'KAMERA: YÜZ TANITILMADI' : CAM.presence === 'owner' ? 'KAMERA: ' + (M.profile.name || 'SEN').toLocaleUpperCase('tr') + (CAM.strangerWithOwner ? ' +1' : '') : CAM.presence === 'stranger' ? 'KAMERA: TANINMAYAN KİŞİ · GİZLİ' : 'KAMERA: KİMSE YOK', CAM.on && CAM.presence === 'stranger');
+  else if ($('#cCam')) $('#cCam').style.display = 'none';
   const cl = cloudSt && Date.now() - cloudSt.last < 45 * 60e3;
   chip('#cCloud', cl, cloudSt ? 'BULUT BEYİN: ' + (cl ? 'AKTİF' : 'DURDU') : 'BULUT BEYİN: YOK', cloudSt && !cl);
   chip('#cAgent', agentOnline(), agent ? 'PC AJANI: ' + (agentOnline() ? 'ÇEVRİMİÇİ' : 'ÇEVRİMDIŞI') : 'PC AJANI: YOK', agent && !agentOnline());
@@ -521,6 +523,7 @@ BİLGİ SORULARINDA ("X kimdir", "Y nedir", "anlat", "açıkla", "farkı ne", "n
 Konuştuğun cihaz: ${S.deviceName}.
 
 ${memoryContext(userText, compact)}
+${camContext()}
 Önemli kişiler (mail): ${p.vip || '(belirtilmedi)'}
 
 GÜNCEL DURUM:
@@ -592,6 +595,9 @@ async function handleUser(text) {
     else if (/haftalık (rapor|değerlendirme|özet)|bu haftanın özeti/.test(tn)) { pending.push(() => weeklyReport()); reply = ''; }
     else if (offerInterview && /^(evet|olur|başla|tamam|hadi|peki|tabii|tabi)/.test(tn)) { offerInterview = false; pending.push(() => startInterview()); reply = 'Harika, başlıyorum.'; }
     else if (/(tanışalım|tanışma (röportajı|sohbeti)|tanışmaya devam|röportaj(a|ı)? (başla|devam|yap))/.test(tn)) { offerInterview = false; pending.push(() => startInterview()); reply = 'Memnuniyetle.'; }
+    else if (/kamera(yı)? (aç|başlat)/.test(tn)) { pending.push(() => camStart()); reply = camSupported() ? 'Kamerayı açıyorum.' : 'Kamera özelliği şimdilik sadece bilgisayarda çalışıyor.'; }
+    else if (/kamera(yı)? (kapat|durdur)/.test(tn)) { camStop(); reply = 'Kamerayı kapattım.'; }
+    else if (/yüzümü (tanı|tanıt|kaydet|öğren)|beni (yüzümden|kameradan) tanı/.test(tn)) { pending.push(() => camEnroll()); reply = ''; }
     else if (/bildirim(leri)? (aç|kur|etkinleştir)/.test(tn)) { pending.push(() => pushSetup()); reply = 'Kuruyorum.'; }
     else if (/geçmişim(den|i) (öğren|incele|tara)|beni geçmişimden tanı/.test(tn)) { pending.push(() => learnFromHistory(false)); reply = 'Hemen inceliyorum, bir iki dakika sürebilir.'; }
     else if (ta) reply = ta;
@@ -2372,6 +2378,267 @@ async function morningBrief() {
 }
 
 /* =========================================================
+   KAMERA — sadece bilgisayarda. Seni yüzünden tanır, yüz ifadeni okur.
+   • Görüntü ve yüz verisi bu cihazdan ASLA çıkmaz; hiçbir yere gönderilmez, senkronize edilmez.
+   • Yalnızca SENİN yüzünü tanır; başkalarını tanımlamaya çalışmaz (sadece "başkası var" der).
+   • Yüz ifadesi bir duygu teşhisi değildir; Jarvis bunu sadece tonunu ayarlamak ve nazikçe sormak için kullanır,
+     hafızaya yazmaz.
+   Kütüphane: @vladmandic/face-api (MIT), tarayıcının içinde çalışır.
+   ========================================================= */
+const CAM_LIB = 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1/dist/face-api.js';
+const CAM_MODELS = 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1/model/';
+const camSupported = () => !isIOS && !/Android|Mobile/i.test(navigator.userAgent) && !!navigator.mediaDevices?.getUserMedia;
+const CAM = {
+  on: false, stream: null, ready: false, timer: null, busyFrame: false,
+  presence: 'none',            // owner | stranger | none
+  hist: [],                    // son kareler: owner/stranger/none
+  ownerSince: 0, ownerLastSeen: 0, awayFrom: 0,
+  strangerWithOwner: false,
+  mood: { happy: 0, sad: 0, angry: 0, surprised: 0, neutral: 1, tired: 0 }, moodLabel: 'nötr', moodSince: Date.now(),
+  lastCheckin: load('jarvis.camCheckin', 0), lastWelcome: 0, sim: null, enroll: null
+};
+const CAM_MOODS = { keyifli: '😊 keyifli', gergin: '😤 gergin', yorgun: '😔 yorgun/üzgün', şaşkın: '😮 şaşkın', nötr: '😐 nötr' };
+const faceData = () => load('jarvis.face', null);   // sadece bu cihazda (localStorage); senkronize edilmez
+
+function camLoadLib() {
+  if (window.faceapi) return Promise.resolve();
+  return new Promise((res, rej) => {
+    const sc = document.createElement('script'); sc.src = CAM_LIB;
+    sc.onload = res; sc.onerror = () => rej(new Error('Yüz tanıma kütüphanesi yüklenemedi (internet bağlantısını kontrol et)'));
+    document.head.appendChild(sc);
+  });
+}
+async function camLoadModels() {
+  if (CAM.ready) return;
+  await camLoadLib();
+  await Promise.all([
+    faceapi.nets.tinyFaceDetector.loadFromUri(CAM_MODELS),
+    faceapi.nets.faceLandmark68Net.loadFromUri(CAM_MODELS),
+    faceapi.nets.faceRecognitionNet.loadFromUri(CAM_MODELS),
+    faceapi.nets.faceExpressionNet.loadFromUri(CAM_MODELS)
+  ]);
+  CAM.ready = true;
+}
+
+async function camStart() {
+  if (!camSupported()) return toast('Kamera özelliği şimdilik sadece bilgisayarda çalışıyor.');
+  if (CAM.on) return;
+  $('#camwin').classList.add('on'); camStatus('BAŞLATILIYOR…');
+  try {
+    CAM.stream = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 640 }, height: { ideal: 480 }, facingMode: 'user' }, audio: false });
+    const v = $('#camv'); v.srcObject = CAM.stream; await v.play().catch(() => { });
+    camStatus('MODELLER YÜKLENİYOR…');
+    await camLoadModels();
+    CAM.on = true; S.camOn = true; save('jarvis.settings', S);
+    camStatus(faceData() ? 'TARANIYOR' : 'YÜZÜNÜ TANIT →');
+    camLoop(); refreshChips();
+    if (!faceData()) toast('Seni tanıyabilmem için Ayarlar → KAMERA → "YÜZÜMÜ TANIT" düğmesine bas.', 7000);
+  } catch (e) {
+    camStop(true);
+    const m = /Permission|NotAllowed/i.test(e.name + e.message) ? 'Kamera izni verilmedi. Adres çubuğundaki kamera simgesinden izin verebilirsin.' : /NotFound|Overconstrained/i.test(e.name) ? 'Kamera bulunamadı.' : e.message;
+    toast(m, 7000); addLog('sys', 'KAMERA: ' + m);
+  }
+}
+function camStop(keepSetting) {
+  clearTimeout(CAM.timer); CAM.timer = null; CAM.on = false;
+  CAM.stream?.getTracks().forEach(t => t.stop()); CAM.stream = null;
+  $('#camwin')?.classList.remove('on'); document.body.classList.remove('privacy');
+  CAM.presence = 'none'; CAM.hist = [];
+  if (!keepSetting) { S.camOn = false; save('jarvis.settings', S); }
+  refreshChips();
+}
+function camStatus(t) { const el = $('#camWho'); if (el) el.textContent = t; }
+
+function camLoop() {
+  clearTimeout(CAM.timer);
+  if (!CAM.on) return;
+  CAM.timer = setTimeout(async () => {
+    if (!document.hidden && !CAM.busyFrame) { CAM.busyFrame = true; try { await camFrame(); } catch (e) { console.warn('kamera', e); } CAM.busyFrame = false; }
+    camLoop();
+  }, document.hidden ? 3000 : 700);
+}
+
+async function camDetect() {
+  if (CAM.sim) return CAM.sim();                         // test için
+  const v = $('#camv'); if (!v.videoWidth) return [];
+  return faceapi.detectAllFaces(v, new faceapi.TinyFaceDetectorOptions({ inputSize: 224, scoreThreshold: 0.5 }))
+    .withFaceLandmarks().withFaceExpressions().withFaceDescriptors();
+}
+const camDist = (a, b) => { let s = 0; for (let i = 0; i < a.length; i++) { const d = a[i] - b[i]; s += d * d; } return Math.sqrt(s); };
+function camIsOwner(desc) {
+  const fd = faceData(); if (!fd || !desc) return { owner: false, dist: 1 };
+  const d = Math.min(...fd.samples.map(s => camDist(desc, s)));
+  return { owner: d < 0.5, dist: d };
+}
+
+async function camFrame() {
+  const faces = await camDetect();
+  // yüz tanıtma (kayıt) modu
+  if (CAM.enroll) return camEnrollStep(faces);
+  let owner = null, strangers = 0, best = 1;
+  for (const f of faces) {
+    const r = camIsOwner(f.descriptor);
+    if (r.owner && (!owner || r.dist < best)) { owner = f; best = r.dist; } else strangers++;
+  }
+  const now = Date.now();
+  const frame = owner ? 'owner' : faces.length ? 'stranger' : 'none';
+  CAM.hist.push(frame); if (CAM.hist.length > 6) CAM.hist.shift();
+  const count = k => CAM.hist.filter(x => x === k).length;
+  const prev = CAM.presence;
+  // titremeyi önlemek için son 6 karenin çoğunluğu
+  CAM.presence = count('owner') >= 3 ? 'owner' : count('stranger') >= 4 ? 'stranger' : count('none') >= 5 ? 'none' : prev;
+  CAM.strangerWithOwner = !!owner && strangers > 0;
+  if (owner) {
+    CAM.ownerLastSeen = now;
+    camMoodUpdate(owner.expressions, owner.landmarks);
+  }
+  // varlık geçişleri
+  if (CAM.presence === 'owner' && prev !== 'owner') camOwnerArrived(now);
+  if (prev === 'owner' && CAM.presence !== 'owner') CAM.awayFrom = now;
+  camPrivacy();
+  camDraw(faces, owner, best);
+  camMaybeCheckin();
+  if (prev !== CAM.presence) refreshChips();
+}
+
+/* ---- yüz tanıtma: 8 örnek toplanır, sadece bu cihazda saklanır ---- */
+async function camEnroll() {
+  if (!CAM.on) { await camStart(); if (!CAM.on) return; }
+  $('#settings')?.classList.remove('open');
+  CAM.enroll = { samples: [], started: Date.now() };
+  camStatus('KAMERAYA BAK…');
+  await say('Kameraya bak ve başını hafifçe sağa sola çevir. Birkaç saniye sürecek.');
+}
+function camEnrollStep(faces) {
+  const e = CAM.enroll;
+  camDraw(faces, null, 1);
+  if (faces.length === 1 && faces[0].detection.score > 0.7) {
+    const d = Array.from(faces[0].descriptor);
+    if (!e.samples.length || camDist(d, e.samples.at(-1)) > 0.08) e.samples.push(d);   // farklı açılardan örnek
+  }
+  camStatus(`TANIYORUM… ${Math.min(8, e.samples.length)}/8`);
+  if (e.samples.length >= 8) {
+    save('jarvis.face', { samples: e.samples.map(s => s.map(x => +x.toFixed(4))), t: Date.now() });
+    CAM.enroll = null; CAM.hist = []; fx.ok();
+    camStatus('TANINDI ✓');
+    say(`Tamam ${M.profile.hitap || M.profile.name || ''}, yüzünü tanıdım. Bu bilgi sadece bu bilgisayarda duruyor.`);
+  } else if (Date.now() - e.started > 25000) {
+    CAM.enroll = null; camStatus('TANIYAMADIM');
+    say(faces.length > 1 ? 'Kadrajda birden fazla kişi var; tek başınayken tekrar deneyelim.' : 'Yüzünü net göremedim. Biraz daha ışıklı bir yerde tekrar deneyelim.');
+  }
+}
+
+/* ---- yüz ifadesi: tek kareye değil, son ~1 dakikaya bakılır ---- */
+function camMoodUpdate(ex, lm) {
+  const a = 0.06;                                         // yaklaşık 1 dakikalık yumuşatma
+  const m = CAM.mood;
+  m.happy += a * ((ex.happy || 0) - m.happy);
+  m.sad += a * ((ex.sad || 0) - m.sad);
+  m.angry += a * (((ex.angry || 0) + (ex.disgusted || 0)) - m.angry);
+  m.surprised += a * (((ex.surprised || 0) + (ex.fearful || 0) * 0.5) - m.surprised);
+  m.neutral += a * ((ex.neutral || 0) - m.neutral);
+  // göz kapağı açıklığı (yorgunluk ipucu): göz yüksekliği / göz genişliği
+  try {
+    const eye = pts => { const w = Math.hypot(pts[3].x - pts[0].x, pts[3].y - pts[0].y); const h = (Math.hypot(pts[1].x - pts[5].x, pts[1].y - pts[5].y) + Math.hypot(pts[2].x - pts[4].x, pts[2].y - pts[4].y)) / 2; return h / w; };
+    const ear = (eye(lm.getLeftEye()) + eye(lm.getRightEye())) / 2;
+    m.tired += a * ((ear < 0.22 ? 1 : 0) - m.tired);
+  } catch { }
+  const tiredish = Math.max(m.sad, m.tired * 0.8);
+  const label = m.happy > 0.45 ? 'keyifli' : m.angry > 0.35 ? 'gergin' : tiredish > 0.4 ? 'yorgun' : m.surprised > 0.45 ? 'şaşkın' : 'nötr';
+  if (label !== CAM.moodLabel) { CAM.moodLabel = label; CAM.moodSince = Date.now(); }
+  const el = $('#camMood'); if (el) el.textContent = S.camMood === false ? '' : CAM_MOODS[label];
+}
+function camMoodMinutes() { return (Date.now() - CAM.moodSince) / 60000; }
+
+/* ---- Jarvis'in bağlam bilgisi (yapay zekaya giden metin) ---- */
+function camContext() {
+  if (!CAM.on || !faceData()) return '';
+  const p = CAM.presence, away = CAM.ownerLastSeen ? Math.round((Date.now() - CAM.ownerLastSeen) / 60000) : null;
+  const lines = [`KAMERA (bilgisayar): ${p === 'owner' ? 'kullanıcı şu an ekranın başında' + (CAM.strangerWithOwner ? ', yanında başka biri de var (kişisel konuları sesli söylerken dikkatli ol)' : '') : p === 'stranger' ? 'ekranın başında TANIMADIĞIN biri var, kullanıcı görünmüyor: kişisel bilgi (mail, mesaj, hafıza) SÖYLEME' : 'kullanıcı ekran başında değil' + (away !== null ? ` (yaklaşık ${away} dakikadır)` : '')}.`];
+  if (p === 'owner' && S.camMood !== false && CAM.moodLabel !== 'nötr' && camMoodMinutes() >= 1)
+    lines.push(`Yüz ifadesi (yaklaşık ${Math.round(camMoodMinutes())} dakikadır, KESİN DEĞİL): ${CAM.moodLabel}. Bunu teşhis gibi söyleme ("üzgünsün" deme); sadece tonunu ayarla — yorgun/gerginse sakin ve kısa ol, keyifliyse biraz daha esprili ol. Uygun düşerse nazikçe sorabilirsin ("biraz yorgun görünüyorsun, her şey yolunda mı?"). Bu gözlemi hafızaya YAZMA.`);
+  return lines.join('\n');
+}
+
+/* ---- tepkiler ---- */
+function camOwnerArrived(now) {
+  const awayMin = CAM.awayFrom ? (now - CAM.awayFrom) / 60000 : 0;
+  CAM.ownerSince = now;
+  if (awayMin < 20 || now - CAM.lastWelcome < 20 * 60e3 || busy || interviewOn || state !== 'idle') return;
+  CAM.lastWelcome = now;
+  const h = M.profile.hitap || M.profile.name || '';
+  const bits = [];
+  const ww = waGroups().filter(x => x.waiting && x.last > CAM.awayFrom).map(x => x.sender);
+  if (ww.length) bits.push(`sen yokken WhatsApp'ta ${ww.slice(0, 2).join(' ve ')} yazdı`);
+  const nm = mails.filter(m => (Date.now() - m.hours * 36e5) > CAM.awayFrom).length;
+  if (nm) bits.push(`${nm} önemli mail geldi`);
+  const next = events.filter(e => !e.allDay && e.start > new Date() && e.start - new Date() < 60 * 60e3)[0];
+  if (next) bits.push(`${Math.round((next.start - new Date()) / 60000)} dakika sonra ${next.title} var`);
+  const tail = bits.join(', ');
+  say(`Tekrar hoş geldin ${h}.${tail ? ' ' + tail[0].toLocaleUpperCase('tr') + tail.slice(1) + '.' : ''}`.replace(/\s+/g, ' '));
+}
+function camPrivacy() {
+  const hide = S.camPrivacy !== false && CAM.presence === 'stranger';
+  if (hide !== document.body.classList.contains('privacy')) {
+    document.body.classList.toggle('privacy', hide);
+    if (hide) toast('🔒 Ekran başında başka biri var; kişisel panelleri gizledim.', 4000);
+    refreshChips();
+  }
+}
+function camMaybeCheckin() {
+  if (S.camMood === false || CAM.presence !== 'owner' || busy || interviewOn || state !== 'idle' || focusTimer) return;
+  const now = Date.now(), hr = new Date().getHours();
+  if (now - CAM.lastCheckin < 3 * 3600e3) return;
+  const h = M.profile.hitap || M.profile.name || '';
+  const mins = camMoodMinutes();
+  let msg = '';
+  if (CAM.moodLabel === 'yorgun' && mins >= 10) msg = hr >= 0 && hr < 5 ? `Saat epey geç oldu ${h}, biraz yorgun görünüyorsun. Yarın için dinlenmek iyi gelebilir.` : `Biraz yorgun görünüyorsun ${h}. Kısa bir mola ister misin? İstersen sakin bir şeyler açayım.`;
+  else if (CAM.moodLabel === 'gergin' && mins >= 10) msg = `Bir süredir gergin görünüyorsun ${h}. Her şey yolunda mı? Yardımcı olabileceğim bir şey varsa söyle.`;
+  if (!msg) return;
+  CAM.lastCheckin = now; save('jarvis.camCheckin', now);
+  say(msg);
+}
+
+/* ---- önizleme penceresi ---- */
+function camDraw(faces, owner, dist) {
+  const c = $('#camc'), v = $('#camv'); if (!c || !v) return;
+  const w = c.clientWidth, h = c.clientHeight; if (!w) return;
+  if (c.width !== w) { c.width = w; c.height = h; }
+  const g = c.getContext('2d'); g.clearRect(0, 0, w, h);
+  const vw = v.videoWidth || 640, vh = v.videoHeight || 480, k = Math.max(w / vw, h / vh), ox = (w - vw * k) / 2, oy = (h - vh * k) / 2;
+  for (const f of faces) {
+    const b = f.detection.box, isO = f === owner;
+    const x = w - (ox + (b.x + b.width) * k), y = oy + b.y * k, bw = b.width * k, bh = b.height * k;   // ayna görüntü
+    g.strokeStyle = isO ? '#5dffa8' : CAM.enroll ? '#3ef0ff' : '#ffb347'; g.lineWidth = 2; g.shadowColor = g.strokeStyle; g.shadowBlur = 8;
+    const L = Math.min(bw, bh) * .25;
+    [[x, y, 1, 1], [x + bw, y, -1, 1], [x, y + bh, 1, -1], [x + bw, y + bh, -1, -1]].forEach(([px, py, sx, sy]) => { g.beginPath(); g.moveTo(px + sx * L, py); g.lineTo(px, py); g.lineTo(px, py + sy * L); g.stroke(); });
+    g.shadowBlur = 0; g.fillStyle = g.strokeStyle; g.font = '600 10px Orbitron, monospace';
+    g.fillText(CAM.enroll ? 'TARANIYOR' : isO ? `${(M.profile.name || 'SEN').toLocaleUpperCase('tr')} · %${Math.round((1 - Math.min(dist, 0.6) / 0.6) * 100)}` : 'TANINMIYOR', x, Math.max(10, y - 4));
+  }
+  if (CAM.presence !== 'owner' && $('#camMood')) $('#camMood').textContent = '';
+  if (!CAM.enroll) camStatus(CAM.presence === 'owner' ? `◉ ${(M.profile.name || 'SEN').toLocaleUpperCase('tr')}` : CAM.presence === 'stranger' ? '◉ TANINMAYAN KİŞİ' : faceData() ? '○ KİMSE YOK' : 'YÜZÜNÜ TANIT →');
+}
+function bindCamWin() {
+  const win = $('#camwin'); if (!win) return;
+  const pos = load('jarvis.camPos', null); if (pos) { win.style.right = 'auto'; win.style.bottom = 'auto'; win.style.left = pos.x + 'px'; win.style.top = pos.y + 'px'; }
+  win.classList.toggle('mini', !!S.camMini);
+  $('#camMin').onclick = e => { e.stopPropagation(); S.camMini = !S.camMini; save('jarvis.settings', S); win.classList.toggle('mini', S.camMini); };
+  $('#camOff').onclick = e => { e.stopPropagation(); camStop(); toast('Kamera kapatıldı. Ayarlar → KAMERA bölümünden tekrar açabilirsin.'); };
+  let drag = null;
+  win.addEventListener('pointerdown', e => { if (e.target.closest('button')) return; drag = { dx: e.clientX - win.offsetLeft, dy: e.clientY - win.offsetTop }; win.setPointerCapture(e.pointerId); });
+  win.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const x = Math.max(0, Math.min(innerWidth - win.offsetWidth, e.clientX - drag.dx)), y = Math.max(0, Math.min(innerHeight - win.offsetHeight, e.clientY - drag.dy));
+    win.style.right = 'auto'; win.style.bottom = 'auto'; win.style.left = x + 'px'; win.style.top = y + 'px';
+  });
+  win.addEventListener('pointerup', () => { if (drag) save('jarvis.camPos', { x: win.offsetLeft, y: win.offsetTop }); drag = null; });
+  if ($('#camEnroll')) $('#camEnroll').onclick = () => camEnroll();
+  if ($('#camForget')) $('#camForget').onclick = () => { localStorage.removeItem('jarvis.face'); CAM.hist = []; toast('Yüz kaydın silindi.'); fillSettings(); };
+  if ($('#camSec') && !camSupported()) $('#camSec').style.display = 'none';
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && CAM.on && !CAM.stream?.active) { CAM.on = false; camStart(); } });
+
+/* =========================================================
    AYARLAR
    ========================================================= */
 function fillSettings() {
@@ -2380,6 +2647,7 @@ function fillSettings() {
   $('#mGem').value = S.geminiModel; $('#mGroq').value = S.groqModel; $('#mOr').value = S.orModel;
   $('#sCid').value = S.clientId; $('#sDev').value = S.deviceName; $('#sRate').value = S.rate; $('#sWake').value = S.wake ? '1' : '0';
   if ($('#sBrief')) { $('#sBrief').value = M.profile.briefTime || '08:30'; $('#sPro').value = M.profile.proactive || 'az'; }
+  if ($('#sCam')) { $('#sCam').value = S.camOn ? '1' : '0'; $('#sCamMood').checked = S.camMood !== false; $('#sCamPriv').checked = S.camPrivacy !== false; $('#camFaceSt').textContent = faceData() ? '✓ Yüzün bu bilgisayarda kayıtlı (' + new Date(faceData().t).toLocaleDateString('tr-TR') + ')' : '✗ Henüz yüz tanıtılmadı'; }
   $('#sVoice').value = S.voice; if ($('#kTav')) $('#kTav').value = S.tavilyKey || ''; if ($('#kYt')) { $('#kYt').value = S.ytKey || ''; $('#sYtMode').value = S.ytMode || 'auto'; }
 }
 function openSettings() { fillSettings(); renderFacts(); loadVoices(); $('#settings').classList.add('open'); }
@@ -2394,6 +2662,7 @@ function readSettings() {
     geminiKey: $('#kGem').value.trim(), groqKey: $('#kGroq').value.trim(), orKey: $('#kOr').value.trim(),
     geminiModel: $('#mGem').value.trim() || DEFAULTS.geminiModel, groqModel: $('#mGroq').value.trim() || DEFAULTS.groqModel, orModel: $('#mOr').value.trim() || DEFAULTS.orModel,
     clientId: $('#sCid').value.trim(), deviceName: $('#sDev').value.trim() || DEFAULTS.deviceName,
+    camMood: $('#sCamMood') ? $('#sCamMood').checked : S.camMood, camPrivacy: $('#sCamPriv') ? $('#sCamPriv').checked : S.camPrivacy,
     tavilyKey: $('#kTav') ? $('#kTav').value.trim() : S.tavilyKey,
     ytKey: $('#kYt') ? $('#kYt').value.trim() : S.ytKey, ytMode: $('#sYtMode') ? $('#sYtMode').value : S.ytMode,
     voice: $('#sVoice').value, rate: +$('#sRate').value || 1, wake: $('#sWake').value === '1'
@@ -2405,6 +2674,8 @@ $('#sSave').onclick = () => {
   toast('Ayarlar kaydedildi.');
   if (S.clientId && !token) connectGoogle(true);
   localStorage.removeItem('jarvis.geo'); refreshWeather();
+  if ($('#sCam') && camSupported()) { if ($('#sCam').value === '1' && !CAM.on) camStart(); else if ($('#sCam').value === '0' && CAM.on) camStop(); }
+  camPrivacy();
   stopRec(true); resumeWake();
 };
 
@@ -2416,6 +2687,7 @@ async function bootSequence() {
     ['ÇEKİRDEK SİSTEMLER · SÜRÜM ' + JARVIS_VERSION + ($('#kTav') ? '' : ' (index.html ESKİ!)'), $('#kTav') ? 'TAMAM' : 'GÜNCELLE'],
     ['İNTERNET ARAMA', S.tavilyKey ? 'TAVILY' : 'VİKİPEDİ'],
     ['BELGE / PDF MODÜLÜ', $('#docv') ? 'TAMAM' : 'GÜNCELLE'],
+    ['KAMERA · YÜZ TANIMA', !camSupported() ? 'BU CİHAZDA YOK' : S.camOn ? (faceData() ? 'AÇIK' : 'YÜZ BEKLİYOR') : 'KAPALI'],
     ['SES SENTEZİ · TÜRKÇE', 'speechSynthesis' in window ? 'TAMAM' : 'YOK'],
     ['KONUŞMA TANIMA', SR ? 'TAMAM' : 'KLAVYE'],
     ['BEYİN YÖNLENDİRİCİ', hasBrain() ? providers().map(p => p.name).join(' › ').toUpperCase() : 'YEREL MOD'],
@@ -2437,7 +2709,8 @@ $('#bootBtn').onclick = async () => {
   try { speechSynthesis.speak(new SpeechSynthesisUtterance('')); } catch {} // iOS ses kilidini aç
   $('#boot').classList.add('gone');
   sizeCanvas(); refreshChips(); habitOpen();
-  renderMails(); renderTasks(); renderWhatsApp(); bindMemPage(); bindCamera();
+  renderMails(); renderTasks(); renderWhatsApp(); bindMemPage(); bindCamera(); bindCamWin();
+  if (S.camOn && camSupported()) camStart();
   // geçmiş sohbetin son birkaç satırı
   M.history.slice(-4).forEach(h => addLog(h.r, h.c, h.d !== S.deviceName ? h.d : ''));
   if (S.clientId && S.googleWanted && !token) connectGoogle(true);

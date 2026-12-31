@@ -1,5 +1,5 @@
 // Jarvis service worker: uygulama kabuğunu önbelleğe alır, API isteklerine dokunmaz.
-const CACHE = 'jarvis-v17';
+const CACHE = 'jarvis-v18';
 const SHELL = ['./', './index.html', './app.js', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
