@@ -1,78 +1,151 @@
 {
- "updated": "2027-01-01T08:01:14.232920+00:00",
- "spor": [],
+ "updated": "2027-01-01T16:32:47.537179+00:00",
+ "spor": [
+  {
+   "title": "PSG'den Kenan Yıldız'a dev teklif hazırlığı",
+   "source": "Cumhuriyet",
+   "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPR2d0NlhYdVFnbklOSDdCclRvODY0bjBBMGNySkRPN0ZCUlpwUlJ3T0VKdklUSHJ1TjZ5cEtjTWRhUC1keVVhM3dTc2RfZ3F1ek1fcG40WmtKOERINTVrV1B2bEpFcE55TjhoeHk0OWh1U2J1OFFYS1E5ZTVCNjhGWUxIbjVpWktPelhGQTRncw?oc=5",
+   "time": "2027-01-01T14:22:00+00:00"
+  },
+  {
+   "title": "Emre Belözoğlu kararını verdi: Orta sahaya 3 yerli aday",
+   "source": "NTVSpor",
+   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNbjRfTjQ1Mkl2YmNTNTFzUUFScEtZODg5emUwQndJNlRyQXU0TlBBbHdJU1JwczQ2dHVBX2J5bEVDUzBfdVRvUHFBT0c0ZmZDNFA2RVAzVmJoR1d2MEhqOGU1Q0JKZ2lDR3h2OFZuNHlpSkh1bm5ma0tUeC1tYU9mWUdLMThyT2NaakwxeEpmZlZkN09DX21yZjFpU2lnZXhT0gGmAUFVX3lxTE5QV2xvVXhJcklzMDQzaGtkbUZfdmdldHFsOGJIRG9VWld5b1djNUJ1SkpSdWNFampmdW9tTmhOc21pNzN3NDhYQXM2Sy1RUjdtOVNqc3ZSNmFEOUJTdFoxYWRuUGVucmppcDVsNUFWSVhHcUJMc25vUUs1SG5GbThIcmRPMi1jQmQtdS14US1yb0NpVFFhMURKRzA3UG9tMmttOU5IQUE?oc=5",
+   "time": "2027-01-01T14:20:32+00:00"
+  },
+  {
+   "title": "Fenerbahçe'de Kojo Oppong'dan Emre Belözoğlu'na özgü dolu sözler! 'Harika karaktere sahip'",
+   "source": "Fanatik",
+   "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQSklDQ1BKZE1mZV8wODVPWTlWU2tLZ0tUcE5xLUJMRF93bldILTBJRThWX2ktSzlGMUx1Zy1uejZ3YTVyNE9PYjdFM0kzX2lVdE5XTDhPOFhrSlhIWFhIdkhhVUFLRlJFTGp2M1VISk9uQUNyUnBKd3VMN29RemVKMjN3cG1jUFQ1NWJVR1htM3V2M0RYMzhMQkx3bWF0TFRGdEJrRU43bVdmTTFzeXVGOTJ3ZjBpSlhZc1Q5aFFsR09DNGVJaldVbVV3?oc=5",
+   "time": "2027-01-01T14:05:00+00:00"
+  },
+  {
+   "title": "Semih Kılıçsoy'un canına tak etti ve kariyerini değiştirecek kararı aldı",
+   "source": "NTVSpor",
+   "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQVjBUekxUWHRvYVJMNm14VmZ2bk1PMFRzMUtGeHJMNVBDNFB5RjJIRHFaRHNYVGZ4RkpaVU9iZ0hyc2Q2T0JiOVFkTW9zMktleDJOd0JNOHJRbXFDS3g4ZjZ4QW9pLXh3RjBVbU1aOHZ4T1REMFRTSTRvZ1lleGpDZzBkbVcyVWJxM2hRUnA4UFZqbGFWRlI3LTNPWkZ4U3hOMHQzdGdiSWpQSTZ4d3E1X29RNk10RFnSAbwBQVVfeXFMTV9XUXZtLTZTNHg4R1g3T0s3TWpJVHRuT2NZN2ItQnNsZ3FaY3dqMDBhUjJ0WTZpVlVFTDQwUThLQlBidjJ1Ykg2QUdHcFFrMF9DWDhmaExMUlZMQ1RlVkZDbHJWdnNwa2lnbjNuN0drY0xMaGtWUFo1MVpMalB4bURZVDBDQkNrN0ZsakRlSEpiYnJNa2w4SWFJTTZpVTJKbVJtQnZKYVZtWF9kTExrZERYWFFGYTVNLS1BTHU?oc=5",
+   "time": "2027-01-01T13:57:03+00:00"
+  },
+  {
+   "title": "Ismail Jakobs'tan Joe Willock'a çağrı: \"Galatasaray'a gel...",
+   "source": "Webaslan",
+   "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPalhlUlN6ME8yejA5VTVsSWZnYVk3ODlrOHJWTWtiNGRZZGFfQUhXRThSM1JMcnJsejh1NWx4aHlTNDNpR3hhMVp3V0RLSEVuX09JWUpSdW9NRHBCQmtfY1BqOXQwR1dQcXF6STdibm80X1d5aTBYcExKWnNMdC1vOVREZnB5ZlRQQ0xBcDl1VzlMYjlEMlZXTmE2R1RKM3JDWmc?oc=5",
+   "time": "2027-01-01T13:38:16+00:00"
+  },
+  {
+   "title": "Richarlison, Trabzon'a vardı!",
+   "source": "Hürriyet",
+   "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBwZG02M3MyTW5NcDZacjBYSzA0TVZWdXc1R3pkWEpiTUctQ3RUc2UzWDNXdF9sSVRXODZUTUxGN1JPSXN4bDRFMms4dzR5OVRlZzBPX2xPZ2RfRDE5ZjNjTzJnVW5pdTlXVU1aWExnWC1oXzdLbXFJRzVDTzZndw?oc=5",
+   "time": "2027-01-01T13:21:12+00:00"
+  },
+  {
+   "title": "Dursun Özbek \"Fenerbahçe ve Beşiktaş'a gidemezsin\" dedi, sözleşmesine madde koydu",
+   "source": "NTVSpor",
+   "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNcERSWC1ObGNOUFJqRTl0d2ZIU0FVekhFak9wamlhYWNaa1M3SHpiQVc1ejhlZHlvMjhMdnVnVHRkekhJamU5a250WlhURFRDVDEwaHhhNXBNVU9nSGhqdUg0TXdkVHVFQkdIUWx2Q2lRZk4tdFNFLU1ZQkduNURCaHI2SlJGcTBTWDF1ZDQ2MHU5QU9jbXJoUWpWMk41LWM3N3ZQTjJsWXlDdjNfdVk5dmctdVdJTjU3QVVlT2FSZ9IBxAFBVV95cUxONGpmYmg5TkdZV21pTTlITjAyM2pLclNKN2JFSWVQZFFhZUJhOGUtMTFpelBhTGpSY0NvdHhuNHV6eTAya2phbVkyZ3J4NnprWUV5NTE1UF8yUURNOVhSSkIycWJuR1psSm84ekFwVm0za2FRczFTN1VkWTdOQVVWdnpyenBfcWpqTUVyd1lLd2RxVW5iY015SWIzVXNzS051MkhMTjJQcFJFLUl6ZVBUbldwVmFJdkVHSVpfTGlmYkYwckI4?oc=5",
+   "time": "2027-01-01T13:13:54+00:00"
+  },
+  {
+   "title": "Osimhen'i \"İmkansız rüya\" deyip ilk sıradan duyurdular! Avrupa'da herkes bu listeyi konuşuyor",
+   "source": "NTVSpor",
+   "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPbTBmSFVsTEhFcko1SDVhT1BPYzI4dE83X0x0SGlDOVdWZXVQVE1DVjdZNG5VLUUtSEpxbmVLSl82QnF5SUpOUnNLMHlDUTMwMjlIUllOVDlVT0VsWXk1TWt4RGtPd3haS2Q1SEk4eHVZallTbXlncmRybG8wMnJoYjBOdXBXTW1xYlQ1Wmpxb1Q2eGtUakIzWnJueDZiVnNkemNVSVNMX05TM3NtWFVVa2pjc3NnbWpyeEotajlqQ3c0bW5WN0xWYnZpd2NJUdIB0wFBVV95cUxOejl1RlY5Z2xLR1VKeXVqdTM2VmF4a0tMUmNnVjBoY2ZFTDBSNDFhNnZPampFUm1LSVFGWmFnY1FGMWd3Q1paT1BOSWw3d01DUk5GdHN0TS1JUlBDdVZZMENWMklPaEh6V04wemstZzM1VmZtMlhRWTNzNG5uWjFjanRLQWxxS3RqU1U3VDBscTdIeVBEeFItRXM4Z2RKcGFyTFVuZFhSRXpNMlA5Z2NIZ3d1cE16UWtGTzhrRHRDLUdlWWtQYlFJNzhXTVJ5QzNBY2tB?oc=5",
+   "time": "2027-01-01T12:58:06+00:00"
+  },
+  {
+   "title": "Sergej Jakirovic açıkladı! Hull City'de Robinio Vaz kayıplara karıştı",
+   "source": "Hürriyet",
+   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNRHdnamM5OHB4eEZvXzFFZkF0TTdmLVEtdnFxeU4yRFBCajF6aGptNmpYQTd1Mk8zMjdySjZ1ckEwdUhDc0hWUDhMaGJHckVJdlZETnM1VnNCYTltakpKclVtTFdWcUxFdm1neEJxX2dEV1Zwb0tnamY5cUMySS0xWXhwMnI2Nlh4RDY2SFRPeU1YeE93M1BZR3BpbUpWM0pxZlI5MVZmckNTZDJpNmJTdWdrZ3k?oc=5",
+   "time": "2027-01-01T12:43:51+00:00"
+  },
+  {
+   "title": "Trafikte Aziz Yıldırım'a selam verdi! Aldığı karşılık milyonlarca izlendi",
+   "source": "Son Dakika",
+   "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNUkFoZ0M3QlNBSnNlNWVOZjBWam1pcVFFai15bVVnZzg2Zm1oX1Fpd1VCLWxnclE0ZDJVX1laR3Z2ZHBQOE5BSkNQT3hnRjd5S3BidmlfT3NiQnFKcTlhSGtZWDJ6OENIaFU5UDBVaERqbXNZRkM5cWJtOXloTmJRUDFRWjRqZ0k1MzJJOVJqYWkxd2_SAZIBQVVfeXFMT05SejJIaFJDRzVLZGVCbEpKR3IzeE1NS0ZXVU9ySVRlSGp4QVlCdl9JeW9QSjRSdnNFRm1SYmxmNU5KT1ItTTZYbTVIN21vT0RzX2FYYXJHNFpGSVhvTURTTVVvUXEybkJuWjFfVG1FRDRjalBQQnNsbld5SUg1TGk5OTRjN2tuLUxKRTFGdEFnalE?oc=5",
+   "time": "2027-01-01T12:33:30+00:00"
+  },
+  {
+   "title": "Galatasaray, Osimhen'in yanına 19'luk golcü getiriyor!",
+   "source": "Hürriyet",
+   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxQU2xONVZKbk4tbVhETVdXTmRXNEp4R21fbXhJdmVHRlZmemw1SmpYVDEyZWJHcV96ZklYR1FvQVM4RjdsbVdrNkRocDIwTVhjWEc0S1VpZE12TVJ4RFdLeV8tdzhlY3V4aDM2cUxreDRMaUpBMU1kZkpucTZQd0V6Vi1RdTlrTVVkSDFEOFdnU3FWdXNabXhaSG1nczZ5dw?oc=5",
+   "time": "2027-01-01T11:44:32+00:00"
+  },
+  {
+   "title": "Melissa Vargas: 'Fenerbahçe ile birlikte yapacak çok şeyimiz var'",
+   "source": "Cumhuriyet",
+   "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOZzJWR1hQbTBXMWhkZnZDOGJNMnZyMHpyNEdJRGNZUWVQUXp0VWFVZ0dFamtxS3VLS0gwdEhwNjhTWGtOX0V4QTJjRm05a1RqVEVCUWNLZGFXMkRvYjFZYk5QTS1UdjUwVWlkVDlDN29CNV80QzJMbHhHN3BsdVJsYWoxZENIY3lDM3oxS1k1R1J1cGFmMkpkSjRQWHI5MEN1ZDFSZzVzOGs?oc=5",
+   "time": "2027-01-01T11:31:00+00:00"
+  }
+ ],
  "siyaset": [
   {
-   "title": "Bakan Kacır, Gazze yürüyüşünde konuştu | Video videosunu izle | Son Dakika Haberleri",
-   "source": "Sabah",
-   "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOVGFIRzdlMnlEUEF6Vk5ST0hFVF9KbldtSVAxZ3o5ejVFbXpudnJjeGdISFRyZFRwWUd4TlZiTE8zNnJwYnpMM1VrMEp5UGZDd21hMXlxZTctMUlESHJqcERIcVg2MjkzWWllQlljWmd3ajhMN09JSVNTVklUYmN6ZDFDRXBaRWPSAYoBQVVfeXFMUEkxdjZkSzZscUpiWkI4bl9xSnV6U1BUSVlIY1Z1WnpfY3NTa1dxV2pEckVEeW5qWVdkVDJNdkszeVRKalNKb1M5S1RUVkdJTm0tb1l4Tkt2eEVaMVBvcF9GWWw0Y0lManlseXlxUjl6RFlRSlhSTzJZQ21PNEhsdnJWdW5yRVlKaklR?oc=5",
-   "time": "2027-01-01T07:52:17+00:00"
+   "title": "Bafra Ziraat Odası’nda seçim heyecanı: İki aday sahaya çıktı",
+   "source": "Bölgenin Sesi Gazetesi",
+   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPV09VdzZVbzlrSlRRUGs1UXd4NEU1emVXV3ZwSjI4TWtDMHdyN0gwS2JGTzdzQi1MaDhOSFBCRXktajlWUTA1aUVNdG1ITGFPd0lKMjRpZHVSVko2TXIteFFtTl9FcTJ5N3g1bzZQRG1jXzFCeExsNVhEaGYzMUJvZkpKZmRDNE4yMjlhWmF0M0REYldWdjZZ?oc=5",
+   "time": "2027-01-01T16:28:15+00:00"
   },
   {
-   "title": "Fon soruşturması sonrası TBMM’den SMS kararı: Vekillerin verileri silinecek",
-   "source": "Haber Hürriyeti",
-   "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPSzlxVjhKRDZPSm9SOFJCQ3JQalNoQ1hqeHlUMGE5d0hHNTlFYTZ2TjY2RHNpOUtyd1NEWUJkbXBmRDM2UnFPZEU0bVRPbWhzM1hRZk5mcXBUQzR2Umt3N1BWaEtvY05SNkJKeHptU3c5Q1RzS3VBaUtneFludFBMX05UcUVfTXFLZjBqNFpfb3Q5NHE1TzFtUEVnaW5yMEZBc1dGWXpVSWxNaFlXX296MVJjNUliTkFBT0Rn0gHAAUFVX3lxTFBveUVtTU5CTjlkVlNTYXR0cnRUb2Q1aTM1MFRBXzZPalVKemVBZlExZ3JMeWZIOWY3eWVLa0hBMWlEZ2RkMHRYV181UzF3blhjSk9DeUsxVHdsRVBVMWxSRlFVRkVVOVZoMWxVVmhkM0xNYTVsVWdDVm1helgtVm5rdWFFTWVnSlQwaHRRVWE0TmNhMXVjSHBEZUlHenFkd2tQMGo1SktBNUlTa051UWpnT0ppY2FfQVpiSnRicHFNWg?oc=5",
-   "time": "2027-01-01T07:52:00+00:00"
+   "title": "Nazırlı’dan Yılın Son Gününe Kadar Yoğun Mesai, Yeni Yıla Anlamlı Başlangıç",
+   "source": "Kanal 23",
+   "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOWmtQX2hMWGFmQVgyczdvUzhKVkhWRDhZUUxSdl9OOW9QcGRQODF3YUxmQnA5TjNoRThwanIweXhiQVkyc2Z6N0pzSGVxWFcydElrajFrMERUaEN4aDZ5TEVINGpuSVBNTm5SX21oWUtPZGc0VWhyTUNuS0djd2dJQk90d0NfZ3dWbUxBOTBRNEluajN6UjdBYXlOajFENmctdi1ZZ2l0SHZyWm16WXFEZjhiVGJ2RktkamtBaQ?oc=5",
+   "time": "2027-01-01T16:26:54+00:00"
   },
   {
-   "title": "İzmir'de son seçim anketi açıklandı",
-   "source": "Pusula Haber",
-   "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBHcEVQX2UySDZHQ21oNjVPZHMzbElSd0FCUkE3Umgwd1hCTkZpZUFock5xa3hpTHJxZ293am90bjlfRDVaMm9ZdVJNRUc5dGpIYmpqekl4dk1RRWdWTzNOM3dxV0pmOUdjLUlzTWUyS0VtNzRWNEN4ZG4yYk5fQQ?oc=5",
-   "time": "2027-01-01T07:50:13+00:00"
+   "title": "Bakan Bayraktar'dan 2027 vizyonu: Türkiye petrollerinde hedef günde 1 milyon varil!",
+   "source": "CNN Türk",
+   "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQc01IeWtITW0wb2xVbUVOUFZsQk5UZE9BRTVRcDZGdXFVeEg2UVNlTjEySm51cFhYdzViME1TMU95d2paZVNCYldWVXVubHZjeWdoaUhoMVZwVXY0ZmY1UTRKdHVYc0lIX3lmVkk4NWFvZTNNVjRiTjM0N2RvV0RyNWhPT2ZmeTRMU0p1TUJ5M3ZtSHJKQzE2X2JDc3BrelBBZVRmSDRBNEkwdmN1NzVYblpNT0tPNzRhaVN1RA?oc=5",
+   "time": "2027-01-01T16:15:59+00:00"
   },
   {
-   "title": "Bakan Gürlek, Gazze yürüyüşünde konuştu | Video videosunu izle | Son Dakika Haberleri",
-   "source": "Sabah",
-   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOekxZVk1BMnRiQmZ1YzloLTl2REtINXZwZ2k4MVBYdE5nRjEyaW1qV2pUcmwyeWs1dDNHREtseFAzUVRjLW5Od3JOYTRibnZWaEVlaTVMd1l5MllITlo2WE5mRm5pcGJXdWJJdF92RVp4S21xUm9faDRaQXBBcllwUFZOb3hGR2xC0gGLAUFVX3lxTFBtVW1mOGlMQXVlY3p1N2p1UWFPcWdlaFdaWmF2N3N4Q2oyWDhaMWRPQ0ZhQWxWWW95eWhySHJWcVVSVnMyekpFcVlBRjRtUlZIZlE3YUxDSzhlRjZvWjV5Tmw4WnpzRlNWMkZtN3VtMXhkZ1RETzQ0UldGSGZ6UnFwa3VUVmJTMktHaXc?oc=5",
-   "time": "2027-01-01T07:49:34+00:00"
+   "title": "Bakan Şimşek: '2026 zor bir yıldı'",
+   "source": "Haber Ankara",
+   "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE43UTBwWDZlQmhPNmNLNGxkQlc1QmFlazZvRXR5QnJoQUI0R2tTR3p6eUd1NzJ1S28wdzFKUWdvaFNkQ3JESFdXTWFqOTlmUlRDZ2ZFV2Q5b0lZZlRENnNKS1NYUDZzanlfbW10WEFhYm1EQnVrdzlXbVpvTTdVTG8?oc=5",
+   "time": "2027-01-01T15:52:00+00:00"
   },
   {
-   "title": "Bakan Bolat’tan Galata Köprüsü’nde Gazze mesajı",
-   "source": "Marmara Haber",
-   "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE0yRzdBNmtQWVNiengzYVJ2SmlzTllndktGUmJJTGwweGZwWEpaVnpQc1A4aHlXemdzQUNrTENTUUExeElVYVdQMkdqNUJ3S25SMjZ0clpuTU9pOGU3NWJCSzc5YmRYSm9FRUpDcHRQU0FGWGthLUNxNDE2bVpjZw?oc=5",
-   "time": "2027-01-01T07:48:00+00:00"
+   "title": "Bakan Gürlek: Netanyahu ve beraberindeki isimlerin suçlarının hesabını adalet önünde vermeleri için hukuki süreçlerin takipçisi olacağız",
+   "source": "T24",
+   "link": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxQOTVQczd3eHhsSzhXcHRDUkhzMElSWkRmdUpiQlc2dWMtRzFzeDlGMlI3U0NlSUo5b1Y2RFVJQUpUeWROZjhoUG9xVGl6SmJjaDZUdXAyV2xfbC1KYk5tRkxneTh0U2xEVnZjUWxCZ3ppRW0zMU1RU3JvTUVLMTVsUDhhSjc5MHlOaTVjZE4tT29QRVJiRXlSMlc2UVhHenI3bk9RQ0lkdjBuTW9FbXl4cEtnQTIxazhOYlpYQktmbnNmUWlpVFVMUWwtcXVVd2tyTkpqVUE0NWhRQUxkWVBhMHdGVzFYUllGcWtBREs4aXQzM2ZHWEJqOEI2N0lpUQ?oc=5",
+   "time": "2027-01-01T15:41:00+00:00"
   },
   {
-   "title": "Bakan Yumaklı, Gazze yürüyüşünde konuştu | Video videosunu izle | Son Dakika Haberleri",
-   "source": "Sabah",
-   "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOMG1FZ3dDWm1sRGJleHMzN0NyMkFad3pISk81NmJJMi1PMS1jbWprOVdxUTFDOTlYemhXQmpXMV9hLXJkSVRweGlKa1lQdURneWY3QzMtbFZndzNnNkVhdFZJNHBoMy1WRHJKRVJFY2VMOG1kTTNGTVFUcF9fLVZWOGVHOFI3UllnUFHSAYwBQVVfeXFMUDZLbC04M1FJMDl4TU1HcVhxSjlZV1RBUW4zdGpGUmEtUXIyZHlxTWZQUU1hWHE4UHVkaGdHSGRRUTMtZDlkSmxIaExvRnQySUZ0UWVFc2sxaTZiWUVfbUUyNEVNaG03LXhaQU40RjhmMy1RVkZRNUk2QVM0YTd5T0tfNmJFeFZpOThfRVA?oc=5",
-   "time": "2027-01-01T07:45:48+00:00"
+   "title": "Bakan Bayraktar, yeni yılın ilk talimatlarını sahadaki ekiplere verdi",
+   "source": "Afyon Star Haber",
+   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOSUpyZWQ1azllaWxCZWZHVUJvdkJ1NXhieHR2bHFGemRnamJ1VG9VbTZabDdxQjI1UXdvbHdSVUUxeURPc1Jaa25hR0Q4Y2Q3a0pVbkFwUGVHLTctTDFFWGNCcVZuckZROWc5Y2FvU1hzbDdlWnQ0RVRtcHNSUzQxOW0wZVRfcnBvZFhCTl9TMHdsVTdBdmhqN2hKS1QyOS1nLXh2NXJ0T29GVHc?oc=5",
+   "time": "2027-01-01T15:40:02+00:00"
   },
   {
-   "title": "Bilal Erdoğan, 'Filistin' mitinginde: 'Öfkemiz, kinimiz kaynadıkça kaynıyor'",
-   "source": "Cumhuriyet",
-   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPNmxCUjQxY29iVF8xRXZSUWdkSzNlbjZXUkNLaHdnYUE1ZVY0OUNzTzE3Ulo4dTIyak5scmRhU2RTN19vdW1FNk52bUE0NkxOZFluNEMtQmFwLXVYV2hrTU94cU03eGktMGY3QlRwRzJXUGVKcjNtSWRCdkpCNVRBSnVJT3prTGlUblJIVEtXbllKVUJ3bUZYb0FJSk9hREpNQ3hXTHNsZzMzUTlHb0RjcGFBUTRfdw?oc=5",
-   "time": "2027-01-01T07:45:00+00:00"
+   "title": "Ekrem İmamoğlu: \"2027, adil seçim ve temiz sandık için seferberlik yılıdır\"",
+   "source": "Bianet",
+   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQWUJrWnlJaFVrUVBUeEdTbWc3b0g5X2VWLXI5bThEWGRySVVQX1dsdnpXelprZGNoMGQ1RjA5d0pzbl9BZHpkSTBzU1E2YWdSc1J3Wi1WUW1qbFk3WjllaE83ZmpMZm5iTGhSRmkwSFpnQlJ5N3RWVWFvUzFfcEhVRkpPTm9uYm5wZ2VudzVrMWNseTVWdklieGttOERUSzJud1NrUDNn?oc=5",
+   "time": "2027-01-01T15:26:00+00:00"
   },
   {
-   "title": "Bakan Bolat: İsrail'e ticari ambargo dahil baskıları uyguladık",
-   "source": "Memurlar.Net",
-   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOYWx1eDEyX2ItbENjTVVETmpFNTUyU0h4eFB1N0hjbHNHNmJ2WU1XVjZiUW1YaDRrWjhveDFSMk9CcG81czRLTVc3aWhxNndaNDd5YVY4ZFh6cjJiR3pRMldidDBsQVdEN1NRcjlKSWFVZThILWdPNEVFdXVwcmhPQ19mOW9FZDAyZ0RQaFpGdTJIeEpxOElmTnFMY2hvMWtKeVBTVnNn0gGrAUFVX3lxTE9zaF9ILUw1ZDVlRzBzeHd5YUdHbWxjaFdJbkZxU19DclBHVEJmc21saGhKNWgycVBnbUlLWnRmeGxCWEJhdTRZYWdlb19zc01qZlpvTUFodVN6b0xrd1BjSG94el9ZdkZ3TUZtOHRoRmxRcXhWd3R2aGNhNFdYVm9DLXJDbnVUVnQ1Zk5tNzNyU3JKbmpLUjVCMVZnNElnbTU1eFotVGQ0TWZBRQ?oc=5",
-   "time": "2027-01-01T07:40:00+00:00"
+   "title": "Millî Eğitim Bakanlığından sosyal medya devlerine dava! Bakan Yusuf Tekin duyurdu",
+   "source": "A Haber",
+   "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxONmVYOThrcWlRTzVHVk5LU2RKSDJOMFVraHB6YldOa1g0YWd4cDRacm53U29mTm5Ld0ZwQlh6VGx2b01DY0J0NG0wOS1xLU1USFJ2M2hjVUdPUzlaXzRkUkpWdmgzM0pWT2ZJSDJyYlIxTGlWYlBJZmR0SDNOSGZibGJXUlJmWHRIV2dVVm9Yek9BbjZta29wOHROYlM5WTJ4d2gwZ2dHVFFrYWo3a1JKcTc0aWxBbXYwVWtsLTZQYl9wNHVmQ1lnZA?oc=5",
+   "time": "2027-01-01T15:25:19+00:00"
   },
   {
-   "title": "Ünlü Oyuncu Seda Bakan'dan Şaşırtan Hatay Açıklaması: \"Antakya’da UFO Gördük\"",
-   "source": "Hatay Asi Gazetesi",
-   "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQMnoyUURRYnF2c2QzbUNWbDBxNU9XenhQN3BPY1ZhX1FZblJxbWhoTmtMYlZSOG5wdGlUV3VQTXVOZzVoQVRBdzEtRmpZQXBnSkVzdWhFbV9vZ3RyLUFFazlSR19EUEdXWUlsYmwtYlBjVV9obFMxV0U0Tk16OGk2aHV5aHZzUGY2bUp1ZzdQVFFxVXhoYm02ODBpZkk2cEx2ZHc?oc=5",
-   "time": "2027-01-01T07:40:00+00:00"
+   "title": "Kocaeli’de emeklileri ve gençleri ilgilendiriyor: Bakan Şimşek 2027 hedeflerini açıkladı",
+   "source": "Çağdaş Kocaeli Gazetesi",
+   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPLWZfVHM0b0pLaDBNN3Qtd2xic3B6V0tPQkVZQVNMS3ZoeTA1RHZFT2hRQnFMTVQtYWtheEEta20zY3IzOTFVd2NrNDY1TnhvZ0VxUjZwcGZHa3I4UUpjU1owM1FVZzZ5UUg2enhDckZSV1ljRnlGZTBpSXYwcUpXdFZPV2lpMkptSmFKblozcEkxMzRDbmxCRFlnYWxEekVGNFpDaUhCM3dGSGdaQkdoN0ZR0gG3AUFVX3lxTE84b1BPX1BRZmxrUDJTUThyanpBaDFBbU1VU3ZEMUFtNGM3ZFg4WDVUZ3JBQWVXbVJPMWtBX2EyX3ZhMk9vMkRWOGxJN2FVaVVsQ3hSMHVJWnMzNzJsTHh4dFJfTm1abmE5X0dSaExQZTJUOEptLTY3RWJDQkxuZmhRdjBYMDY1czRfMlVsQUFPSXV4UENSV0d1NVR5VXZlUWhKdkE5LUx2bnpYYy1SX2pFd3poUmJUaw?oc=5",
+   "time": "2027-01-01T15:13:00+00:00"
   },
   {
-   "title": "Bakan Gürlek Galata’dan seslendi: Gazze halkı yalnız değildir",
-   "source": "Manşet Haber",
-   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPdDNTeVVFcnRDeGhPMHhObzgzUU5YTkFsNFlUaGJIZi04ekxkWU11N2U3VWtlT0ZnWHlST1VQZndmYjN4eGhRaFNXYlVmVFowbTdiNThieEpfNjdaMzdYWXdSc3lKUlpRaUJieU9Wdk9XdzVhYUxPZzdnRjl2T2FfeHdKSDNnRlBKLXdhcTEwWnNWeFVFX3MzeFVOZTlHdw?oc=5",
-   "time": "2027-01-01T07:32:18+00:00"
+   "title": "Bakan Şimşek'ten 2027 ekonomisi mesajı: Büyüme kademeli artacak, enflasyon düşecek",
+   "source": "12punto",
+   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPa0lmcUtJdTNQekdpV0FLM1FqTVlYWEh3ODFzRFVqOW45M0s0SVlnY2VGSWRWQU9WX2k5aXhjSi1HM2RZWU5qTm82VHBNNnhId3pBRTFCbk91dGlhR1NKZEViYTNoVGlFcmdtUVhrRml1ZE5wLUtCTzB4amdqanNYaEl3azZpTm1ORVdieDdVVHFNUjJkZUs2Y0pHaUZRdU54WkNjLXJ5b3J4S1NPaWNheWo2T3F4R3Vu?oc=5",
+   "time": "2027-01-01T15:06:31+00:00"
   },
   {
-   "title": "Bakan Bolat: \"Gazze'deki imanı, Gazze'deki direnişi kıramadılar\" | Video videosunu izle | Son Dakika Haberleri",
-   "source": "Sabah",
-   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPd1Y2VjJ0d0ItUXUwR3ljSnB5dmtiSXpIMzc1djZCb2lPZjdNYi1nTHk0dUxiaVFQamRuVWlLUDJGVENpOUVUdTVZbFFaMjFJWXhRMVFRcEVBVUY5ZFl2YmZBZVo5enF5OWhZSXk0UGNVaV9lZVhsMFpUZjRKRTNjdEtkc21xOFBoc0FibHktZXUwbDhGY09VRTVBUFlRZTllVTFJ0gGmAUFVX3lxTE9UWnNXbXVQMkhBU1RtVmcwc210Zk51SU5LSFNSM2JsVmxuaFBwQmJ1ODJ3MkRlalhFeE1LUmdHeks5LWUwVHk0VVlLellpWDMyREFESmZkYm1GSzZNQUlWUzFvdlE4M0g4SkV4UTBJTEdDYUhGRXZYT3JXWm9KVFlVQVZZZmpzRjRva0lZVWEwN2RaWWt4OVIyeFFwaGt5NWo1d1MwZUE?oc=5",
-   "time": "2027-01-01T07:30:41+00:00"
+   "title": "TBMM'nin Toplu SMS Hizmetine İki Yılda 73,7 Milyon Lira Harcandı",
+   "source": "TamgaTürk",
+   "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQV0t3WEMwWW96aXkwSVNXcnVEYXJVeENpYnRDblFfYng3UTJoQ1FVOFJ1QXZRc3dmSWZQTjBMVWM0WVdJZ0lWc1I3RDRSVTh4cEtKQ2N5X28xdmd3Zm1ocGt4N1JuUG9VRVhxY1ZPd2VzR1MwM2RZSm5Ya1RQa0xVdGdPT254YjMyT1diWm1iSTFxUlZHRlVHaC1B?oc=5",
+   "time": "2027-01-01T15:03:21+00:00"
   },
   {
-   "title": "﻿İstanbul'dan Filistin haykırışı! Bakan Yumaklı: Türkiye'nin sözü dünyada karşılık buluyor",
-   "source": "STAR - Haberler",
-   "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPYTFGNmNhLWlJUkx4Tk05U2NaR0dNM2pVUFQwMk54d0Y0N0xvRGpoQlczQnlCbUd5RGJWR3ZSOUJWcFBZNE5fOERPZlpCZUwySDJJLUNMdW5qcjJUbTVvYVJJQlZ4UVI0NU9pRW1YOFh5QzM0d1h2RHNxUjVnMGJqX3RPb1VWdlczS2JNNzBQNGZBcGZrN25hcVV2THk0b1JScF9QQmxtQXBVak45STNyS3VnMVJQMTlYQlBwS19MbmNoTkRvNWgzbHZ3a9IBzgFBVV95cUxPVEFIVFVCV29icTR5cXd3cDdtdHhWYlM4ZENZVnF4aDlTMnFCWWpLUzZxVHlFLU15NjBvcWk1WTlXcDdPZWtvUDBkdGlfcWNYYWFoVV9jd1A3OVc1Z0ZQX2xCb1hzdVVhTjlTbko4VnpvNThhMXA0WVgtd0k2cXpGQTdhMzZYY041Ukl1UnJaREwyZUdHb0JvODItWmxJVTVGWFI2ZFlqSWU2UnF2R1VYWks1MHJpMzdUV2VQRUNEMmZLcUhaaU5mRy1qcmdnQQ?oc=5",
-   "time": "2027-01-01T07:26:00+00:00"
+   "title": "Bakan Çiftçi, 2027'nin ilk cuma namazını Hacı Bayram-ı Veli Camii'nde kıldı",
+   "source": "Afyon Star Haber",
+   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQRGlNVnBQVWxLZkdFd2lxVll6eVpNdGRRa3I0azEtdVl3dkFfVUZ3MzVCd1NkWVNqR2tMUzlybGNwT1h5S3lFSUE1amMyMk9HVUltYl9kX1YzLW9WNVlNQkxiVnJ1WVFIbVhXR3JhckR1NVo3R01XZUdrS3hjT0dMdEQwNHJ2RWd4QzZuY1FrT0I0YXpPdm80ZEZ2Y2ZOUVNFbWctb0gtVFRWYk5uMHZiVHg4UQ?oc=5",
+   "time": "2027-01-01T14:55:02+00:00"
   }
  ]
 }
